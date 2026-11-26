@@ -38,8 +38,9 @@ Client configuration:
 
 | Tool | Input | Output | Network |
 | --- | --- | --- | --- |
-| `grai_score_draft` | `text` | score, CV, pass, failed rules, fail reason, advisory | none |
-| `grai_issue_agency_seal` | `text`, `license_key`, `agency_name`, `client_ref` | signed record and verification link | `grai.page/api/seal` |
+| `grai_score_draft` | `text` | score, CV, pass, failed rules, fail reason, advisory + inline MCP App report card (`ui://grai/app.html`) | none |
+| `grai_open_workbench` | `text` (optional) | interactive MCP App workbench (Score, Verify Seal, Issue Seal) for side pane & sidebar | none |
+| `grai_issue_agency_seal` | `text`, `license_key` (or `GRAI_LICENSE_KEY` env), `agency_name`, `client_ref` | signed record and verification link | `grai.page/api/seal` |
 | `grai_verify_seal` | `record_json` | signature validity and key id | `grai.page/api/verify` |
 
 The score needs at least four sentences. Below four it comes back `null` by design.

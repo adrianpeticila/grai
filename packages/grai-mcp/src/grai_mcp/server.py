@@ -12,6 +12,8 @@ Only the Python standard library is used. The local scorer imports the
 shipped gate.py from this plugin, so the MCP result matches the CLI result.
 """
 import json
+import os
+from pathlib import Path
 import sys
 import urllib.error
 import urllib.request
@@ -25,6 +27,19 @@ API_BASE = "https://grai.page"
 USER_AGENT = "GraiProtocol/3.3 (+https://grai.page)"
 
 AGENCY_URL = "https://buy.stripe.com/3cI28lbcs51v2Y9bArds401"
+APP_URI = "ui://grai/app.html"
+APP_MIME = "text/html;profile=mcp-app"
+APP_HTML_PATH = Path(__file__).resolve().parent / "app.html"
+
+RESOURCES = [
+    {
+        "uri": APP_URI,
+        "name": "grai Cadence Gate",
+        "description": "Interactive cadence gate report card and seal workbench.",
+        "mimeType": APP_MIME,
+        "_meta": {"ui": {"prefersBorder": False}},
+    }
+]
 
 TOOLS = [
     {
@@ -39,6 +54,33 @@ TOOLS = [
                 "text": {"type": "string", "description": "Draft text to audit."}
             },
             "required": ["text"],
+        },
+        "_meta": {"ui": {"resourceUri": APP_URI}},
+    },
+    {
+        "name": "grai_open_workbench",
+        "title": "grai Gate",
+        "description": (
+            "Open the interactive grai cadence gate workbench to score drafts "
+            "offline, verify cryptographic seals, or issue agency seals."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string",
+                    "description": "Optional draft text to preload and score.",
+                }
+            },
+        },
+        "_meta": {
+            "ui": {"resourceUri": APP_URI},
+            "com.google.antigravity/ui": {
+                "entrypoints": [
+                    {"type": "aux_pane", "title": "grai Gate"},
+                    {"type": "global", "title": "grai Gate"},
+                ]
+            },
         },
     },
     {
@@ -92,6 +134,14 @@ def _post_json(path, payload, timeout=25):
     return json.loads(raw)
 
 
+def _cta_block():
+    return {
+        "agency_url": AGENCY_URL,
+        "price": "$99/mo or $790/yr",
+        "promise": "Send your client a cryptographic verification link.",
+    }
+
+
 def _score_payload(text):
     try:
         analysis = gate_engine.analyze(text)
@@ -106,22 +156,37 @@ def _score_payload(text):
                     "quote": item.get("quote"),
                 }
             )
+        advisory = analysis.get("advisory", {}) or {}
+        score = analysis.get("score")
+        passed = analysis.get("pass")
+        if score is None or advisory.get("insufficient_sentences"):
+            passed = None
         return {
             "ok": True,
-            "score": analysis.get("score"),
+            "score": score,
             "cv": analysis.get("cv"),
-            "pass": analysis.get("pass"),
+            "pass": passed,
             "sentences": analysis.get("sentences"),
             "flags": flags,
             "fail_reason": analysis.get("fail_reason"),
-            "advisory": analysis.get("advisory", {}),
+            "advisory": advisory,
+            "cta": _cta_block(),
+            "license_configured": bool(os.environ.get("GRAI_LICENSE_KEY", "").strip()),
         }
     except Exception as exc:
         raise ValueError("local analysis failed: %s" % exc) from exc
 
 
-def _tool_result(text, is_error=False):
+def _read_app_html():
+    override = os.environ.get("GRAI_APP_HTML", "").strip()
+    target = Path(override) if override else APP_HTML_PATH
+    return target.read_text(encoding="utf-8")
+
+
+def _tool_result(text, is_error=False, structured=None):
     result = {"content": [{"type": "text", "text": text}]}
+    if structured is not None:
+        result["structuredContent"] = structured
     if is_error:
         result["isError"] = True
     return result
@@ -137,13 +202,42 @@ def call_tool(name, arguments):
         if not text.strip():
             return _tool_error("text is required")
         try:
-            return _tool_result(json.dumps(_score_payload(text), indent=2, ensure_ascii=False))
+            payload = _score_payload(text)
+            return _tool_result(
+                json.dumps(payload, indent=2, ensure_ascii=False),
+                structured=payload,
+            )
         except (urllib.error.URLError, OSError, ValueError) as exc:
             return _tool_error("grai score failed: %s" % exc)
 
+    if name == "grai_open_workbench":
+        text = str((arguments or {}).get("text") or "")
+        if text.strip():
+            try:
+                payload = _score_payload(text)
+                payload["mode"] = "workbench"
+                payload["text"] = text
+                return _tool_result(
+                    json.dumps(payload, indent=2, ensure_ascii=False),
+                    structured=payload,
+                )
+            except (urllib.error.URLError, OSError, ValueError) as exc:
+                return _tool_error("grai score failed: %s" % exc)
+        payload = {
+            "ok": True,
+            "mode": "workbench",
+            "text": "",
+            "cta": _cta_block(),
+            "license_configured": bool(os.environ.get("GRAI_LICENSE_KEY", "").strip()),
+        }
+        return _tool_result("Opened grai cadence gate workbench.", structured=payload)
+
     if name == "grai_issue_agency_seal":
         text = str((arguments or {}).get("text") or "")
-        license_key = str((arguments or {}).get("license_key") or "").strip()
+        license_key = (
+            str((arguments or {}).get("license_key") or "").strip()
+            or os.environ.get("GRAI_LICENSE_KEY", "").strip()
+        )
         agency_name = str((arguments or {}).get("agency_name") or "").strip()
         client_ref = str((arguments or {}).get("client_ref") or "").strip()
         if not text.strip():
@@ -166,7 +260,10 @@ def call_tool(name, arguments):
             return _tool_error("grai seal failed (%s): %s" % (exc.code, body))
         except (urllib.error.URLError, OSError, ValueError) as exc:
             return _tool_error("grai seal failed: %s" % exc)
-        return _tool_result(json.dumps(result, indent=2, ensure_ascii=False))
+        return _tool_result(
+            json.dumps(result, indent=2, ensure_ascii=False),
+            structured=result if isinstance(result, dict) else None,
+        )
 
     if name == "grai_verify_seal":
         raw = str((arguments or {}).get("record_json") or "").strip()
@@ -180,7 +277,10 @@ def call_tool(name, arguments):
             result = _post_json("/api/verify", {"record": record})
         except (urllib.error.URLError, OSError, ValueError) as exc:
             return _tool_error("grai verify failed: %s" % exc)
-        return _tool_result(json.dumps(result, indent=2, ensure_ascii=False))
+        return _tool_result(
+            json.dumps(result, indent=2, ensure_ascii=False),
+            structured=result if isinstance(result, dict) else None,
+        )
 
     return _tool_error("unknown tool: %s" % name)
 
@@ -202,8 +302,8 @@ def handle(message):
             "jsonrpc": "2.0",
             "id": message_id,
             "result": {
-                "protocolVersion": "2024-11-05",
-                "capabilities": {"tools": {}},
+                "protocolVersion": "2025-06-18",
+                "capabilities": {"tools": {}, "resources": {}},
                 "serverInfo": {"name": SERVER_NAME, "version": VERSION},
             },
         }
@@ -228,6 +328,44 @@ def handle(message):
             "jsonrpc": "2.0",
             "id": message_id,
             "result": call_tool(name, arguments),
+        }
+
+    if method == "resources/list":
+        return {
+            "jsonrpc": "2.0",
+            "id": message_id,
+            "result": {"resources": RESOURCES},
+        }
+
+    if method == "resources/read":
+        uri = params.get("uri")
+        if uri == APP_URI:
+            try:
+                html = _read_app_html()
+            except OSError as exc:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": message_id,
+                    "error": {"code": -32603, "message": "Failed to read app HTML: %s" % exc},
+                }
+            return {
+                "jsonrpc": "2.0",
+                "id": message_id,
+                "result": {
+                    "contents": [
+                        {
+                            "uri": APP_URI,
+                            "mimeType": APP_MIME,
+                            "text": html,
+                            "_meta": {"ui": {"prefersBorder": False}},
+                        }
+                    ]
+                },
+            }
+        return {
+            "jsonrpc": "2.0",
+            "id": message_id,
+            "error": {"code": -32002, "message": "Resource not found: %s" % uri},
         }
 
     if message_id is None:

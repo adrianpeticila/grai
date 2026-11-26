@@ -1,0 +1,15 @@
+{
+  "name": "grai",
+  "displayName": "grai Cadence Gate",
+  "version": "0.1.4",
+  "description": "Deterministic cadence gate report card and cryptographic seal workbench for Antigravity.",
+  "author": {
+    "name": "Adrian Peticila",
+    "url": "https://grai.page"
+  },
+  "suggestedPrompts": [
+    "Score this draft with grai and fix any flagged patterns",
+    "Open the grai Gate workbench",
+    "Verify a signed grai seal record"
+  ]
+}

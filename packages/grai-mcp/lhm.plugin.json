@@ -1,0 +1,12 @@
+{
+  "identifier": "adrianpeticila-grai",
+  "name": "grai Cadence Gate",
+  "version": "0.1.4",
+  "description": "Deterministic cadence gate and cryptographic seal verification MCP App. Scores rhythm locally, flags structural AI tells, and verifies ECDSA P-256 agency seals.",
+  "homepage": "https://grai.page",
+  "repository": "https://github.com/adrianpeticila/grai",
+  "stdio": {
+    "command": "uvx",
+    "args": ["--from", "grai-mcp", "grai-gate-mcp"]
+  }
+}

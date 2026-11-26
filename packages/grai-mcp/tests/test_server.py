@@ -51,11 +51,70 @@ class HandshakeTest(unittest.TestCase):
         )
         self.assertEqual(len(responses), 2)
         self.assertEqual(responses[0]["result"]["serverInfo"]["name"], "grai-gate")
+        self.assertIn("resources", responses[0]["result"]["capabilities"])
         names = [t["name"] for t in responses[1]["result"]["tools"]]
         self.assertEqual(
             names,
-            ["grai_score_draft", "grai_issue_agency_seal", "grai_verify_seal"],
+            [
+                "grai_score_draft",
+                "grai_open_workbench",
+                "grai_issue_agency_seal",
+                "grai_verify_seal",
+            ],
         )
+
+    def test_mcp_app_resource_and_workbench(self):
+        responses = _run(
+            [
+                {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+                {"jsonrpc": "2.0", "id": 2, "method": "resources/list", "params": {}},
+                {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "resources/read",
+                    "params": {"uri": "ui://grai/app.html"},
+                },
+                {
+                    "jsonrpc": "2.0",
+                    "id": 4,
+                    "method": "tools/call",
+                    "params": {"name": "grai_open_workbench", "arguments": {}},
+                },
+            ]
+        )
+        resources = responses[1]["result"]["resources"]
+        self.assertEqual(resources[0]["uri"], "ui://grai/app.html")
+        self.assertEqual(resources[0]["mimeType"], "text/html;profile=mcp-app")
+
+        contents = responses[2]["result"]["contents"]
+        self.assertEqual(contents[0]["mimeType"], "text/html;profile=mcp-app")
+        self.assertIn("<!DOCTYPE html>", contents[0]["text"])
+        self.assertIn("<script>", contents[0]["text"])
+
+        wb = responses[3]["result"]
+        self.assertFalse(wb.get("isError", False))
+        self.assertEqual(wb["structuredContent"]["mode"], "workbench")
+        self.assertEqual(responses[0]["result"]["protocolVersion"], "2025-06-18")
+
+    def test_short_draft_is_not_pass(self):
+        responses = _run(
+            [
+                {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}},
+                {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "grai_score_draft",
+                        "arguments": {"text": "First sentence here. Second sentence here."},
+                    },
+                },
+            ]
+        )
+        sc = responses[-1]["result"]["structuredContent"]
+        self.assertIsNone(sc["score"])
+        self.assertIsNone(sc["pass"])
+        self.assertIn("cta", sc)
 
     def test_score_is_local(self):
         text = (

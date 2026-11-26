@@ -20,6 +20,11 @@ Thresholds come from a 134,522 post study of 1,499 founder profiles,
 January 2023 to September 2026. Human drafts keep a sentence-length
 coefficient of variation at or above 0.40. Flat AI drafts land under 0.32.
 A warning band starts at 0.35. The repair target is 0.45.
+
+Run-on sentences are flagged and their length is capped before the CV is
+computed, so moving full stops into commas cannot manufacture burstiness.
+Lexical rules are calibrated for English. Other languages get a non-blocking
+advisory note instead of a silent pass.
 """
 
 import json
@@ -42,6 +47,15 @@ CV_MIN_SENTENCES = 4
 CV_MIN_MEAN = 4.0
 MAX_CHARS = 2000000
 MAX_SENTENCES = 6000
+
+RUN_ON_MAX_WORDS = 45
+RUN_ON_MIN_WORDS = 24
+RUN_ON_MIN_COMMAS = 4
+RUN_ON_COMMA_MIN_WORDS = 30
+RUN_ON_SPLICE_MIN_TAIL = 8
+CV_LENGTH_CAP = 32
+NON_EN_MIN_TOKENS = 20
+NON_EN_STOPWORD_FLOOR = 0.18
 
 EM_DASH = "\u2014"
 EN_DASH = "\u2013"
@@ -89,6 +103,43 @@ RE_ABBREV = re.compile(
     r"u\.s|u\.k|et\s+al)\.(?=\s|$)"
 )
 RE_TOKEN = re.compile(r"[^\W_]+(?:['\u2019-][^\W_]+)*", re.UNICODE)
+RE_CLAUSE_BREAK = re.compile(r"[,;]\s+")
+RE_COORD = re.compile(r"(?i)\b(?:and|but|or|nor|so|yet|for)\b")
+RE_CLAUSE_START = re.compile(
+    r"(?i)^(?:a|an|the|this|these|those|it|he|she|they|we|you|i|"
+    r"there|most|many|some|all|our|their|his|her|my|your|"
+    r"nobody|everybody|someone|anyone|people|teams|users|customers|founders)\b"
+)
+RE_LIST_MARKER = re.compile(r"(?i)(?:\([a-z0-9]{1,2}\)|\b\d{1,2}[.)]\s)")
+RE_SUBORDINATE = re.compile(
+    r"(?i)^\s*(?:when|whenever|if|because|although|though|while|since|after|"
+    r"before|unless|until|whereas|once|wherever|as)\b"
+)
+
+NUMBER_WORDS = frozenset("""
+one two three four five six seven eight nine ten eleven twelve thirteen
+fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty
+fifty sixty seventy eighty ninety hundred thousand million several many few
+""".split())
+
+ENGLISH_STOPWORDS = frozenset("""
+the of and to in a is that for it as was with be by on not this are or his
+from at which but have an they you were her she there one all we can if will
+would what so up out about who get when make time just him know take people
+into year your good some could them see other than then now look only come
+its over think also back after use two how our work first well way even new
+want because any these give day most us been being has had do does did i me
+my he she they them their your our his her
+""".split())
+
+AUX_VERBS = frozenset("""
+is are was were be been being am has have had do does did can could will
+would shall should may might must it's here's that's there's what's
+""".split())
+
+DETERMINERS = frozenset("""
+a an the this that these those my our your their his her its
+""".split())
 
 RE_HERES = re.compile(
     r"(?i)^[\s\"'(\[\u2018\u201c]*(?:here(?:['\u2019]?s|\s+is)\s+why)\b"
@@ -207,6 +258,7 @@ RE_BRIDGE = re.compile(
 
 FLAG_ORDER = {
     "flat": 0,
+    "run_on": 0,
     "low_burst": 1,
     "borderline": 2,
     "em_dash": 3,
@@ -418,6 +470,104 @@ def _token_count(text):
     return len(RE_TOKEN.findall(text))
 
 
+def _english_ratio(tokens):
+    if not tokens:
+        return 0.0
+    hits = 0
+    for token in tokens:
+        if token.lower() in ENGLISH_STOPWORDS:
+            hits += 1
+    return hits / float(len(tokens))
+
+
+def _non_english(tokens):
+    if len(tokens) < NON_EN_MIN_TOKENS:
+        return False
+    return _english_ratio(tokens) < NON_EN_STOPWORD_FLOOR
+
+
+def _has_finite_verb(tokens):
+    for index, token in enumerate(tokens):
+        word = token.lower()
+        if word in AUX_VERBS:
+            return True
+        if len(word) < 4 or word.endswith("ss"):
+            continue
+        if word.endswith(("ous", "ics", "less", "ness")):
+            continue
+        previous = tokens[index - 1].lower() if index > 0 else ""
+        if previous in DETERMINERS or previous.isdigit() or previous in NUMBER_WORDS:
+            continue
+        if word.endswith("ed") or word.endswith("s"):
+            return True
+    return False
+
+
+def _splice_count(sentence):
+    breaks = list(RE_CLAUSE_BREAK.finditer(sentence))
+    if not breaks:
+        return 0
+    colon = sentence.find(":")
+    if colon != -1 and colon < breaks[0].start():
+        return 0
+    subordinate = bool(RE_SUBORDINATE.match(sentence))
+    count = 0
+    left_start = 0
+    for index, match in enumerate(breaks):
+        if index + 1 < len(breaks):
+            end = breaks[index + 1].start()
+        else:
+            end = len(sentence)
+        left = sentence[left_start:match.start()]
+        right = sentence[match.end():end]
+        left_start = match.end()
+        if subordinate and index == 0:
+            continue
+        if RE_COORD.match(right):
+            continue
+        left_tokens = RE_TOKEN.findall(left)
+        right_tokens = RE_TOKEN.findall(right)
+        if len(left_tokens) < 4 or len(right_tokens) < RUN_ON_SPLICE_MIN_TAIL:
+            continue
+        if not _has_finite_verb(left_tokens):
+            continue
+        if RE_CLAUSE_START.match(right) and _has_finite_verb(right_tokens[:6]):
+            count += 1
+    return count
+
+
+def _is_run_on(sentence, words):
+    structured = (
+        ";" in sentence
+        or ("(" in sentence and ")" in sentence)
+        or len(RE_LIST_MARKER.findall(sentence)) >= 2
+        or (":" in sentence and sentence.count(",") >= 3)
+    )
+    if words > RUN_ON_MAX_WORDS and not structured:
+        return True
+    if words < RUN_ON_MIN_WORDS:
+        return False
+    if structured:
+        return False
+    if (
+        words >= RUN_ON_COMMA_MIN_WORDS
+        and sentence.count(",") >= RUN_ON_MIN_COMMAS
+        and not RE_COORD.search(sentence)
+    ):
+        return True
+    return _splice_count(sentence) >= 1
+
+
+def _cadence_key(cv):
+    if cv < CV_FLAT:
+        return "flat"
+    if cv < CV_WARN:
+        return "low_burst"
+    if cv < CV_HUMAN:
+        return "borderline"
+    return None
+
+
 def _sanitize_quote(text, limit=64):
     if not text:
         return ""
@@ -460,11 +610,72 @@ def _flag(key, name, count, penalty, hard, quote):
     }
 
 
+_UNICODE_EMOJI_ADJ_RE = re.compile(r"[\u2600-\u27BF\uFE0F\U0001F000-\U0001FAFF]")
+_UNICODE_LATIN_RE = re.compile(r"[A-Za-z\u00C0-\u024F]")
+_UNICODE_CYR_OR_GREEK_RE = re.compile(r"[\u0400-\u04FF\u0370-\u03FF]")
+
+
+def check_unicode_integrity(text):
+    """Detect zero-width obfuscation, BiDi/tag smuggling, and mixed-script homoglyphs."""
+    s = str(text or "")
+    invisible = 0
+    bidi_tags = 0
+    homoglyphs = 0
+    anom_ws = 0
+    nbsp_count = 0
+    n = len(s)
+
+    for i, ch in enumerate(s):
+        cp = ord(ch)
+        if cp in (0x200B, 0x200C, 0x2060, 0x00AD, 0xFEFF):
+            invisible += 1
+        elif cp == 0x200D:
+            prev_ch = s[i - 1] if i > 0 else ""
+            next_ch = s[i + 1] if i + 1 < n else ""
+            if not _UNICODE_EMOJI_ADJ_RE.match(prev_ch) and not _UNICODE_EMOJI_ADJ_RE.match(next_ch):
+                invisible += 1
+        elif (0x202A <= cp <= 0x202E) or (0x2066 <= cp <= 0x2069) or (0xE0000 <= cp <= 0xE007F):
+            bidi_tags += 1
+        elif cp == 0x202F or (0x2000 <= cp <= 0x200A):
+            anom_ws += 1
+        elif cp == 0x00A0:
+            nbsp_count += 1
+
+    if nbsp_count > 3:
+        anom_ws += nbsp_count
+
+    for tok in re.split(r"[\s.,;:!?()[\]{}\"'<>]+", s):
+        if tok and _UNICODE_LATIN_RE.search(tok) and _UNICODE_CYR_OR_GREEK_RE.search(tok):
+            homoglyphs += 1
+
+    critical = invisible + bidi_tags + homoglyphs
+    return {
+        "status": "FLAGGED" if critical > 0 else "CLEAN",
+        "critical": critical,
+        "invisible": invisible,
+        "homoglyphs": homoglyphs,
+        "bidi_tags": bidi_tags,
+        "anomalous_whitespace": anom_ws,
+    }
+
+
 def analyze(text):
     """Score one markdown or text document and return a result dictionary."""
+    unicode_integrity = check_unicode_integrity(text)
     blocks = _parse_blocks(text)
     scan_text = "\n".join(block["text"] for block in blocks)
     flags = []
+
+    if unicode_integrity["critical"] > 0:
+        crit = unicode_integrity["critical"]
+        flags.append(_flag(
+            "unicode_integrity",
+            "unicode obfuscation / homoglyph",
+            crit,
+            25 * min(crit, 3),
+            True,
+            f"invisible={unicode_integrity['invisible']}, homoglyphs={unicode_integrity['homoglyphs']}, bidi_tags={unicode_integrity['bidi_tags']}",
+        ))
 
     em_hits = list(RE_EM_DASH.finditer(scan_text))
     em_hits.extend(RE_DOUBLE_HYPHEN.finditer(scan_text))
@@ -654,12 +865,27 @@ def analyze(text):
         ))
 
     sentence_lengths = []
+    run_on_units = []
     for block in blocks:
         if block["kind"] in ("prose", "bullet", "quote"):
             for sentence in _split_sentences(block["text"]):
                 length = _token_count(sentence)
                 if length >= 2 and len(sentence_lengths) < MAX_SENTENCES:
-                    sentence_lengths.append(length)
+                    if _is_run_on(sentence, length):
+                        run_on_units.append((length, sentence))
+                        sentence_lengths.append(min(length, CV_LENGTH_CAP))
+                    else:
+                        sentence_lengths.append(length)
+    if run_on_units:
+        longest, sample = run_on_units[0]
+        flags.append(_flag(
+            "run_on",
+            "run-on sentence",
+            len(run_on_units),
+            18 * min(len(run_on_units), 3),
+            True,
+            "%d words: %s" % (longest, sample),
+        ))
     sentence_count = len(sentence_lengths)
     cv = None
     if sentence_count >= CV_MIN_SENTENCES:
@@ -671,7 +897,8 @@ def analyze(text):
             )
             sigma = math.sqrt(variance)
             cv = sigma / mean
-            if cv < CV_FLAT:
+            cadence = _cadence_key(cv)
+            if cadence == "flat":
                 flags.append(_flag(
                     "flat",
                     "flat cadence",
@@ -680,7 +907,7 @@ def analyze(text):
                     True,
                     "CV %.2f across %d sentences" % (cv, sentence_count),
                 ))
-            elif cv < CV_WARN:
+            elif cadence == "low_burst":
                 flags.append(_flag(
                     "low_burst",
                     "low burstiness",
@@ -689,7 +916,7 @@ def analyze(text):
                     True,
                     "CV %.2f across %d sentences" % (cv, sentence_count),
                 ))
-            elif cv < CV_HUMAN:
+            elif cadence == "borderline":
                 flags.append(_flag(
                     "borderline",
                     "borderline cadence",
@@ -727,12 +954,16 @@ def analyze(text):
                   for tok in RE_TOKEN.findall(b["text"])]
     total_words = len(all_tokens)
     mtld = _compute_mtld(all_tokens)
+    english_ratio = _english_ratio(all_tokens)
+    non_english = _non_english(all_tokens)
     structure_density = _compute_structure_density(blocks, total_words)
     advisory = {
         "insufficient_sentences": insufficient,
         "lexical_mtld": mtld,
         "structure_density": structure_density,
         "ref_band": "external reference, Chinese corpus, not calibrated on English",
+        "non_english_detected": non_english,
+        "english_stopword_ratio": round(english_ratio, 3),
     }
 
     return {
@@ -746,6 +977,7 @@ def analyze(text):
         "fail_reason": fail_reason,
         "pass": fail_reason is None,
         "worst": flags[0] if flags else None,
+        "unicode_integrity": unicode_integrity,
         "advisory": advisory,
     }
 
@@ -822,6 +1054,11 @@ def report_lines(result, source=None):
     lines.append(
         "- Pro Cockpit: Full Voice DNA & repair workbench at %s" % utm_url(source)
     )
+    if result.get("advisory", {}).get("non_english_detected"):
+        lines.append(
+            "[advisory] Non-English draft detected; lexical filters are "
+            "calibrated for English only."
+        )
     return lines
 
 
@@ -865,23 +1102,27 @@ def _json_result(label, result, source=None):
 
 
 def _clean_summary(label, result):
+    advisory = result.get("advisory", {})
+    note = ""
+    if advisory.get("non_english_detected"):
+        note = " [advisory: non-English draft, lexical filters are English-only]"
     if result["score"] is None:
         return (
             "[grai-gate] clean: %s (score n/a, CV n/a, "
-            "insufficient sentences to measure rhythm)" % label
+            "insufficient sentences to measure rhythm)%s" % (label, note)
         )
     cv_text = "n/a" if result["cv"] is None else "%.2f" % result["cv"]
     names = ", ".join(item["name"] for item in result["flags"])
-    mtld = result.get("advisory", {}).get("lexical_mtld")
+    mtld = advisory.get("lexical_mtld")
     adv_note = (", MTLD %.1f" % mtld) if mtld else ""
     if names:
         return (
-            "[grai-gate] clean: %s (score %d/100, CV %s%s, soft flags: %s)"
-            % (label, result["score"], cv_text, adv_note, names)
+            "[grai-gate] clean: %s (score %d/100, CV %s%s, soft flags: %s)%s"
+            % (label, result["score"], cv_text, adv_note, names, note)
         )
     return (
-        "[grai-gate] clean: %s (score %d/100, CV %s%s, 0 flags)"
-        % (label, result["score"], cv_text, adv_note)
+        "[grai-gate] clean: %s (score %d/100, CV %s%s, 0 flags)%s"
+        % (label, result["score"], cv_text, adv_note, note)
     )
 
 
