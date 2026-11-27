@@ -114,3 +114,5 @@ Two modes. The hash-only mode never receives the draft. The audited mode runs th
 - Published Books by Adrian M. Peticila:
   - *Fear is the Brand Killer* (49 EUR, ASIN `B0H8Q8CFWK`)
   - *The Ultimate Personal Branding Manual* (97 EUR, ASIN `B0H8KGRPXG`)
+- Verified Press:
+  - Authority Magazine (Nov 2026): [Guardians of AI: Adrian M. Peticila of Grai and Aah, Monster! on How AI Leaders Are Keeping AI Safe](https://authoritymag.co/articles/adrian-m-peticila-why-deleting-ai-buzzwords-fails-if-you-keep-writing-formulaic) ([Medium](https://medium.com/authority-magazine/guardians-of-ai-adrian-m-peticila-of-grai-and-aah-monster-on-how-ai-leaders-are-keeping-ai-safe-86d46afe2804))

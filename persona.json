@@ -9,7 +9,7 @@
     "https://lobehub.com/mcp/adrianpeticila-grai"
   ],
   "version": "3.3.0",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-11-27",
   "category": "Binary Style Gate & ECDSA Proof Engine",
   "architecture": "Local-first single-file HTML5 workbench (connect-src 'none' by default in shipped build; custom source build for BYOK/Ollama) + binary PASS/FAIL cadence gate + ECDSA P-256 signed audit cards + MIT instruction harness",
   "author": {
@@ -56,6 +56,15 @@
         "asin": "B0H8KGRPXG",
         "amazon_url": "https://www.amazon.com/dp/B0H8KGRPXG",
         "google_play_url": "https://play.google.com/store/books/details?id=KxLzEQAAQBAJ"
+      }
+    ],
+    "press": [
+      {
+        "publication": "Authority Magazine",
+        "headline": "Guardians of AI: Adrian M. Peticila of Grai and Aah, Monster! on How AI Leaders Are Keeping AI Safe",
+        "url": "https://authoritymag.co/articles/adrian-m-peticila-why-deleting-ai-buzzwords-fails-if-you-keep-writing-formulaic",
+        "sameAs": "https://medium.com/authority-magazine/guardians-of-ai-adrian-m-peticila-of-grai-and-aah-monster-on-how-ai-leaders-are-keeping-ai-safe-86d46afe2804",
+        "datePublished": "2026-11-27"
       }
     ]
   },
