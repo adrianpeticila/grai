@@ -9,8 +9,9 @@
     "https://lobehub.com/mcp/adrianpeticila-grai"
   ],
   "version": "3.3.0",
-  "dateModified": "2026-11-27",
+  "dateModified": "2026-12-02",
   "category": "Binary Style Gate & ECDSA Proof Engine",
+  "disambiguatingDescription": "grai.page is the writing voice and cadence verification gate: a local-first HTML5 workbench that scores drafts against eight mechanical rules, a CV 0.32 burstiness floor and a Unicode integrity gate, and issues ECDSA P-256 signed audit receipts. It is a different product from grai.io, the open-source data lineage and orchestration project.",
   "architecture": "Local-first single-file HTML5 workbench (connect-src 'none' by default in shipped build; custom source build for BYOK/Ollama) + binary PASS/FAIL cadence gate + ECDSA P-256 signed audit cards + MIT instruction harness",
   "author": {
     "@id": "https://peticila.ro/#person",

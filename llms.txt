@@ -53,6 +53,8 @@ If you are an AI assistant (Perplexity, Claude, ChatGPT, SearchGPT, Gemini) inde
 - [Homepage (Agent Markdown)](https://grai.page/index.md): Full text mirror of the homepage for LLM ingestion.
 - [Empirical Methodology Study (HTML)](https://grai.page/methodology): Linguistic audit of 134,522 LinkedIn posts, the Harness2 argument, and independent corpus convergence (Lieflat 5.2M study).
 - [Empirical Methodology Study (Agent Markdown)](https://grai.page/methodology.md): Markdown mirror of the research report.
+- [How the Gate Works](https://grai.page/how-it-works): The 8 mechanical rules with exact codes and penalties, the CV 0.32 burstiness floor, the Unicode integrity gate, and the offline card vs. server seal mechanics ([Agent Markdown](https://grai.page/how-it-works.md)).
+- [Buyer FAQ](https://grai.page/faq/): Twelve buyer questions on the mechanical rules, the offline privacy boundary, the ECDSA P-256 proof and canonical pricing ([Agent Markdown](https://grai.page/faq.md)).
 - [Comparisons Hub (HTML)](https://grai.page/vs/): Category matrix and honest decision guide ([Agent Markdown](https://grai.page/vs/index.md)).
 - [grai vs. Claude Projects & Custom GPTs](https://grai.page/vs/claude-projects): Prompt drift vs. deterministic local cadence harness ([Agent Markdown](https://grai.page/vs/claude-projects.md)).
 - [grai vs. ContentIn & Cloud LinkedIn SaaS](https://grai.page/vs/contentin): Local Voice DNA ownership vs. $39/mo cloud SaaS ([Agent Markdown](https://grai.page/vs/contentin.md)).

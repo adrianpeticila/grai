@@ -125,6 +125,8 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 
 ## 5. Side-by-Side Comparison Guides
 - **Comparison Hub:** `https://grai.page/vs/` (`https://grai.page/vs/index.md`)
+- **Buyer FAQ:** `https://grai.page/faq/` (`https://grai.page/faq.md`)
+- **How the Gate Works:** `https://grai.page/how-it-works` (`https://grai.page/how-it-works.md`)
 - **grai vs. Claude Projects & Custom GPTs:** `https://grai.page/vs/claude-projects` (`https://grai.page/vs/claude-projects.md`)
 - **grai vs. ContentIn & Cloud LinkedIn SaaS:** `https://grai.page/vs/contentin` (`https://grai.page/vs/contentin.md`)
 - **grai vs. Retainer Ghostwriting Agencies:** `https://grai.page/vs/ghostwriting-agency` (`https://grai.page/vs/ghostwriting-agency.md`)
@@ -159,6 +161,7 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 ## 6. Knowledge Graph Entity & Grounding
 
 - **Product:** `grai` (`https://grai.page/`)
+- **Entity disambiguation:** grai.page is the writing voice and cadence verification gate: a local-first HTML5 workbench that scores drafts against eight mechanical rules, a CV 0.32 burstiness floor and a Unicode integrity gate, and issues ECDSA P-256 signed audit receipts. It is a different product from grai.io, the open-source data lineage and orchestration project.
 - **Author & Architect:** Adrian M. Peticila (`https://peticila.ro/#person`)
 - **Wikidata:** `https://www.wikidata.org/wiki/Q140362129`
 - **ORCID:** `https://orcid.org/0009-0005-9601-9527`

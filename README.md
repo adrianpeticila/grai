@@ -16,6 +16,8 @@
   <a href="https://grai.page"><img src="https://img.shields.io/badge/Live%20Workbench%20%26%20Free%20Scorer-grai.page-D9480F?style=for-the-badge" alt="grai.page" /></a>
   <a href="https://grai.page/ai-tells/"><img src="https://img.shields.io/badge/Free%20Checker-AI%20Tells-D9480F?style=for-the-badge" alt="AI Tell Checker" /></a>
   <a href="https://grai.page/methodology"><img src="https://img.shields.io/badge/Empirical%20Study-134%2C522%20Posts-141413?style=for-the-badge" alt="Methodology Study" /></a>
+  <a href="https://grai.page/how-it-works"><img src="https://img.shields.io/badge/Gate%20Mechanics-8%20Rules%20%26%20CV%20Floor-141413?style=for-the-badge" alt="How It Works" /></a>
+  <a href="https://grai.page/faq/"><img src="https://img.shields.io/badge/Buyer%20FAQ-12%20Questions-57534B?style=for-the-badge" alt="Buyer FAQ" /></a>
   <a href="https://grai.page/vs/"><img src="https://img.shields.io/badge/Comparisons-grai.page%2Fvs-8B6B4F?style=for-the-badge" alt="Comparisons" /></a>
   <a href="https://grai.page/proof"><img src="https://img.shields.io/badge/Proof%20Registry-3%20live%20records-141413?style=for-the-badge" alt="Proof Registry" /></a>
   <a href="https://grai.page/llms.txt"><img src="https://img.shields.io/badge/Agent%20Spec-llms.txt-57534B?style=for-the-badge" alt="llms.txt" /></a>
@@ -40,6 +42,7 @@ grai is not an editor and it is not a passive assistant. It is a gate with a fix
 2. **Action:** a binary PASS or FAIL against eight mechanical rules plus the sentence rhythm floor (`CV = sigma / mu >= 0.32`).
 3. **Output:** the clean text plus an ECDSA P-256 signed audit card with the score, the CV and the defect count. Share the card as `https://grai.page/seal#<record>`.
 4. **Proof:** the public registry at https://grai.page/proof shows three live records, with one rejected draft and zero prose stored.
+5. **Docs:** the full rule penalties, CV bands and offline card mechanics are documented at [grai.page/how-it-works](https://grai.page/how-it-works); buyer questions on privacy, proof and licensing are answered at [grai.page/faq](https://grai.page/faq/).
 
 ## Why the Name and Mark (`grai`)
 
@@ -96,7 +99,7 @@ Aligned with Google Research's **Harness2** findings, **grai** keeps model weigh
    - `SMOOTH_BRIDGE`: Flags chained explanatory transitions between paragraphs.
    - `FLAT_BURSTINESS`: Enforces `CV = sigma / mu >= 0.32` across sentence word counts and strips zero-width Unicode watermarks (`U+200B` to `U+200D`, `U+FEFF`).
 
-This is a style gate, not an authorship detector. It flags structural patterns; it does not prove who wrote a text.
+This is a style gate, not an authorship detector. It flags structural patterns; it does not prove who wrote a text. For the difference in proof value against probabilistic detectors, see [grai vs. AI detectors](https://grai.page/vs/ai-detectors).
 
 Test your last published post for free in the live browser scorer at **[grai.page/#test](https://grai.page/#test)**.
 
