@@ -169,3 +169,13 @@ Published on PyPI as `grai-mcp`. Every client below runs the same stdio server, 
     }
   }
 }
+```
+
+## Sponsor
+
+grai is free and stays free. Sponsorships cover CI/CD compute and ongoing maintenance of my open-source work.
+
+- **$25/month:** your name and link in the README, plus priority triage on issues you file.
+- **$100/month:** your logo in the README, plus prioritized bug reports and feature requests.
+
+[Become a sponsor](https://github.com/sponsors/adrianpeticila)
