@@ -93,7 +93,7 @@ class GateSanitizationUnitTest(unittest.TestCase):
                 # C0, DEL, and C1 control bytes
                 self.assertEqual(strip("a\x00\x07\x08\x0b\x0c\x1fb\x7fc\x80\x85\x9fd"), "abcd")
                 # Preserve regular spaces and printable Unicode
-                prose = "Café naïve — 日本語 text with spaces"
+                prose = "Café naïve \u2014 日本語 text with spaces"
                 self.assertEqual(strip(prose), prose)
 
     def test_sanitize_quote_strips_before_truncation_and_preserves_word_breaks(self):
@@ -175,7 +175,7 @@ class GateSanitizationCLITest(unittest.TestCase):
                         }
                     }
                 ).encode("utf-8")
-                hook_proc = _run_gate(script, [], stdin_bytes=payload)
+                hook_proc = _run_gate(script, ["--hook"], stdin_bytes=payload)
                 self.assertEqual(hook_proc.returncode, 0)
                 self.assertEqual(hook_proc.stdout.strip(), b"{}")
                 self.assertIn(b"Worst offender:", hook_proc.stderr)
