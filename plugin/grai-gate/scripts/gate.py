@@ -1088,8 +1088,15 @@ def run_cli(argv):
     paths = []
     json_mode = False
     verbose = False
+    options_done = False
 
     for argument in argv:
+        if options_done:
+            paths.append(argument)
+            continue
+        if argument == DOUBLE_HYPHEN:
+            options_done = True
+            continue
         if argument in ("-h", "--help"):
             sys.stdout.write(USAGE)
             return 0

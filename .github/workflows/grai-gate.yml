@@ -31,4 +31,4 @@ jobs:
             echo "No markdown file survives the diff."
             exit 0
           fi
-          printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 python3 plugin/grai-gate/scripts/gate.py -v
+          printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 python3 plugin/grai-gate/scripts/gate.py -v --

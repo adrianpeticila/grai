@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 TIMEOUT = 20
@@ -197,6 +198,89 @@ class ScoreOfflineContractTest(unittest.TestCase):
 
         self.assertTrue(result.get("isError"))
         self.assertEqual(self.network_calls, [])
+
+
+class GateCliEndOfOptionsTest(unittest.TestCase):
+    GATE_SCRIPT = SRC / "grai_mcp" / "gate.py"
+    CLEAN_TEXT = (
+        "# A gate, not a cheerleader\n\n"
+        "Buy it now.\n\n"
+        "Post blur hits the moment five tools write with one template voice, "
+        "so I cut the draft to one sentence and watched the room lean in.\n\n"
+        "Ship smaller.\n\n"
+        "The fix is a gate that reads after the write and stays quiet when the "
+        "draft already sounds like a person typed it by hand at some ungodly hour.\n\n"
+        "That is the whole idea.\n"
+    )
+    FAILING_TEXT = (
+        "Here's why the demo kills the deal.\n"
+        "Buyers stall on credibility.\n"
+        "A noisy room went quiet fast.\n"
+        "Proof beats promises in month two.\n"
+    )
+
+    def _run_gate(self, args, cwd, stdin_text=None):
+        return subprocess.run(
+            [sys.executable, str(self.GATE_SCRIPT)] + list(args),
+            input=stdin_text,
+            capture_output=True,
+            text=True,
+            cwd=str(cwd),
+            timeout=TIMEOUT,
+        )
+
+    def test_end_of_options_scans_dash_h_and_failing_draft(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            root = Path(tmpdir)
+            (root / "failing_draft.md").write_text(self.FAILING_TEXT, encoding="utf-8")
+            (root / "-h").write_text(self.CLEAN_TEXT, encoding="utf-8")
+
+            proc = self._run_gate(["--", "failing_draft.md", "-h"], cwd=root)
+            self.assertEqual(proc.returncode, 1)
+            self.assertNotIn("Usage:", proc.stdout)
+            self.assertIn("[grai-gate] Slop Score:", proc.stdout)
+            self.assertEqual(proc.stderr, "")
+
+            proc_verbose = self._run_gate(["-v", "--", "failing_draft.md", "-h"], cwd=root)
+            self.assertEqual(proc_verbose.returncode, 1)
+            self.assertIn("File: failing_draft.md", proc_verbose.stdout)
+            self.assertIn("clean: -h", proc_verbose.stdout)
+
+    def test_end_of_options_scans_dash_prefixed_filename_with_flags(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            root = Path(tmpdir)
+            (root / "-marker.md").write_text(self.FAILING_TEXT, encoding="utf-8")
+
+            proc = self._run_gate(["-v", "--", "-marker.md"], cwd=root)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("[grai-gate] Slop Score:", proc.stdout)
+            self.assertEqual(proc.stderr, "")
+
+            proc_json = self._run_gate(["-j", "--", "-marker.md"], cwd=root)
+            self.assertEqual(proc_json.returncode, 1)
+            payload = json.loads(proc_json.stdout)
+            self.assertFalse(payload["pass"])
+            self.assertEqual(payload["file"], "-marker.md")
+
+    def test_end_of_options_allows_literal_double_dash_filename(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            root = Path(tmpdir)
+            (root / "--").write_text(self.FAILING_TEXT, encoding="utf-8")
+
+            proc = self._run_gate(["--", "--"], cwd=root)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("[grai-gate] Slop Score:", proc.stdout)
+            self.assertEqual(proc.stderr, "")
+
+    def test_end_of_options_with_no_files_uses_stdin(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            proc = self._run_gate(["--"], cwd=tmpdir, stdin_text=self.FAILING_TEXT)
+            self.assertEqual(proc.returncode, 1)
+            self.assertTrue(proc.stdout.startswith("[grai-gate] Slop Score:"))
+
+            proc_clean = self._run_gate(["-v", "--"], cwd=tmpdir, stdin_text=self.CLEAN_TEXT)
+            self.assertEqual(proc_clean.returncode, 0)
+            self.assertIn("clean:", proc_clean.stdout)
 
 
 if __name__ == "__main__":

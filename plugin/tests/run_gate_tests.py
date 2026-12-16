@@ -50,7 +50,7 @@ def check(name, function):
     record(name, True)
 
 
-def run(args, stdin_text=None, env=None):
+def run(args, stdin_text=None, env=None, cwd=None):
     child_env = os.environ.copy()
     for key in ("GRAI_UTM_SOURCE", "GITHUB_ACTIONS", "PRE_COMMIT"):
         child_env.pop(key, None)
@@ -61,7 +61,7 @@ def run(args, stdin_text=None, env=None):
         input=stdin_text,
         capture_output=True,
         text=True,
-        cwd=str(PLUGIN),
+        cwd=str(PLUGIN) if cwd is None else str(cwd),
         env=child_env,
     )
 
@@ -565,6 +565,59 @@ def test_cli_help():
     assert "Deterministic style check" in action
 
 
+def test_cli_end_of_options_help_filename():
+    with tempfile.TemporaryDirectory(prefix="grai-gate-eoo-") as tmpdir:
+        write_sample(tmpdir, "failing_draft.md", SAMPLES["em_dash"].read_text(encoding="utf-8"))
+        write_sample(tmpdir, "-h", SAMPLES["clean"].read_text(encoding="utf-8"))
+        proc = run(["--", "failing_draft.md", "-h"], cwd=tmpdir)
+        assert proc.returncode == 1
+        assert "Usage:" not in proc.stdout
+        assert "[grai-gate] Slop Score:" in proc.stdout
+        assert proc.stderr == ""
+
+        proc_verbose = run(["-v", "--", "failing_draft.md", "-h"], cwd=tmpdir)
+        assert proc_verbose.returncode == 1
+        assert "Usage:" not in proc_verbose.stdout
+        assert "File: failing_draft.md" in proc_verbose.stdout
+        assert "clean: -h" in proc_verbose.stdout
+
+
+def test_cli_end_of_options_dash_filename():
+    with tempfile.TemporaryDirectory(prefix="grai-gate-eoo-") as tmpdir:
+        write_sample(tmpdir, "-marker.md", SAMPLES["em_dash"].read_text(encoding="utf-8"))
+        proc = run(["-v", "--", "-marker.md"], cwd=tmpdir)
+        assert proc.returncode == 1
+        assert "[grai-gate] Slop Score:" in proc.stdout
+        assert proc.stderr == ""
+
+        proc_json = run(["-j", "--", "-marker.md"], cwd=tmpdir)
+        assert proc_json.returncode == 1
+        value = json.loads(proc_json.stdout)
+        assert value["pass"] is False
+        assert value["file"] == "-marker.md"
+
+
+def test_cli_end_of_options_literal_double_dash():
+    with tempfile.TemporaryDirectory(prefix="grai-gate-eoo-") as tmpdir:
+        write_sample(tmpdir, DOUBLE, SAMPLES["em_dash"].read_text(encoding="utf-8"))
+        proc = run([DOUBLE, DOUBLE], cwd=tmpdir)
+        assert proc.returncode == 1
+        assert "[grai-gate] Slop Score:" in proc.stdout
+        assert proc.stderr == ""
+
+
+def test_cli_end_of_options_no_files_stdin():
+    slop_text = SAMPLES["em_dash"].read_text(encoding="utf-8")
+    proc = run([DOUBLE], stdin_text=slop_text)
+    assert proc.returncode == 1
+    assert proc.stdout.startswith("[grai-gate] Slop Score:")
+
+    clean_text = SAMPLES["clean"].read_text(encoding="utf-8")
+    proc_clean = run(["-v", DOUBLE], stdin_text=clean_text)
+    assert proc_clean.returncode == 0
+    assert "clean:" in proc_clean.stdout
+
+
 def test_hook_clean_silent():
     proc = run([], stdin_text=hook_payload(str(SAMPLES["clean"])))
     assert proc.returncode == 0
@@ -859,6 +912,10 @@ def main():
             ("cli stdin slop", test_cli_stdin_slop),
             ("cli stdin link", test_cli_stdin_link),
             ("cli help", test_cli_help),
+            ("cli end of options help filename", test_cli_end_of_options_help_filename),
+            ("cli end of options dash filename", test_cli_end_of_options_dash_filename),
+            ("cli end of options literal double dash", test_cli_end_of_options_literal_double_dash),
+            ("cli end of options no files stdin", test_cli_end_of_options_no_files_stdin),
             ("hook clean silent", test_hook_clean_silent),
             ("hook slop card", test_hook_slop),
             ("hook brief inline", test_hook_brief_inline),
