@@ -117,6 +117,31 @@ TOOLS = [
 ]
 
 
+def _json_loads_bounded(raw, max_depth=64):
+    depth = 0
+    in_string = False
+    escaped = False
+    for ch in raw:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        else:
+            if ch == '"':
+                in_string = True
+            elif ch in "{[":
+                depth += 1
+                if depth > max_depth:
+                    raise ValueError("JSON nesting depth exceeds %d" % max_depth)
+            elif ch in "}]":
+                if depth > 0:
+                    depth -= 1
+    return json.loads(raw)
+
+
 def _post_json(path, payload, timeout=25):
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
@@ -275,7 +300,7 @@ def call_tool(name, arguments):
         if not raw:
             return _tool_error("record_json is required")
         try:
-            record = json.loads(raw)
+            record = _json_loads_bounded(raw)
         except (ValueError, RecursionError) as exc:
             return _tool_error("record_json is not valid JSON: %s" % exc)
         try:
@@ -299,6 +324,7 @@ def handle(message):
         }
 
     method = message.get("method")
+    has_id = "id" in message
     message_id = message.get("id")
     raw_params = message.get("params")
     if raw_params is None:
@@ -306,7 +332,7 @@ def handle(message):
     elif isinstance(raw_params, dict):
         params = raw_params
     else:
-        if message_id is None:
+        if not has_id:
             return None
         return {
             "jsonrpc": "2.0",
@@ -346,7 +372,7 @@ def handle(message):
         elif isinstance(raw_arguments, dict):
             arguments = raw_arguments
         else:
-            if message_id is None:
+            if not has_id:
                 return None
             return {
                 "jsonrpc": "2.0",
@@ -400,7 +426,7 @@ def handle(message):
             "error": {"code": -32002, "message": "Resource not found: %s" % uri},
         }
 
-    if message_id is None:
+    if not has_id:
         return None
 
     return {
@@ -416,7 +442,7 @@ def main():
         if not line:
             continue
         try:
-            message = json.loads(line)
+            message = _json_loads_bounded(line)
         except (ValueError, RecursionError):
             response = {
                 "jsonrpc": "2.0",
@@ -427,8 +453,9 @@ def main():
             try:
                 response = handle(message)
             except Exception:
-                message_id = message.get("id") if isinstance(message, dict) else None
-                if isinstance(message, dict) and message_id is None:
+                has_id = isinstance(message, dict) and "id" in message
+                message_id = message.get("id") if has_id else None
+                if isinstance(message, dict) and not has_id:
                     response = None
                 else:
                     response = {

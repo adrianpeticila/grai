@@ -8,6 +8,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -19,6 +21,7 @@ PLUGIN_SERVER_PATH = REPO_ROOT / "plugin" / "grai-gate" / "mcp_server.py"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+import grai_mcp.gate as gate  # noqa: E402
 import grai_mcp.server as server  # noqa: E402
 
 
@@ -224,6 +227,157 @@ class ScoreOfflineContractTest(unittest.TestCase):
         self.assertEqual(self.network_calls, [])
 
 
+class SecurityAndLimitsTest(unittest.TestCase):
+    def test_html_comments_stripped_and_edge_cases(self):
+        self.assertEqual(
+            gate._strip_html_comments("alpha<!--hidden-->beta"),
+            "alpha beta",
+        )
+        self.assertEqual(
+            gate._strip_html_comments("a<!--1--><!--2-->b"),
+            "a  b",
+        )
+        self.assertEqual(
+            gate._strip_html_comments("a\n<!--\nline1\nline2\n-->\nb"),
+            "a\n \nb",
+        )
+        self.assertEqual(
+            gate._strip_html_comments("x<!-- outer <!-- inner -->y"),
+            "x y",
+        )
+        self.assertEqual(
+            gate._strip_html_comments("keep <!-- trailing text"),
+            "keep <!-- trailing text",
+        )
+        self.assertEqual(
+            gate._strip_html_comments("a<!--ok-->b<!--unclosed"),
+            "a b<!--unclosed",
+        )
+
+        # Closed comment containing an em dash should not be flagged.
+        clean_with_comment = (
+            "Short line.\n"
+            "<!-- " + gate.EM_DASH + " hidden slop -->\n"
+            "A much longer sentence follows to keep the rhythm varied and natural.\n"
+            "Stop.\n"
+            "Another medium sentence rounds out the short sample.\n"
+        )
+        res = gate.analyze(clean_with_comment)
+        self.assertFalse(any(f["key"] == "em_dash" for f in res["flags"]))
+
+    def test_unclosed_html_comments_linear_time(self):
+        burst = "<!--" * 20000
+        t0 = time.perf_counter()
+        self.assertEqual(gate._strip_html_comments(burst), burst)
+        gate._parse_blocks(burst)
+        self.assertLess(time.perf_counter() - t0, 0.1)
+
+        t1 = time.perf_counter()
+        gate.analyze(burst)
+        self.assertLess(time.perf_counter() - t1, 0.25)
+
+    def test_analyze_enforces_max_chars(self):
+        with self.assertRaises(ValueError):
+            gate.analyze("a" * (gate.MAX_CHARS + 1))
+
+    def test_score_draft_rejects_oversized_input(self):
+        res = server.call_tool(
+            "grai_score_draft",
+            {"text": "a" * (gate.MAX_CHARS + 5)},
+        )
+        self.assertTrue(res.get("isError"))
+
+    def test_open_workbench_rejects_oversized_input(self):
+        res = server.call_tool(
+            "grai_open_workbench",
+            {"text": "a" * (gate.MAX_CHARS + 5)},
+        )
+        self.assertTrue(res.get("isError"))
+
+
+class GateCliEndOfOptionsTest(unittest.TestCase):
+    GATE_SCRIPT = SRC / "grai_mcp" / "gate.py"
+    CLEAN_TEXT = (
+        "# A gate, not a cheerleader\n\n"
+        "Buy it now.\n\n"
+        "Post blur hits the moment five tools write with one template voice, "
+        "so I cut the draft to one sentence and watched the room lean in.\n\n"
+        "Ship smaller.\n\n"
+        "The fix is a gate that reads after the write and stays quiet when the "
+        "draft already sounds like a person typed it by hand at some ungodly hour.\n\n"
+        "That is the whole idea.\n"
+    )
+    FAILING_TEXT = (
+        "Here's why the demo kills the deal.\n"
+        "Buyers stall on credibility.\n"
+        "A noisy room went quiet fast.\n"
+        "Proof beats promises in month two.\n"
+    )
+
+    def _run_gate(self, args, cwd, stdin_text=None):
+        return subprocess.run(
+            [sys.executable, str(self.GATE_SCRIPT)] + list(args),
+            input=stdin_text,
+            capture_output=True,
+            text=True,
+            cwd=str(cwd),
+            timeout=TIMEOUT,
+        )
+
+    def test_end_of_options_scans_dash_h_and_failing_draft(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            root = Path(tmpdir)
+            (root / "failing_draft.md").write_text(self.FAILING_TEXT, encoding="utf-8")
+            (root / "-h").write_text(self.CLEAN_TEXT, encoding="utf-8")
+
+            proc = self._run_gate(["--", "failing_draft.md", "-h"], cwd=root)
+            self.assertEqual(proc.returncode, 1)
+            self.assertNotIn("Usage:", proc.stdout)
+            self.assertIn("[grai-gate] Slop Score:", proc.stdout)
+            self.assertEqual(proc.stderr, "")
+
+            proc_verbose = self._run_gate(["-v", "--", "failing_draft.md", "-h"], cwd=root)
+            self.assertEqual(proc_verbose.returncode, 1)
+            self.assertIn("File: failing_draft.md", proc_verbose.stdout)
+            self.assertIn("clean: -h", proc_verbose.stdout)
+
+    def test_end_of_options_scans_dash_prefixed_filename_with_flags(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            root = Path(tmpdir)
+            (root / "-marker.md").write_text(self.FAILING_TEXT, encoding="utf-8")
+
+            proc = self._run_gate(["-v", "--", "-marker.md"], cwd=root)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("[grai-gate] Slop Score:", proc.stdout)
+            self.assertEqual(proc.stderr, "")
+
+            proc_json = self._run_gate(["-j", "--", "-marker.md"], cwd=root)
+            self.assertEqual(proc_json.returncode, 1)
+            payload = json.loads(proc_json.stdout)
+            self.assertFalse(payload["pass"])
+            self.assertEqual(payload["file"], "-marker.md")
+
+    def test_end_of_options_allows_literal_double_dash_filename(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            root = Path(tmpdir)
+            (root / "--").write_text(self.FAILING_TEXT, encoding="utf-8")
+
+            proc = self._run_gate(["--", "--"], cwd=root)
+            self.assertEqual(proc.returncode, 1)
+            self.assertIn("[grai-gate] Slop Score:", proc.stdout)
+            self.assertEqual(proc.stderr, "")
+
+    def test_end_of_options_with_no_files_uses_stdin(self):
+        with tempfile.TemporaryDirectory(prefix="grai-mcp-gate-") as tmpdir:
+            proc = self._run_gate(["--"], cwd=tmpdir, stdin_text=self.FAILING_TEXT)
+            self.assertEqual(proc.returncode, 1)
+            self.assertTrue(proc.stdout.startswith("[grai-gate] Slop Score:"))
+
+            proc_clean = self._run_gate(["-v", "--"], cwd=tmpdir, stdin_text=self.CLEAN_TEXT)
+            self.assertEqual(proc_clean.returncode, 0)
+            self.assertIn("clean:", proc_clean.stdout)
+
+
 class MalformedInputResilienceTest(unittest.TestCase):
     def _server_commands(self):
         env = dict(os.environ)
@@ -319,6 +473,25 @@ class MalformedInputResilienceTest(unittest.TestCase):
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 self.assertEqual(responses, [{"jsonrpc": "2.0", "id": 99, "result": {}}])
 
+    def test_explicit_null_id_receives_error_response(self):
+        payload = (
+            '{"jsonrpc":"2.0","id":null,"method":"tools/call","params":["marker"]}\n'
+            '{"jsonrpc":"2.0","id":null,"method":"tools/call","params":{"name":"grai_score_draft","arguments":["marker"]}}\n'
+            '{"jsonrpc":"2.0","id":null,"method":"unknown/method"}\n'
+            '{"jsonrpc":"2.0","method":"unknown/method"}\n'
+        )
+        for label, cmd, env in self._server_commands():
+            with self.subTest(server=label):
+                proc, responses = _run_raw(cmd, payload, env=env)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(len(responses), 3)
+                self.assertEqual(responses[0]["id"], None)
+                self.assertEqual(responses[0]["error"]["code"], -32602)
+                self.assertEqual(responses[1]["id"], None)
+                self.assertEqual(responses[1]["error"]["code"], -32602)
+                self.assertEqual(responses[2]["id"], None)
+                self.assertEqual(responses[2]["error"]["code"], -32601)
+
     def test_main_guards_unexpected_handler_exception(self):
         for label, mod in self._server_modules():
             with self.subTest(server=label):
@@ -331,6 +504,7 @@ class MalformedInputResilienceTest(unittest.TestCase):
 
                 stdin_data = (
                     '{"jsonrpc":"2.0","id":7,"method":"boom"}\n'
+                    '{"jsonrpc":"2.0","id":null,"method":"boom"}\n'
                     '{"jsonrpc":"2.0","method":"boom"}\n'
                     '{"jsonrpc":"2.0","id":99,"method":"ping"}\n'
                 )
@@ -348,12 +522,14 @@ class MalformedInputResilienceTest(unittest.TestCase):
                     for line in stdout_buf.getvalue().splitlines()
                     if line.strip()
                 ]
-                self.assertEqual(len(responses), 2)
+                self.assertEqual(len(responses), 3)
                 self.assertEqual(responses[0]["id"], 7)
                 self.assertEqual(responses[0]["error"]["code"], -32603)
                 self.assertEqual(responses[0]["error"]["message"], "Internal error")
                 self.assertNotIn("secret internal details", json.dumps(responses[0]))
-                self.assertEqual(responses[1], {"jsonrpc": "2.0", "id": 99, "result": {}})
+                self.assertEqual(responses[1]["id"], None)
+                self.assertEqual(responses[1]["error"]["code"], -32603)
+                self.assertEqual(responses[2], {"jsonrpc": "2.0", "id": 99, "result": {}})
 
     def test_omitted_and_null_params_and_arguments_remain_valid(self):
         payload = (
