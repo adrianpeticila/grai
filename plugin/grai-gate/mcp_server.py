@@ -141,8 +141,13 @@ def _tool_error(message):
 
 
 def call_tool(name, arguments):
+    if arguments is None:
+        arguments = {}
+    elif not isinstance(arguments, dict):
+        return _tool_error("arguments must be an object")
+
     if name == "grai_score_draft":
-        text = str((arguments or {}).get("text") or "")
+        text = str(arguments.get("text") or "")
         if not text.strip():
             return _tool_error("text is required")
         try:
@@ -151,10 +156,10 @@ def call_tool(name, arguments):
             return _tool_error("grai score failed: %s" % exc)
 
     if name == "grai_issue_agency_seal":
-        text = str((arguments or {}).get("text") or "")
-        license_key = str((arguments or {}).get("license_key") or "").strip()
-        agency_name = str((arguments or {}).get("agency_name") or "").strip()
-        client_ref = str((arguments or {}).get("client_ref") or "").strip()
+        text = str(arguments.get("text") or "")
+        license_key = str(arguments.get("license_key") or "").strip()
+        agency_name = str(arguments.get("agency_name") or "").strip()
+        client_ref = str(arguments.get("client_ref") or "").strip()
         if not text.strip():
             return _tool_error("text is required")
         if not license_key:
@@ -178,12 +183,12 @@ def call_tool(name, arguments):
         return _tool_result(json.dumps(result, indent=2, ensure_ascii=False))
 
     if name == "grai_verify_seal":
-        raw = str((arguments or {}).get("record_json") or "").strip()
+        raw = str(arguments.get("record_json") or "").strip()
         if not raw:
             return _tool_error("record_json is required")
         try:
             record = json.loads(raw)
-        except ValueError as exc:
+        except (ValueError, RecursionError) as exc:
             return _tool_error("record_json is not valid JSON: %s" % exc)
         try:
             result = _post_json("/api/verify", {"record": record})
@@ -204,7 +209,19 @@ def handle(message):
 
     method = message.get("method")
     message_id = message.get("id")
-    params = message.get("params") or {}
+    raw_params = message.get("params")
+    if raw_params is None:
+        params = {}
+    elif isinstance(raw_params, dict):
+        params = raw_params
+    else:
+        if message_id is None:
+            return None
+        return {
+            "jsonrpc": "2.0",
+            "id": message_id,
+            "error": {"code": -32602, "message": "Invalid params: params must be an object"},
+        }
 
     if method == "initialize":
         return {
@@ -232,7 +249,22 @@ def handle(message):
 
     if method == "tools/call":
         name = params.get("name")
-        arguments = params.get("arguments") or {}
+        raw_arguments = params.get("arguments")
+        if raw_arguments is None:
+            arguments = {}
+        elif isinstance(raw_arguments, dict):
+            arguments = raw_arguments
+        else:
+            if message_id is None:
+                return None
+            return {
+                "jsonrpc": "2.0",
+                "id": message_id,
+                "error": {
+                    "code": -32602,
+                    "message": "Invalid params: arguments must be an object",
+                },
+            }
         return {
             "jsonrpc": "2.0",
             "id": message_id,
@@ -256,14 +288,25 @@ def main():
             continue
         try:
             message = json.loads(line)
-        except ValueError:
+        except (ValueError, RecursionError):
             response = {
                 "jsonrpc": "2.0",
                 "id": None,
                 "error": {"code": -32700, "message": "Parse error"},
             }
         else:
-            response = handle(message)
+            try:
+                response = handle(message)
+            except Exception:
+                message_id = message.get("id") if isinstance(message, dict) else None
+                if isinstance(message, dict) and message_id is None:
+                    response = None
+                else:
+                    response = {
+                        "jsonrpc": "2.0",
+                        "id": message_id,
+                        "error": {"code": -32603, "message": "Internal error"},
+                    }
         if response is None:
             continue
         sys.stdout.write(json.dumps(response, ensure_ascii=False) + "\n")
