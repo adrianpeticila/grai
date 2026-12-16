@@ -525,6 +525,66 @@ def test_cli_missing():
     assert "cannot read" in proc.stderr
 
 
+def test_cli_symlink_rejected():
+    canary = "CANARY_OUTSIDE_REPO_TEXT"
+    with tempfile.TemporaryDirectory(prefix="grai-canary-outside-") as outside:
+        canary_file = Path(outside) / "secret.md"
+        canary_file.write_text("marker -- %s\n" % canary, encoding="utf-8")
+        link_path = SAMPLES["clean"].parent / "canary-link.md"
+        if link_path.exists() or link_path.is_symlink():
+            link_path.unlink()
+        os.symlink(str(canary_file), str(link_path))
+        try:
+            proc = run(["-v", str(link_path)])
+        finally:
+            if link_path.is_symlink():
+                link_path.unlink()
+        assert proc.returncode == 2
+        assert "[grai-gate] error: refusing symlink" in proc.stderr
+        assert canary not in proc.stdout
+        assert canary not in proc.stderr
+
+
+def test_cli_fifo_rejected():
+    if not hasattr(os, "mkfifo"):
+        return
+    fifo_path = SAMPLES["clean"].parent / "pipe.md"
+    if fifo_path.exists():
+        fifo_path.unlink()
+    os.mkfifo(str(fifo_path))
+    try:
+        proc = run([str(fifo_path)])
+    finally:
+        if fifo_path.exists():
+            fifo_path.unlink()
+    assert proc.returncode == 2
+    assert "cannot read" in proc.stderr
+
+
+def test_hook_symlink_ignored():
+    canary = "CANARY_OUTSIDE_REPO_TEXT"
+    with tempfile.TemporaryDirectory(prefix="grai-canary-hook-") as outside:
+        canary_file = Path(outside) / "secret.md"
+        canary_file.write_text(
+            SAMPLES["em_dash"].read_text(encoding="utf-8") + "\n" + canary + "\n",
+            encoding="utf-8",
+        )
+        link_path = SAMPLES["clean"].parent / "hook-link.md"
+        if link_path.exists() or link_path.is_symlink():
+            link_path.unlink()
+        os.symlink(str(canary_file), str(link_path))
+        try:
+            proc = run([], stdin_text=hook_payload(str(link_path)))
+        finally:
+            if link_path.is_symlink():
+                link_path.unlink()
+        assert proc.returncode == 0
+        assert proc.stdout == "{}\n"
+        assert proc.stderr == ""
+        assert canary not in proc.stdout
+        assert canary not in proc.stderr
+
+
 def test_cli_stdin_clean():
     text = SAMPLES["clean"].read_text(encoding="utf-8")
     proc = run([], stdin_text=text)
@@ -855,6 +915,9 @@ def main():
             ("cli verbose clean", test_cli_verbose_clean),
             ("cli multi file", test_cli_multi),
             ("cli missing file", test_cli_missing),
+            ("cli symlink rejected", test_cli_symlink_rejected),
+            ("cli fifo rejected", test_cli_fifo_rejected),
+            ("hook symlink ignored", test_hook_symlink_ignored),
             ("cli stdin clean", test_cli_stdin_clean),
             ("cli stdin slop", test_cli_stdin_slop),
             ("cli stdin link", test_cli_stdin_link),

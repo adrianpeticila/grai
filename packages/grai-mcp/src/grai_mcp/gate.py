@@ -27,10 +27,12 @@ Lexical rules are calibrated for English. Other languages get a non-blocking
 advisory note instead of a silent pass.
 """
 
+import errno
 import json
 import math
 import os
 import re
+import stat
 import sys
 
 VERSION = "0.2.0"
@@ -1126,6 +1128,37 @@ def _clean_summary(label, result):
     )
 
 
+class _SymlinkError(OSError):
+    pass
+
+
+def _read_regular_file(path):
+    if os.path.islink(path):
+        raise _SymlinkError(path)
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+    )
+    try:
+        fd = os.open(path, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            raise _SymlinkError(path)
+        raise
+    handle = None
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise OSError(errno.EINVAL, "not a regular file", path)
+        handle = os.fdopen(fd, "r", encoding="utf-8", errors="replace")
+    except Exception:
+        if handle is None:
+            os.close(fd)
+        raise
+    with handle:
+        return handle.read(MAX_CHARS + 1)
+
+
 def _read_path(path, workspaces):
     candidates = [path]
     if not _is_absolute(path) and isinstance(workspaces, list):
@@ -1134,8 +1167,7 @@ def _read_path(path, workspaces):
                 candidates.append(os.path.join(workspace, path))
     for candidate in candidates:
         try:
-            with open(candidate, "r", encoding="utf-8", errors="replace") as handle:
-                data = handle.read(MAX_CHARS + 1)
+            data = _read_regular_file(candidate)
         except (OSError, ValueError, UnicodeError):
             continue
         if len(data) > MAX_CHARS:
@@ -1230,8 +1262,11 @@ def _run_files(paths, json_mode, verbose):
 
     for path in paths:
         try:
-            with open(path, "r", encoding="utf-8", errors="replace") as handle:
-                data = handle.read(MAX_CHARS + 1)
+            data = _read_regular_file(path)
+        except _SymlinkError:
+            sys.stderr.write("[grai-gate] error: refusing symlink %s\n" % path)
+            errors += 1
+            continue
         except (OSError, ValueError, UnicodeError) as exc:
             sys.stderr.write(
                 "[grai-gate] error: cannot read %s: %s\n" % (path, exc)
