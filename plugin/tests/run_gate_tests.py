@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -527,6 +528,72 @@ def test_cli_missing():
     assert "cannot read" in proc.stderr
 
 
+def test_cli_symlink_rejected():
+    canary = "CANARY_OUTSIDE_REPO_TEXT"
+    with tempfile.TemporaryDirectory(prefix="grai-canary-outside-") as outside:
+        canary_file = Path(outside) / "secret.md"
+        canary_file.write_text("marker -- %s\n" % canary, encoding="utf-8")
+        link_path = SAMPLES["clean"].parent / "canary-link.md"
+        if link_path.exists() or link_path.is_symlink():
+            link_path.unlink()
+        os.symlink(str(canary_file), str(link_path))
+        try:
+            proc = run(["-v", str(link_path)])
+        finally:
+            if link_path.is_symlink():
+                link_path.unlink()
+        assert proc.returncode == 2
+        assert "[grai-gate] error: refusing symlink" in proc.stderr
+        assert canary not in proc.stdout
+        assert canary not in proc.stderr
+
+
+def test_cli_fifo_rejected():
+    if not hasattr(os, "mkfifo"):
+        return
+    fifo_path = SAMPLES["clean"].parent / "pipe.md"
+    if fifo_path.exists():
+        fifo_path.unlink()
+    os.mkfifo(str(fifo_path))
+    try:
+        proc = run([str(fifo_path)])
+    finally:
+        if fifo_path.exists():
+            fifo_path.unlink()
+    assert proc.returncode == 2
+    assert "cannot read" in proc.stderr
+
+
+def test_hook_symlink_ignored():
+    canary = "CANARY_OUTSIDE_REPO_TEXT"
+    with tempfile.TemporaryDirectory(prefix="grai-canary-hook-") as outside:
+        canary_file = Path(outside) / "secret.md"
+        canary_file.write_text(
+            SAMPLES["em_dash"].read_text(encoding="utf-8") + "\n" + canary + "\n",
+            encoding="utf-8",
+        )
+        link_path = SAMPLES["clean"].parent / "hook-link.md"
+        if link_path.exists() or link_path.is_symlink():
+            link_path.unlink()
+        os.symlink(str(canary_file), str(link_path))
+        try:
+            proc = run(
+                ["--hook"],
+                stdin_text=hook_payload(
+                    str(link_path),
+                    workspaces=[str(SAMPLES["clean"].parent)],
+                ),
+            )
+        finally:
+            if link_path.is_symlink():
+                link_path.unlink()
+        assert proc.returncode == 0
+        assert proc.stdout == "{}\n"
+        assert proc.stderr == ""
+        assert canary not in proc.stdout
+        assert canary not in proc.stderr
+
+
 def test_cli_stdin_clean():
     text = SAMPLES["clean"].read_text(encoding="utf-8")
     proc = run([], stdin_text=text)
@@ -565,6 +632,59 @@ def test_cli_help():
     action = (PLUGIN / "action.yml").read_text(encoding="utf-8")
     assert "anti-slop" not in action
     assert "Deterministic style check" in action
+
+
+def test_cli_end_of_options_help_filename():
+    with tempfile.TemporaryDirectory(prefix="grai-gate-eoo-") as tmpdir:
+        write_sample(tmpdir, "failing_draft.md", SAMPLES["em_dash"].read_text(encoding="utf-8"))
+        write_sample(tmpdir, "-h", SAMPLES["clean"].read_text(encoding="utf-8"))
+        proc = run(["--", "failing_draft.md", "-h"], cwd=tmpdir)
+        assert proc.returncode == 1
+        assert "Usage:" not in proc.stdout
+        assert "[grai-gate] Slop Score:" in proc.stdout
+        assert proc.stderr == ""
+
+        proc_verbose = run(["-v", "--", "failing_draft.md", "-h"], cwd=tmpdir)
+        assert proc_verbose.returncode == 1
+        assert "Usage:" not in proc_verbose.stdout
+        assert "File: failing_draft.md" in proc_verbose.stdout
+        assert "clean: -h" in proc_verbose.stdout
+
+
+def test_cli_end_of_options_dash_filename():
+    with tempfile.TemporaryDirectory(prefix="grai-gate-eoo-") as tmpdir:
+        write_sample(tmpdir, "-marker.md", SAMPLES["em_dash"].read_text(encoding="utf-8"))
+        proc = run(["-v", "--", "-marker.md"], cwd=tmpdir)
+        assert proc.returncode == 1
+        assert "[grai-gate] Slop Score:" in proc.stdout
+        assert proc.stderr == ""
+
+        proc_json = run(["-j", "--", "-marker.md"], cwd=tmpdir)
+        assert proc_json.returncode == 1
+        value = json.loads(proc_json.stdout)
+        assert value["pass"] is False
+        assert value["file"] == "-marker.md"
+
+
+def test_cli_end_of_options_literal_double_dash():
+    with tempfile.TemporaryDirectory(prefix="grai-gate-eoo-") as tmpdir:
+        write_sample(tmpdir, DOUBLE, SAMPLES["em_dash"].read_text(encoding="utf-8"))
+        proc = run([DOUBLE, DOUBLE], cwd=tmpdir)
+        assert proc.returncode == 1
+        assert "[grai-gate] Slop Score:" in proc.stdout
+        assert proc.stderr == ""
+
+
+def test_cli_end_of_options_no_files_stdin():
+    slop_text = SAMPLES["em_dash"].read_text(encoding="utf-8")
+    proc = run([DOUBLE], stdin_text=slop_text)
+    assert proc.returncode == 1
+    assert proc.stdout.startswith("[grai-gate] Slop Score:")
+
+    clean_text = SAMPLES["clean"].read_text(encoding="utf-8")
+    proc_clean = run(["-v", DOUBLE], stdin_text=clean_text)
+    assert proc_clean.returncode == 0
+    assert "clean:" in proc_clean.stdout
 
 
 def test_hook_clean_silent():
@@ -821,6 +941,40 @@ def test_hook_allows_relative_inside_workspace():
         assert "[grai-gate] Slop Score:" in proc_cwd.stderr
 
 
+def test_hook_empty_workspace_paths_fails_closed():
+    slop_text = SAMPLES["em_dash"].read_text(encoding="utf-8")
+    with tempfile.TemporaryDirectory(prefix="grai-hook-empty-ws-") as base:
+        workspace = Path(base) / "workspace"
+        workspace.mkdir()
+        target = write_sample(workspace, "draft.md", slop_text)
+        payload = json.dumps({
+            "workspacePaths": [],
+            "toolCall": {"args": {"path": str(target)}},
+        })
+        proc = run(["--hook"], stdin_text=payload, cwd=workspace)
+        assert proc.returncode == 0
+        assert proc.stdout == "{}\n"
+        assert proc.stderr == ""
+
+
+def test_empty_stdin_with_and_without_hook():
+    proc_hook = run(["--hook"], stdin_text="")
+    assert proc_hook.returncode == 0
+    assert proc_hook.stdout == "{}\n"
+    assert proc_hook.stderr == ""
+
+    proc_cli = run([], stdin_text="")
+    assert proc_cli.returncode == 0
+    assert proc_cli.stdout == ""
+    assert proc_cli.stderr == ""
+
+    proc_cli_json = run(["-j"], stdin_text="")
+    assert proc_cli_json.returncode == 0
+    data = json.loads(proc_cli_json.stdout)
+    assert data["file"] == "stdin"
+    assert data["pass"] is True
+
+
 def test_manifest_contract():
     data = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
     allowed = {
@@ -965,6 +1119,59 @@ def test_readme_claims():
     assert "Lemon" not in text
 
 
+def test_html_comments_stripped():
+    op = "<!" + DOUBLE
+    cl = DOUBLE + ">"
+    assert gate._strip_html_comments("alpha" + op + "hidden" + cl + "beta") == "alpha beta"
+    assert gate._strip_html_comments("a" + op + "1" + cl + op + "2" + cl + "b") == "a  b"
+    assert gate._strip_html_comments("a\n" + op + "\nl1\nl2\n" + cl + "\nb") == "a\n \nb"
+    assert gate._strip_html_comments("x" + op + " outer " + op + " inner " + cl + "y") == "x y"
+    assert gate._strip_html_comments("keep " + op + " trailing text") == "keep " + op + " trailing text"
+    assert gate._strip_html_comments("a" + op + "ok" + cl + "b" + op + "unclosed") == "a b" + op + "unclosed"
+
+    clean_with_comment = (
+        "Short line.\n"
+        + op + " " + EM + " hidden slop " + cl + "\n"
+        + "A much longer sentence follows to keep the rhythm varied and natural.\n"
+        + "Stop.\n"
+        + "Another medium sentence rounds out the short sample.\n"
+    )
+    res = gate.analyze(clean_with_comment)
+    assert not has_flag(res, "em_dash")
+
+
+def test_unclosed_html_comments_linear():
+    burst = ("<!" + DOUBLE) * 20000
+    t0 = time.perf_counter()
+    assert gate._strip_html_comments(burst) == burst
+    gate._parse_blocks(burst)
+    elapsed_strip = time.perf_counter() - t0
+    assert elapsed_strip < 0.1, "strip/parse took %.4fs" % elapsed_strip
+
+    t1 = time.perf_counter()
+    gate.analyze(burst)
+    elapsed_analyze = time.perf_counter() - t1
+    assert elapsed_analyze < 0.25, "analyze took %.4fs" % elapsed_analyze
+
+
+def test_analyze_enforces_max_chars():
+    raised = False
+    try:
+        gate.analyze("a" * (gate.MAX_CHARS + 1))
+    except ValueError:
+        raised = True
+    assert raised, "expected ValueError for oversized input"
+
+
+def test_mcp_server_enforces_max_chars():
+    mcp_path = PLUGIN / "mcp_server.py"
+    mcp_spec = importlib.util.spec_from_file_location("grai_mcp_server_under_test", str(mcp_path))
+    mcp_server = importlib.util.module_from_spec(mcp_spec)
+    mcp_spec.loader.exec_module(mcp_server)
+    res = mcp_server.call_tool("grai_score_draft", {"text": "a" * (gate.MAX_CHARS + 5)})
+    assert res.get("isError") is True
+
+
 def main():
     if not GATE.is_file():
         print("FAIL gate not found: %s" % GATE)
@@ -1009,10 +1216,17 @@ def main():
             ("cli verbose clean", test_cli_verbose_clean),
             ("cli multi file", test_cli_multi),
             ("cli missing file", test_cli_missing),
+            ("cli symlink rejected", test_cli_symlink_rejected),
+            ("cli fifo rejected", test_cli_fifo_rejected),
+            ("hook symlink ignored", test_hook_symlink_ignored),
             ("cli stdin clean", test_cli_stdin_clean),
             ("cli stdin slop", test_cli_stdin_slop),
             ("cli stdin link", test_cli_stdin_link),
             ("cli help", test_cli_help),
+            ("cli end of options help filename", test_cli_end_of_options_help_filename),
+            ("cli end of options dash filename", test_cli_end_of_options_dash_filename),
+            ("cli end of options literal double dash", test_cli_end_of_options_literal_double_dash),
+            ("cli end of options no files stdin", test_cli_end_of_options_no_files_stdin),
             ("hook clean silent", test_hook_clean_silent),
             ("hook slop card", test_hook_slop),
             ("hook brief inline", test_hook_brief_inline),
@@ -1027,6 +1241,8 @@ def main():
             ("hook blocks relative traversal", test_hook_blocks_relative_traversal),
             ("hook blocks symlink escape", test_hook_blocks_symlink_escape),
             ("hook allows relative inside workspace", test_hook_allows_relative_inside_workspace),
+            ("hook empty workspace paths fails closed", test_hook_empty_workspace_paths_fails_closed),
+            ("empty stdin with and without hook", test_empty_stdin_with_and_without_hook),
             ("manifest contract", test_manifest_contract),
             ("hooks contract", test_hooks_contract),
             ("skill contract", test_skill_contract),
@@ -1035,6 +1251,10 @@ def main():
             ("submission short", test_submission_short),
             ("submission prompts match", test_submission_prompts_match),
             ("readme claims", test_readme_claims),
+            ("html comments stripped", test_html_comments_stripped),
+            ("unclosed html comments linear", test_unclosed_html_comments_linear),
+            ("analyze enforces max chars", test_analyze_enforces_max_chars),
+            ("mcp server enforces max chars", test_mcp_server_enforces_max_chars),
         ]
         for name, function in checks:
             check(name, function)

@@ -124,6 +124,7 @@ python3 scripts/gate.py README.md
 python3 scripts/gate.py -j README.md
 python3 scripts/gate.py -v README.md
 cat draft.md | python3 scripts/gate.py
+python3 scripts/gate.py --hook < hook_payload.json
 ```
 
 A clean file prints nothing by default. Add `-v` for a one-line confirmation. Add `-j` for machine-readable output with the score and the CV. It also includes every flag and the full card.
