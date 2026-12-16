@@ -27,10 +27,12 @@ Lexical rules are calibrated for English. Other languages get a non-blocking
 advisory note instead of a silent pass.
 """
 
+import errno
 import json
 import math
 import os
 import re
+import stat
 import sys
 
 VERSION = "0.2.0"
@@ -70,10 +72,8 @@ TILDE3 = "~" * 3
 TARGET_SUFFIXES = (".md", ".txt")
 ARROWS = ("->", "=>", "\u2192", "\u21b3", "\u2794")
 
-RE_HTML_COMMENT = re.compile(
-    r"(?s)<!" + re.escape(DOUBLE_HYPHEN) + r".*?"
-    + re.escape(DOUBLE_HYPHEN) + r">"
-)
+HTML_COMMENT_OPEN = "<!" + DOUBLE_HYPHEN
+HTML_COMMENT_CLOSE = DOUBLE_HYPHEN + ">"
 RE_HR = re.compile(r"(?m)^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 RE_SETEXT = re.compile(r"(?m)^[ \t]*={3,}[ \t]*$")
 RE_TABLE_SEP = re.compile(
@@ -97,6 +97,14 @@ RE_WS = re.compile(r"[ \t]+")
 
 RE_EM_DASH = re.compile(EM_DASH)
 RE_DOUBLE_HYPHEN = re.compile(r"\x2d{2,}")
+RE_ANSI_ESCAPE = re.compile(
+    r"(?:\x1b\]|\x9d)[^\x07\x1b\x9c]*(?:\x07|\x1b\\|\x9c)"
+    r"|(?:\x1b[PX^_]|[\x90\x98\x9e\x9f])[^\x1b\x9c]*(?:\x1b\\|\x9c)"
+    r"|(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]"
+    r"|\x1b[ -/]*[0-~]"
+)
+RE_CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+RE_CONTROL_CHARS_KEEP_WS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 RE_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 RE_ABBREV = re.compile(
     r"(?i)\b(?:e\.g|i\.e|etc|vs|mr|mrs|ms|dr|prof|inc|ltd|no|fig|approx|"
@@ -362,9 +370,31 @@ def _drop_frontmatter(lines):
     return lines
 
 
+def _strip_html_comments(text):
+    if HTML_COMMENT_OPEN not in text:
+        return text
+    parts = []
+    pos = 0
+    open_len = len(HTML_COMMENT_OPEN)
+    close_len = len(HTML_COMMENT_CLOSE)
+    while True:
+        start = text.find(HTML_COMMENT_OPEN, pos)
+        if start == -1:
+            parts.append(text[pos:])
+            break
+        end = text.find(HTML_COMMENT_CLOSE, start + open_len)
+        if end == -1:
+            parts.append(text[pos:])
+            break
+        parts.append(text[pos:start])
+        parts.append(" ")
+        pos = end + close_len
+    return "".join(parts)
+
+
 def _parse_blocks(text):
     text = text.replace("\r\n", "\n").replace("\r", "\n").lstrip("\ufeff")
-    text = RE_HTML_COMMENT.sub(" ", text)
+    text = _strip_html_comments(text)
     lines = _drop_frontmatter(text.split("\n"))
     blocks = []
     paragraph = []
@@ -568,10 +598,19 @@ def _cadence_key(cv):
     return None
 
 
+def _strip_terminal_controls(text, preserve_whitespace=False):
+    if not text:
+        return ""
+    out = RE_ANSI_ESCAPE.sub("", str(text))
+    pattern = RE_CONTROL_CHARS_KEEP_WS if preserve_whitespace else RE_CONTROL_CHARS
+    return pattern.sub("", out)
+
+
 def _sanitize_quote(text, limit=64):
     if not text:
         return ""
-    out = text.replace(EM_DASH, " - ").replace(EN_DASH, "-")
+    out = _strip_terminal_controls(text, preserve_whitespace=True)
+    out = out.replace(EM_DASH, " - ").replace(EN_DASH, "-")
     out = RE_DOUBLE_HYPHEN.sub("-", out)
     out = out.replace("\u2018", "'").replace("\u2019", "'")
     out = out.replace("\u201c", "'").replace("\u201d", "'")
@@ -661,6 +700,8 @@ def check_unicode_integrity(text):
 
 def analyze(text):
     """Score one markdown or text document and return a result dictionary."""
+    if len(text) > MAX_CHARS:
+        raise ValueError("input exceeds the %d character limit" % MAX_CHARS)
     unicode_integrity = check_unicode_integrity(text)
     blocks = _parse_blocks(text)
     scan_text = "\n".join(block["text"] for block in blocks)
@@ -1024,18 +1065,20 @@ def report_lines(result, source=None):
 
     worst = result["worst"]
     if worst:
-        if worst["quote"]:
+        worst_name = _strip_terminal_controls(worst["name"])
+        worst_quote = _strip_terminal_controls(worst["quote"]) if worst["quote"] else ""
+        if worst_quote:
             lines.append(
-                '- Worst offender: %s ("%s")' % (worst["name"], worst["quote"])
+                '- Worst offender: %s ("%s")' % (worst_name, worst_quote)
             )
         else:
-            lines.append("- Worst offender: %s" % worst["name"])
+            lines.append("- Worst offender: %s" % worst_name)
     else:
         lines.append("- Worst offender: none")
 
     tells = []
     for item in flags:
-        label = item["name"]
+        label = _strip_terminal_controls(item["name"])
         if item["count"] > 1:
             label += " (x%d)" % item["count"]
         tells.append(label)
@@ -1043,8 +1086,9 @@ def report_lines(result, source=None):
 
     fix_names = []
     for item in flags:
-        if item["name"] not in fix_names:
-            fix_names.append(item["name"])
+        name = _strip_terminal_controls(item["name"])
+        if name not in fix_names:
+            fix_names.append(name)
     fix_text = ", ".join(fix_names) if fix_names else "the flagged patterns"
     lines.append(
         '- Fix prompt: "Fix the flagged tells only. Do not pad, split or '
@@ -1102,6 +1146,7 @@ def _json_result(label, result, source=None):
 
 
 def _clean_summary(label, result):
+    safe_label = _strip_terminal_controls(label)
     advisory = result.get("advisory", {})
     note = ""
     if advisory.get("non_english_detected"):
@@ -1109,33 +1154,101 @@ def _clean_summary(label, result):
     if result["score"] is None:
         return (
             "[grai-gate] clean: %s (score n/a, CV n/a, "
-            "insufficient sentences to measure rhythm)%s" % (label, note)
+            "insufficient sentences to measure rhythm)%s" % (safe_label, note)
         )
     cv_text = "n/a" if result["cv"] is None else "%.2f" % result["cv"]
-    names = ", ".join(item["name"] for item in result["flags"])
+    names = ", ".join(_strip_terminal_controls(item["name"]) for item in result["flags"])
     mtld = advisory.get("lexical_mtld")
     adv_note = (", MTLD %.1f" % mtld) if mtld else ""
     if names:
         return (
             "[grai-gate] clean: %s (score %d/100, CV %s%s, soft flags: %s)%s"
-            % (label, result["score"], cv_text, adv_note, names, note)
+            % (safe_label, result["score"], cv_text, adv_note, names, note)
         )
     return (
         "[grai-gate] clean: %s (score %d/100, CV %s%s, 0 flags)%s"
-        % (label, result["score"], cv_text, adv_note, note)
+        % (safe_label, result["score"], cv_text, adv_note, note)
     )
 
 
+class _SymlinkError(OSError):
+    pass
+
+
+def _read_regular_file(path):
+    if os.path.islink(path):
+        raise _SymlinkError(path)
+    flags = (
+        os.O_RDONLY
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0)
+    )
+    try:
+        fd = os.open(path, flags)
+    except OSError as exc:
+        if exc.errno == errno.ELOOP:
+            raise _SymlinkError(path)
+        raise
+    handle = None
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise OSError(errno.EINVAL, "not a regular file", path)
+        handle = os.fdopen(fd, "r", encoding="utf-8", errors="replace")
+    except Exception:
+        if handle is None:
+            os.close(fd)
+        raise
+    with handle:
+        return handle.read(MAX_CHARS + 1)
+
+
+def _resolve_workspace_roots(workspaces):
+    if workspaces is None:
+        try:
+            raw_roots = [os.getcwd()]
+        except OSError:
+            return []
+    elif isinstance(workspaces, list):
+        raw_roots = [w for w in workspaces if isinstance(w, str) and w]
+    else:
+        return []
+
+    roots = []
+    for root in raw_roots:
+        try:
+            roots.append(os.path.realpath(_normalize_path(root)))
+        except (OSError, ValueError):
+            continue
+    return roots
+
+
+def _is_within_roots(candidate_real, roots):
+    for root_real in roots:
+        try:
+            if os.path.commonpath([root_real, candidate_real]) == root_real:
+                return True
+        except ValueError:
+            continue
+    return False
+
+
 def _read_path(path, workspaces):
-    candidates = [path]
-    if not _is_absolute(path) and isinstance(workspaces, list):
-        for workspace in workspaces:
-            if isinstance(workspace, str) and workspace:
-                candidates.append(os.path.join(workspace, path))
+    roots = _resolve_workspace_roots(workspaces)
+    if not roots:
+        return None
+    if _is_absolute(path):
+        candidates = [path]
+    else:
+        candidates = [os.path.join(root, path) for root in roots]
     for candidate in candidates:
         try:
-            with open(candidate, "r", encoding="utf-8", errors="replace") as handle:
-                data = handle.read(MAX_CHARS + 1)
+            candidate_real = os.path.realpath(candidate)
+        except (OSError, ValueError):
+            continue
+        if not _is_within_roots(candidate_real, roots):
+            continue
+        try:
+            data = _read_regular_file(candidate)
         except (OSError, ValueError, UnicodeError):
             continue
         if len(data) > MAX_CHARS:
@@ -1230,23 +1343,32 @@ def _run_files(paths, json_mode, verbose):
 
     for path in paths:
         try:
-            with open(path, "r", encoding="utf-8", errors="replace") as handle:
-                data = handle.read(MAX_CHARS + 1)
+            data = _read_regular_file(path)
+        except _SymlinkError:
+            sys.stderr.write(
+                "[grai-gate] error: refusing symlink %s\n"
+                % _strip_terminal_controls(path)
+            )
+            errors += 1
+            continue
         except (OSError, ValueError, UnicodeError) as exc:
             sys.stderr.write(
-                "[grai-gate] error: cannot read %s: %s\n" % (path, exc)
+                "[grai-gate] error: cannot read %s: %s\n"
+                % (_strip_terminal_controls(path), _strip_terminal_controls(str(exc)))
             )
             errors += 1
             continue
         if len(data) > MAX_CHARS:
             sys.stderr.write(
                 "[grai-gate] error: %s exceeds the %d character limit\n"
-                % (path, MAX_CHARS)
+                % (_strip_terminal_controls(path), MAX_CHARS)
             )
             errors += 1
             continue
         if "\x00" in data:
-            sys.stderr.write("[grai-gate] error: %s looks binary\n" % path)
+            sys.stderr.write(
+                "[grai-gate] error: %s looks binary\n" % _strip_terminal_controls(path)
+            )
             errors += 1
             continue
         result = analyze(data)
@@ -1271,7 +1393,7 @@ def _run_files(paths, json_mode, verbose):
             if printed:
                 sys.stdout.write("\n")
             if len(paths) > 1:
-                sys.stdout.write("File: %s\n" % path)
+                sys.stdout.write("File: %s\n" % _strip_terminal_controls(path))
             for line in report_lines(result, source):
                 sys.stdout.write(line + "\n")
             printed = True
@@ -1284,14 +1406,15 @@ def _run_files(paths, json_mode, verbose):
 
 
 def _run_text(text, label, json_mode, verbose):
+    safe_label = _strip_terminal_controls(label)
     if len(text) > MAX_CHARS:
         sys.stderr.write(
             "[grai-gate] error: %s exceeds the %d character limit\n"
-            % (label, MAX_CHARS)
+            % (safe_label, MAX_CHARS)
         )
         return 2
     if "\x00" in text:
-        sys.stderr.write("[grai-gate] error: %s looks binary\n" % label)
+        sys.stderr.write("[grai-gate] error: %s looks binary\n" % safe_label)
         return 2
     result = analyze(text)
     source = _resolve_source("cli")
@@ -1314,10 +1437,12 @@ Usage:
   grai-gate -j FILE [FILE ...]
   grai-gate -v FILE
   cat draft.md | grai-gate
+  grai-gate --hook < hook_payload.json
 
 Options:
   -j  JSON output. One object for one file, an array for several.
   -v  Verbose. Print a clean line when a file passes.
+  --hook  Read a PostToolUse JSON payload from stdin.
   -h, --help  Show this help.
 
 Clean files are silent by default. The hook always exits 0 and prints {}.
@@ -1329,8 +1454,16 @@ def run_cli(argv):
     paths = []
     json_mode = False
     verbose = False
+    options_done = False
+    hook_mode = False
 
     for argument in argv:
+        if options_done:
+            paths.append(argument)
+            continue
+        if argument == DOUBLE_HYPHEN:
+            options_done = True
+            continue
         if argument in ("-h", "--help"):
             sys.stdout.write(USAGE)
             return 0
@@ -1340,31 +1473,29 @@ def run_cli(argv):
         if argument == "-v":
             verbose = True
             continue
+        if argument == "--hook":
+            hook_mode = True
+            continue
         if argument.startswith("-") and argument != "-":
             sys.stderr.write(
-                "[grai-gate] error: unknown option %s\n" % argument
+                "[grai-gate] error: unknown option %s\n"
+                % _strip_terminal_controls(argument)
             )
             sys.stderr.write(USAGE)
             return 2
         paths.append(argument)
 
-    if paths:
-        return _run_files(paths, json_mode, verbose)
-
-    if sys.stdin.isatty():
-        sys.stderr.write(USAGE)
-        return 2
-
-    raw = sys.stdin.read()
-    if not raw.strip():
-        sys.stdout.write("{}\n")
-        return 0
-
-    stripped = raw.lstrip()
-    if stripped.startswith("{"):
+    if hook_mode:
+        if sys.stdin.isatty():
+            sys.stdout.write("{}\n")
+            return 0
+        raw = sys.stdin.read(MAX_CHARS + 1)
+        if not raw.strip() or len(raw) > MAX_CHARS:
+            sys.stdout.write("{}\n")
+            return 0
         try:
             payload = json.loads(raw)
-        except ValueError:
+        except (ValueError, RecursionError):
             sys.stdout.write("{}\n")
             return 0
         if isinstance(payload, dict):
@@ -1375,6 +1506,14 @@ def run_cli(argv):
         sys.stdout.write("{}\n")
         return 0
 
+    if paths:
+        return _run_files(paths, json_mode, verbose)
+
+    if sys.stdin.isatty():
+        sys.stderr.write(USAGE)
+        return 2
+
+    raw = sys.stdin.read(MAX_CHARS + 1)
     return _run_text(raw, "stdin", json_mode, verbose)
 
 
@@ -1387,7 +1526,9 @@ def main():
     except KeyboardInterrupt:
         return 130
     except Exception as exc:
-        sys.stderr.write("[grai-gate] fatal: %s\n" % exc)
+        sys.stderr.write(
+            "[grai-gate] fatal: %s\n" % _strip_terminal_controls(str(exc))
+        )
         return 2
 
 
