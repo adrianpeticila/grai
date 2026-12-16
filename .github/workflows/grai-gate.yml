@@ -6,6 +6,9 @@ on:
       - '**.mdx'
       - '**.txt'
 
+permissions:
+  contents: read
+
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -17,10 +20,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Gate changed markdown
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -u
-          base="${{ github.base_ref }}"
-          git fetch --no-tags origin "$base" >/dev/null 2>&1 || true
+          base="$BASE_REF"
+          git fetch --no-tags origin -- "$base" >/dev/null 2>&1 || true
           changed=$(git diff --name-only "origin/$base...HEAD" -- '*.md' '*.mdx' '*.txt' || true)
           if [ -z "$changed" ]; then
             echo "No markdown changed."
