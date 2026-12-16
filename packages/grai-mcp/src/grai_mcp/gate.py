@@ -70,10 +70,8 @@ TILDE3 = "~" * 3
 TARGET_SUFFIXES = (".md", ".txt")
 ARROWS = ("->", "=>", "\u2192", "\u21b3", "\u2794")
 
-RE_HTML_COMMENT = re.compile(
-    r"(?s)<!" + re.escape(DOUBLE_HYPHEN) + r".*?"
-    + re.escape(DOUBLE_HYPHEN) + r">"
-)
+HTML_COMMENT_OPEN = "<!" + DOUBLE_HYPHEN
+HTML_COMMENT_CLOSE = DOUBLE_HYPHEN + ">"
 RE_HR = re.compile(r"(?m)^[ \t]*([-*_])(?:[ \t]*\1){2,}[ \t]*$")
 RE_SETEXT = re.compile(r"(?m)^[ \t]*={3,}[ \t]*$")
 RE_TABLE_SEP = re.compile(
@@ -362,9 +360,31 @@ def _drop_frontmatter(lines):
     return lines
 
 
+def _strip_html_comments(text):
+    if HTML_COMMENT_OPEN not in text:
+        return text
+    parts = []
+    pos = 0
+    open_len = len(HTML_COMMENT_OPEN)
+    close_len = len(HTML_COMMENT_CLOSE)
+    while True:
+        start = text.find(HTML_COMMENT_OPEN, pos)
+        if start == -1:
+            parts.append(text[pos:])
+            break
+        end = text.find(HTML_COMMENT_CLOSE, start + open_len)
+        if end == -1:
+            parts.append(text[pos:])
+            break
+        parts.append(text[pos:start])
+        parts.append(" ")
+        pos = end + close_len
+    return "".join(parts)
+
+
 def _parse_blocks(text):
     text = text.replace("\r\n", "\n").replace("\r", "\n").lstrip("\ufeff")
-    text = RE_HTML_COMMENT.sub(" ", text)
+    text = _strip_html_comments(text)
     lines = _drop_frontmatter(text.split("\n"))
     blocks = []
     paragraph = []
@@ -661,6 +681,8 @@ def check_unicode_integrity(text):
 
 def analyze(text):
     """Score one markdown or text document and return a result dictionary."""
+    if len(text) > MAX_CHARS:
+        raise ValueError("input exceeds the %d character limit" % MAX_CHARS)
     unicode_integrity = check_unicode_integrity(text)
     blocks = _parse_blocks(text)
     scan_text = "\n".join(block["text"] for block in blocks)

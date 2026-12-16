@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -811,6 +812,59 @@ def test_readme_claims():
     assert "Lemon" not in text
 
 
+def test_html_comments_stripped():
+    op = "<!" + DOUBLE
+    cl = DOUBLE + ">"
+    assert gate._strip_html_comments("alpha" + op + "hidden" + cl + "beta") == "alpha beta"
+    assert gate._strip_html_comments("a" + op + "1" + cl + op + "2" + cl + "b") == "a  b"
+    assert gate._strip_html_comments("a\n" + op + "\nl1\nl2\n" + cl + "\nb") == "a\n \nb"
+    assert gate._strip_html_comments("x" + op + " outer " + op + " inner " + cl + "y") == "x y"
+    assert gate._strip_html_comments("keep " + op + " trailing text") == "keep " + op + " trailing text"
+    assert gate._strip_html_comments("a" + op + "ok" + cl + "b" + op + "unclosed") == "a b" + op + "unclosed"
+
+    clean_with_comment = (
+        "Short line.\n"
+        + op + " " + EM + " hidden slop " + cl + "\n"
+        + "A much longer sentence follows to keep the rhythm varied and natural.\n"
+        + "Stop.\n"
+        + "Another medium sentence rounds out the short sample.\n"
+    )
+    res = gate.analyze(clean_with_comment)
+    assert not has_flag(res, "em_dash")
+
+
+def test_unclosed_html_comments_linear():
+    burst = ("<!" + DOUBLE) * 20000
+    t0 = time.perf_counter()
+    assert gate._strip_html_comments(burst) == burst
+    gate._parse_blocks(burst)
+    elapsed_strip = time.perf_counter() - t0
+    assert elapsed_strip < 0.1, "strip/parse took %.4fs" % elapsed_strip
+
+    t1 = time.perf_counter()
+    gate.analyze(burst)
+    elapsed_analyze = time.perf_counter() - t1
+    assert elapsed_analyze < 0.25, "analyze took %.4fs" % elapsed_analyze
+
+
+def test_analyze_enforces_max_chars():
+    raised = False
+    try:
+        gate.analyze("a" * (gate.MAX_CHARS + 1))
+    except ValueError:
+        raised = True
+    assert raised, "expected ValueError for oversized input"
+
+
+def test_mcp_server_enforces_max_chars():
+    mcp_path = PLUGIN / "mcp_server.py"
+    mcp_spec = importlib.util.spec_from_file_location("grai_mcp_server_under_test", str(mcp_path))
+    mcp_server = importlib.util.module_from_spec(mcp_spec)
+    mcp_spec.loader.exec_module(mcp_server)
+    res = mcp_server.call_tool("grai_score_draft", {"text": "a" * (gate.MAX_CHARS + 5)})
+    assert res.get("isError") is True
+
+
 def main():
     if not GATE.is_file():
         print("FAIL gate not found: %s" % GATE)
@@ -876,6 +930,10 @@ def main():
             ("submission short", test_submission_short),
             ("submission prompts match", test_submission_prompts_match),
             ("readme claims", test_readme_claims),
+            ("html comments stripped", test_html_comments_stripped),
+            ("unclosed html comments linear", test_unclosed_html_comments_linear),
+            ("analyze enforces max chars", test_analyze_enforces_max_chars),
+            ("mcp server enforces max chars", test_mcp_server_enforces_max_chars),
         ]
         for name, function in checks:
             check(name, function)
