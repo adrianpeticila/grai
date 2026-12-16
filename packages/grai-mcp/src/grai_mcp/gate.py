@@ -1355,16 +1355,19 @@ def run_cli(argv):
         sys.stderr.write(USAGE)
         return 2
 
-    raw = sys.stdin.read()
+    raw = sys.stdin.read(MAX_CHARS + 1)
     if not raw.strip():
         sys.stdout.write("{}\n")
         return 0
 
     stripped = raw.lstrip()
     if stripped.startswith("{"):
+        if len(raw) > MAX_CHARS:
+            sys.stdout.write("{}\n")
+            return 0
         try:
             payload = json.loads(raw)
-        except ValueError:
+        except (ValueError, RecursionError):
             sys.stdout.write("{}\n")
             return 0
         if isinstance(payload, dict):
