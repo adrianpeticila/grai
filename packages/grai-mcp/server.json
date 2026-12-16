@@ -7,15 +7,21 @@
     "url": "https://github.com/adrianpeticila/grai",
     "source": "github"
   },
-  "version": "0.1.4",
+  "version": "0.1.6",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "grai-mcp",
-      "version": "0.1.4",
+      "version": "0.1.6",
       "transport": {
         "type": "stdio"
       }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grai.page/api/mcp"
     }
   ]
 }

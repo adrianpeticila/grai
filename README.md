@@ -173,7 +173,9 @@ Published on PyPI as `grai-mcp`. Every client below runs the same stdio server, 
 
 ## Sponsor
 
-grai is free and stays free. Sponsorships cover CI/CD compute and ongoing maintenance of my open-source work.
+The local cadence gate engine and MCP client wrapper (`grai-mcp`) are open-source under the MIT license. The hosted Agency Verification Protocol (cryptographic SHA-256/ECDSA verification seals, hosted workbench, and agency plans) at `grai.page` is paid commercial software.
+
+Sponsorships cover CI/CD compute and ongoing maintenance of the open-source layer.
 
 - **$25/month:** your name and link in the README, plus priority triage on issues you file.
 - **$100/month:** your logo in the README, plus prioritized bug reports and feature requests.

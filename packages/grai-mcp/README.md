@@ -12,17 +12,19 @@ Free browser checker, no install: https://grai.page/ai-tells/
 
 ## Install
 
-Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/):
+Requires Python 3.9+ and [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uvx --from grai-mcp grai-gate-mcp
+uvx grai-mcp
 ```
+
+For compatibility with existing configurations, `uvx --from grai-mcp grai-gate-mcp` also remains supported.
 
 Or with pip:
 
 ```bash
 pip install grai-mcp
-grai-gate-mcp
+grai-mcp
 ```
 
 ## Configure your client
@@ -34,7 +36,7 @@ Claude Desktop, Cursor, Cline, Windsurf and any client reading `mcpServers`:
   "mcpServers": {
     "grai-gate": {
       "command": "uvx",
-      "args": ["--from", "grai-mcp", "grai-gate-mcp"]
+      "args": ["grai-mcp"]
     }
   }
 }
@@ -46,7 +48,7 @@ If your client runs with pip instead of uv, use:
 {
   "mcpServers": {
     "grai-gate": {
-      "command": "grai-gate-mcp"
+      "command": "grai-mcp"
     }
   }
 }
@@ -66,13 +68,21 @@ If your client runs with pip instead of uv, use:
 
 ## Tools
 
-| Tool | Input arguments | Output | Needs network |
-| --- | --- | --- | --- |
-| `grai_score_draft` | `{"text": "..."}` | score (0-100), CV, pass, failed rules, advisory | no |
-| `grai_issue_agency_seal` | `{"text": "...", "license_key": "...", "agency_name": "...", "client_ref": "..."}` | signed record and public verification link | yes |
-| `grai_verify_seal` | `{"record_json": "..."}` | signature validity and key id | yes |
+| Tool | Mode | Description |
+| --- | --- | --- |
+| `grai_score_draft` | Local (stdio) & Hosted | Score a draft (0-100) against the 8-rule cadence gate and CV floor offline. |
+| `grai_open_workbench` | Local (stdio) | Open the interactive cadence gate workbench to score drafts, verify seals, or issue seals. |
+| `grai_issue_agency_seal` | Hosted (via `grai.page`) | Audit a finished client draft and issue a signed ECDSA P-256 verification link. |
+| `grai_verify_seal` | Hosted (via `grai.page`) | Verify a signed grai seal record against the public keyring. |
+| `grai_repair_draft` | Hosted (Remote MCP) | Generate surgical span-repair suggestions for flagged cadence and slop rules. |
+| `grai_usage` | Hosted (Remote MCP) | Check current API quota and plan status for the hosted Remote MCP endpoint (`https://grai.page/api/mcp`). |
 
-`grai_score_draft` runs entirely offline on stdio. The scorer engine is bundled directly inside the wheel.
+`grai_score_draft` and `grai_open_workbench` run entirely offline on stdio. The scorer engine is bundled directly inside the wheel.
+
+## License & Commercial Positioning
+
+- The local cadence gate engine and MCP client wrapper (`grai-mcp`) are open-source under the MIT license.
+- The hosted Agency Verification Protocol (cryptographic SHA-256/ECDSA verification seals, hosted workbench, and agency plans) at `grai.page` is paid commercial software.
 
 ## How to use in chat
 
