@@ -885,15 +885,53 @@ def _clean_summary(label, result):
     )
 
 
+def _resolve_workspace_roots(workspaces):
+    if workspaces is None:
+        try:
+            raw_roots = [os.getcwd()]
+        except OSError:
+            return []
+    elif isinstance(workspaces, list):
+        raw_roots = [w for w in workspaces if isinstance(w, str) and w]
+    else:
+        return []
+
+    roots = []
+    for root in raw_roots:
+        try:
+            roots.append(os.path.realpath(_normalize_path(root)))
+        except (OSError, ValueError):
+            continue
+    return roots
+
+
+def _is_within_roots(candidate_real, roots):
+    for root_real in roots:
+        try:
+            if os.path.commonpath([root_real, candidate_real]) == root_real:
+                return True
+        except ValueError:
+            continue
+    return False
+
+
 def _read_path(path, workspaces):
-    candidates = [path]
-    if not _is_absolute(path) and isinstance(workspaces, list):
-        for workspace in workspaces:
-            if isinstance(workspace, str) and workspace:
-                candidates.append(os.path.join(workspace, path))
+    roots = _resolve_workspace_roots(workspaces)
+    if not roots:
+        return None
+    if _is_absolute(path):
+        candidates = [path]
+    else:
+        candidates = [os.path.join(root, path) for root in roots]
     for candidate in candidates:
         try:
-            with open(candidate, "r", encoding="utf-8", errors="replace") as handle:
+            candidate_real = os.path.realpath(candidate)
+        except (OSError, ValueError):
+            continue
+        if not _is_within_roots(candidate_real, roots):
+            continue
+        try:
+            with open(candidate_real, "r", encoding="utf-8", errors="replace") as handle:
                 data = handle.read(MAX_CHARS + 1)
         except (OSError, ValueError, UnicodeError):
             continue
@@ -1073,10 +1111,12 @@ Usage:
   grai-gate -j FILE [FILE ...]
   grai-gate -v FILE
   cat draft.md | grai-gate
+  grai-gate --hook < hook_payload.json
 
 Options:
   -j  JSON output. One object for one file, an array for several.
   -v  Verbose. Print a clean line when a file passes.
+  --hook  Read a PostToolUse JSON payload from stdin.
   -h, --help  Show this help.
 
 Clean files are silent by default. The hook always exits 0 and prints {}.
@@ -1088,6 +1128,7 @@ def run_cli(argv):
     paths = []
     json_mode = False
     verbose = False
+    hook_mode = False
 
     for argument in argv:
         if argument in ("-h", "--help"):
@@ -1099,6 +1140,9 @@ def run_cli(argv):
         if argument == "-v":
             verbose = True
             continue
+        if argument == "--hook":
+            hook_mode = True
+            continue
         if argument.startswith("-") and argument != "-":
             sys.stderr.write(
                 "[grai-gate] error: unknown option %s\n" % argument
@@ -1107,20 +1151,14 @@ def run_cli(argv):
             return 2
         paths.append(argument)
 
-    if paths:
-        return _run_files(paths, json_mode, verbose)
-
-    if sys.stdin.isatty():
-        sys.stderr.write(USAGE)
-        return 2
-
-    raw = sys.stdin.read()
-    if not raw.strip():
-        sys.stdout.write("{}\n")
-        return 0
-
-    stripped = raw.lstrip()
-    if stripped.startswith("{"):
+    if hook_mode:
+        if sys.stdin.isatty():
+            sys.stdout.write("{}\n")
+            return 0
+        raw = sys.stdin.read()
+        if not raw.strip():
+            sys.stdout.write("{}\n")
+            return 0
         try:
             payload = json.loads(raw)
         except ValueError:
@@ -1134,6 +1172,14 @@ def run_cli(argv):
         sys.stdout.write("{}\n")
         return 0
 
+    if paths:
+        return _run_files(paths, json_mode, verbose)
+
+    if sys.stdin.isatty():
+        sys.stderr.write(USAGE)
+        return 2
+
+    raw = sys.stdin.read()
     return _run_text(raw, "stdin", json_mode, verbose)
 
 

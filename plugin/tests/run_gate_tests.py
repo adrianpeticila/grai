@@ -50,7 +50,7 @@ def check(name, function):
     record(name, True)
 
 
-def run(args, stdin_text=None, env=None):
+def run(args, stdin_text=None, env=None, cwd=None):
     child_env = os.environ.copy()
     for key in ("GRAI_UTM_SOURCE", "GITHUB_ACTIONS", "PRE_COMMIT"):
         child_env.pop(key, None)
@@ -61,16 +61,18 @@ def run(args, stdin_text=None, env=None):
         input=stdin_text,
         capture_output=True,
         text=True,
-        cwd=str(PLUGIN),
+        cwd=str(cwd or PLUGIN),
         env=child_env,
     )
 
 
-def hook_payload(path, content=None, tool="write_to_file", error=None):
+def hook_payload(path, content=None, tool="write_to_file", error=None, workspaces=None):
     args = {"TargetFile": path}
     if content is not None:
         args["CodeContent"] = content
     payload = {"toolCall": {"name": tool, "args": args}}
+    if workspaces is not None:
+        payload["workspacePaths"] = workspaces
     if error is not None:
         payload["error"] = error
     return json.dumps(payload)
@@ -559,21 +561,33 @@ def test_cli_help():
         assert "advisory style linter" in proc.stdout
         assert "anti-slop" not in proc.stdout
         assert "slop found" in proc.stdout
-        assert DOUBLE not in proc.stdout.replace("--help", "")
+        assert DOUBLE not in proc.stdout.replace("--help", "").replace("--hook", "")
     action = (PLUGIN / "action.yml").read_text(encoding="utf-8")
     assert "anti-slop" not in action
     assert "Deterministic style check" in action
 
 
 def test_hook_clean_silent():
-    proc = run([], stdin_text=hook_payload(str(SAMPLES["clean"])))
+    proc = run(
+        ["--hook"],
+        stdin_text=hook_payload(
+            str(SAMPLES["clean"]),
+            workspaces=[str(SAMPLES["clean"].parent)],
+        ),
+    )
     assert proc.returncode == 0
     assert proc.stdout == "{}\n"
     assert proc.stderr == ""
 
 
 def test_hook_slop():
-    proc = run([], stdin_text=hook_payload(str(SAMPLES["em_dash"])))
+    proc = run(
+        ["--hook"],
+        stdin_text=hook_payload(
+            str(SAMPLES["em_dash"]),
+            workspaces=[str(SAMPLES["em_dash"].parent)],
+        ),
+    )
     assert proc.returncode == 0
     assert proc.stdout == "{}\n"
     assert proc.stderr.count("[grai-gate] Slop Score:") == 1
@@ -590,7 +604,7 @@ def test_hook_brief_inline():
             },
         }
     }
-    proc = run([], stdin_text=json.dumps(payload))
+    proc = run(["--hook"], stdin_text=json.dumps(payload))
     assert proc.returncode == 0
     assert proc.stdout == "{}\n"
     assert "[grai-gate] Slop Score:" in proc.stderr
@@ -599,7 +613,7 @@ def test_hook_brief_inline():
 def test_hook_official_inline():
     path = str(SAMPLES["clean"].parent / "new.md")
     proc = run(
-        [],
+        ["--hook"],
         stdin_text=hook_payload(
             path,
             SAMPLES["heres"].read_text(encoding="utf-8"),
@@ -613,10 +627,11 @@ def test_hook_official_inline():
 
 def test_hook_edit_disk():
     proc = run(
-        [],
+        ["--hook"],
         stdin_text=hook_payload(
             str(SAMPLES["em_dash"]),
             tool="edit_file",
+            workspaces=[str(SAMPLES["em_dash"].parent)],
         ),
     )
     assert proc.returncode == 0
@@ -626,8 +641,11 @@ def test_hook_edit_disk():
 
 def test_hook_non_markdown():
     proc = run(
-        [],
-        stdin_text=hook_payload(str(SAMPLES["clean"].parent / "image.png")),
+        ["--hook"],
+        stdin_text=hook_payload(
+            str(SAMPLES["clean"].parent / "image.png"),
+            workspaces=[str(SAMPLES["clean"].parent)],
+        ),
     )
     assert proc.returncode == 0
     assert proc.stdout == "{}\n"
@@ -635,7 +653,7 @@ def test_hook_non_markdown():
 
 
 def test_hook_bad_json():
-    proc = run([], stdin_text="{oops")
+    proc = run(["--hook"], stdin_text="{oops")
     assert proc.returncode == 0
     assert proc.stdout == "{}\n"
     assert proc.stderr == ""
@@ -643,10 +661,11 @@ def test_hook_bad_json():
 
 def test_hook_error_field():
     proc = run(
-        [],
+        ["--hook"],
         stdin_text=hook_payload(
             str(SAMPLES["em_dash"]),
             error="the write failed",
+            workspaces=[str(SAMPLES["em_dash"].parent)],
         ),
     )
     assert proc.returncode == 0
@@ -661,10 +680,145 @@ def test_hook_missing_path():
             "args": {"CodeContent": SAMPLES["em_dash"].read_text(encoding="utf-8")},
         }
     }
-    proc = run([], stdin_text=json.dumps(payload))
+    proc = run(["--hook"], stdin_text=json.dumps(payload))
     assert proc.returncode == 0
     assert proc.stdout == "{}\n"
     assert proc.stderr == ""
+
+
+def test_cli_stdin_json_scored_as_text():
+    canary = "CANARY_OUTSIDE_WORKSPACE_9482"
+    slop_text = (
+        canary + " " + EM + " loud and polished " + EM + " lands first.\n"
+        "Buyers stall on the second slide.\n"
+        "A plain claim wins the room.\n"
+        "The demo closes the deal.\n"
+    )
+    with tempfile.TemporaryDirectory(prefix="grai-cli-json-") as base:
+        workspace = Path(base) / "workspace"
+        outside = Path(base) / "outside"
+        workspace.mkdir()
+        outside.mkdir()
+        secret = write_sample(outside, "canary.txt", slop_text)
+        payload = json.dumps({
+            "workspacePaths": [str(workspace)],
+            "toolCall": {"args": {"path": str(secret)}},
+        })
+        proc = run([], stdin_text=payload, cwd=workspace)
+        assert proc.returncode == 0
+        assert proc.stdout == ""
+        assert proc.stderr == ""
+        assert canary not in proc.stdout
+        assert canary not in proc.stderr
+
+        proc_json = run(["-j"], stdin_text=payload, cwd=workspace)
+        assert proc_json.returncode == 0
+        data = json.loads(proc_json.stdout)
+        assert data["file"] == "stdin"
+        assert data["pass"] is True
+        assert canary not in proc_json.stderr
+
+
+def test_hook_blocks_outside_absolute_path():
+    canary = "CANARY_OUTSIDE_WORKSPACE_9482"
+    slop_text = (
+        canary + " " + EM + " loud and polished " + EM + " lands first.\n"
+        "Buyers stall on the second slide.\n"
+        "A plain claim wins the room.\n"
+        "The demo closes the deal.\n"
+    )
+    with tempfile.TemporaryDirectory(prefix="grai-hook-abs-") as base:
+        workspace = Path(base) / "workspace"
+        outside = Path(base) / "outside"
+        workspace.mkdir()
+        outside.mkdir()
+        secret = write_sample(outside, "canary.txt", slop_text)
+        payload = json.dumps({
+            "workspacePaths": [str(workspace)],
+            "toolCall": {"args": {"path": str(secret)}},
+        })
+        proc = run(["--hook"], stdin_text=payload, cwd=workspace)
+        assert proc.returncode == 0
+        assert proc.stdout == "{}\n"
+        assert proc.stderr == ""
+        assert canary not in proc.stderr
+
+
+def test_hook_blocks_relative_traversal():
+    canary = "CANARY_OUTSIDE_WORKSPACE_9482"
+    slop_text = (
+        canary + " " + EM + " loud and polished " + EM + " lands first.\n"
+        "Buyers stall on the second slide.\n"
+        "A plain claim wins the room.\n"
+        "The demo closes the deal.\n"
+    )
+    with tempfile.TemporaryDirectory(prefix="grai-hook-rel-") as base:
+        workspace = Path(base) / "workspace"
+        outside = Path(base) / "outside"
+        workspace.mkdir()
+        outside.mkdir()
+        write_sample(outside, "canary.txt", slop_text)
+        payload = json.dumps({
+            "workspacePaths": [str(workspace)],
+            "toolCall": {"args": {"path": "../outside/canary.txt"}},
+        })
+        proc = run(["--hook"], stdin_text=payload, cwd=workspace)
+        assert proc.returncode == 0
+        assert proc.stdout == "{}\n"
+        assert proc.stderr == ""
+        assert canary not in proc.stderr
+
+
+def test_hook_blocks_symlink_escape():
+    canary = "CANARY_OUTSIDE_WORKSPACE_9482"
+    slop_text = (
+        canary + " " + EM + " loud and polished " + EM + " lands first.\n"
+        "Buyers stall on the second slide.\n"
+        "A plain claim wins the room.\n"
+        "The demo closes the deal.\n"
+    )
+    with tempfile.TemporaryDirectory(prefix="grai-hook-sym-") as base:
+        workspace = Path(base) / "workspace"
+        outside = Path(base) / "outside"
+        workspace.mkdir()
+        outside.mkdir()
+        secret = write_sample(outside, "canary.txt", slop_text)
+        link = workspace / "link.txt"
+        os.symlink(str(secret), str(link))
+        payload = json.dumps({
+            "workspacePaths": [str(workspace)],
+            "toolCall": {"args": {"path": "link.txt"}},
+        })
+        proc = run(["--hook"], stdin_text=payload, cwd=workspace)
+        assert proc.returncode == 0
+        assert proc.stdout == "{}\n"
+        assert proc.stderr == ""
+        assert canary not in proc.stderr
+
+
+def test_hook_allows_relative_inside_workspace():
+    slop_text = SAMPLES["em_dash"].read_text(encoding="utf-8")
+    with tempfile.TemporaryDirectory(prefix="grai-hook-in-") as base:
+        workspace = Path(base) / "workspace"
+        sub = workspace / "docs"
+        sub.mkdir(parents=True)
+        write_sample(sub, "draft.md", slop_text)
+        payload = json.dumps({
+            "workspacePaths": [str(workspace)],
+            "toolCall": {"args": {"path": "docs/draft.md"}},
+        })
+        proc = run(["--hook"], stdin_text=payload, cwd=Path(base))
+        assert proc.returncode == 0
+        assert proc.stdout == "{}\n"
+        assert "[grai-gate] Slop Score:" in proc.stderr
+
+        payload_cwd = json.dumps({
+            "toolCall": {"args": {"path": "docs/draft.md"}},
+        })
+        proc_cwd = run(["--hook"], stdin_text=payload_cwd, cwd=workspace)
+        assert proc_cwd.returncode == 0
+        assert proc_cwd.stdout == "{}\n"
+        assert "[grai-gate] Slop Score:" in proc_cwd.stderr
 
 
 def test_manifest_contract():
@@ -723,7 +877,7 @@ def test_hooks_contract():
     assert len(entry["hooks"]) == 1
     handler = entry["hooks"][0]
     assert handler["type"] == "command"
-    assert handler["command"] == "python3 ./scripts/gate.py || py -3 ./scripts/gate.py || python ./scripts/gate.py"
+    assert handler["command"] == "python3 ./scripts/gate.py --hook || py -3 ./scripts/gate.py --hook || python ./scripts/gate.py --hook"
     assert handler["timeout"] == 10
     assert "decision" not in handler
 
@@ -758,7 +912,7 @@ def test_dash_policy():
         text = path.read_text(encoding="utf-8")
         assert EM not in text, "em dash in %s" % path.name
         if path.name != "SKILL.md":
-            assert DOUBLE not in text.replace("--help", ""), "double hyphen in %s" % path.name
+            assert DOUBLE not in text.replace("--help", "").replace("--hook", ""), "double hyphen in %s" % path.name
     skill = (PLUGIN / "skills" / "grai" / "SKILL.md").read_text(encoding="utf-8")
     body_lines = skill.splitlines()
     assert body_lines[0] == TRIPLE
@@ -868,6 +1022,11 @@ def main():
             ("hook bad json", test_hook_bad_json),
             ("hook error field", test_hook_error_field),
             ("hook missing path", test_hook_missing_path),
+            ("cli stdin json scored as text", test_cli_stdin_json_scored_as_text),
+            ("hook blocks outside absolute path", test_hook_blocks_outside_absolute_path),
+            ("hook blocks relative traversal", test_hook_blocks_relative_traversal),
+            ("hook blocks symlink escape", test_hook_blocks_symlink_escape),
+            ("hook allows relative inside workspace", test_hook_allows_relative_inside_workspace),
             ("manifest contract", test_manifest_contract),
             ("hooks contract", test_hooks_contract),
             ("skill contract", test_skill_contract),
