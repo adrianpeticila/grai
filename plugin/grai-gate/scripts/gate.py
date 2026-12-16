@@ -83,6 +83,14 @@ RE_WS = re.compile(r"[ \t]+")
 
 RE_EM_DASH = re.compile(EM_DASH)
 RE_DOUBLE_HYPHEN = re.compile(r"\x2d{2,}")
+RE_ANSI_ESCAPE = re.compile(
+    r"(?:\x1b\]|\x9d)[^\x07\x1b\x9c]*(?:\x07|\x1b\\|\x9c)"
+    r"|(?:\x1b[PX^_]|[\x90\x98\x9e\x9f])[^\x1b\x9c]*(?:\x1b\\|\x9c)"
+    r"|(?:\x1b\[|\x9b)[0-?]*[ -/]*[@-~]"
+    r"|\x1b[ -/]*[0-~]"
+)
+RE_CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f]")
+RE_CONTROL_CHARS_KEEP_WS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 RE_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
 RE_ABBREV = re.compile(
     r"(?i)\b(?:e\.g|i\.e|etc|vs|mr|mrs|ms|dr|prof|inc|ltd|no|fig|approx|"
@@ -418,10 +426,19 @@ def _token_count(text):
     return len(RE_TOKEN.findall(text))
 
 
+def _strip_terminal_controls(text, preserve_whitespace=False):
+    if not text:
+        return ""
+    out = RE_ANSI_ESCAPE.sub("", str(text))
+    pattern = RE_CONTROL_CHARS_KEEP_WS if preserve_whitespace else RE_CONTROL_CHARS
+    return pattern.sub("", out)
+
+
 def _sanitize_quote(text, limit=64):
     if not text:
         return ""
-    out = text.replace(EM_DASH, " - ").replace(EN_DASH, "-")
+    out = _strip_terminal_controls(text, preserve_whitespace=True)
+    out = out.replace(EM_DASH, " - ").replace(EN_DASH, "-")
     out = RE_DOUBLE_HYPHEN.sub("-", out)
     out = out.replace("\u2018", "'").replace("\u2019", "'")
     out = out.replace("\u201c", "'").replace("\u201d", "'")
@@ -792,18 +809,20 @@ def report_lines(result, source=None):
 
     worst = result["worst"]
     if worst:
-        if worst["quote"]:
+        worst_name = _strip_terminal_controls(worst["name"])
+        worst_quote = _strip_terminal_controls(worst["quote"]) if worst["quote"] else ""
+        if worst_quote:
             lines.append(
-                '- Worst offender: %s ("%s")' % (worst["name"], worst["quote"])
+                '- Worst offender: %s ("%s")' % (worst_name, worst_quote)
             )
         else:
-            lines.append("- Worst offender: %s" % worst["name"])
+            lines.append("- Worst offender: %s" % worst_name)
     else:
         lines.append("- Worst offender: none")
 
     tells = []
     for item in flags:
-        label = item["name"]
+        label = _strip_terminal_controls(item["name"])
         if item["count"] > 1:
             label += " (x%d)" % item["count"]
         tells.append(label)
@@ -811,8 +830,9 @@ def report_lines(result, source=None):
 
     fix_names = []
     for item in flags:
-        if item["name"] not in fix_names:
-            fix_names.append(item["name"])
+        name = _strip_terminal_controls(item["name"])
+        if name not in fix_names:
+            fix_names.append(name)
     fix_text = ", ".join(fix_names) if fix_names else "the flagged patterns"
     lines.append(
         '- Fix prompt: "Fix the flagged tells only. Do not pad, split or '
@@ -865,23 +885,24 @@ def _json_result(label, result, source=None):
 
 
 def _clean_summary(label, result):
+    safe_label = _strip_terminal_controls(label)
     if result["score"] is None:
         return (
             "[grai-gate] clean: %s (score n/a, CV n/a, "
-            "insufficient sentences to measure rhythm)" % label
+            "insufficient sentences to measure rhythm)" % safe_label
         )
     cv_text = "n/a" if result["cv"] is None else "%.2f" % result["cv"]
-    names = ", ".join(item["name"] for item in result["flags"])
+    names = ", ".join(_strip_terminal_controls(item["name"]) for item in result["flags"])
     mtld = result.get("advisory", {}).get("lexical_mtld")
     adv_note = (", MTLD %.1f" % mtld) if mtld else ""
     if names:
         return (
             "[grai-gate] clean: %s (score %d/100, CV %s%s, soft flags: %s)"
-            % (label, result["score"], cv_text, adv_note, names)
+            % (safe_label, result["score"], cv_text, adv_note, names)
         )
     return (
         "[grai-gate] clean: %s (score %d/100, CV %s%s, 0 flags)"
-        % (label, result["score"], cv_text, adv_note)
+        % (safe_label, result["score"], cv_text, adv_note)
     )
 
 
@@ -993,19 +1014,22 @@ def _run_files(paths, json_mode, verbose):
                 data = handle.read(MAX_CHARS + 1)
         except (OSError, ValueError, UnicodeError) as exc:
             sys.stderr.write(
-                "[grai-gate] error: cannot read %s: %s\n" % (path, exc)
+                "[grai-gate] error: cannot read %s: %s\n"
+                % (_strip_terminal_controls(path), _strip_terminal_controls(str(exc)))
             )
             errors += 1
             continue
         if len(data) > MAX_CHARS:
             sys.stderr.write(
                 "[grai-gate] error: %s exceeds the %d character limit\n"
-                % (path, MAX_CHARS)
+                % (_strip_terminal_controls(path), MAX_CHARS)
             )
             errors += 1
             continue
         if "\x00" in data:
-            sys.stderr.write("[grai-gate] error: %s looks binary\n" % path)
+            sys.stderr.write(
+                "[grai-gate] error: %s looks binary\n" % _strip_terminal_controls(path)
+            )
             errors += 1
             continue
         result = analyze(data)
@@ -1030,7 +1054,7 @@ def _run_files(paths, json_mode, verbose):
             if printed:
                 sys.stdout.write("\n")
             if len(paths) > 1:
-                sys.stdout.write("File: %s\n" % path)
+                sys.stdout.write("File: %s\n" % _strip_terminal_controls(path))
             for line in report_lines(result, source):
                 sys.stdout.write(line + "\n")
             printed = True
@@ -1043,14 +1067,15 @@ def _run_files(paths, json_mode, verbose):
 
 
 def _run_text(text, label, json_mode, verbose):
+    safe_label = _strip_terminal_controls(label)
     if len(text) > MAX_CHARS:
         sys.stderr.write(
             "[grai-gate] error: %s exceeds the %d character limit\n"
-            % (label, MAX_CHARS)
+            % (safe_label, MAX_CHARS)
         )
         return 2
     if "\x00" in text:
-        sys.stderr.write("[grai-gate] error: %s looks binary\n" % label)
+        sys.stderr.write("[grai-gate] error: %s looks binary\n" % safe_label)
         return 2
     result = analyze(text)
     source = _resolve_source("cli")
@@ -1101,7 +1126,8 @@ def run_cli(argv):
             continue
         if argument.startswith("-") and argument != "-":
             sys.stderr.write(
-                "[grai-gate] error: unknown option %s\n" % argument
+                "[grai-gate] error: unknown option %s\n"
+                % _strip_terminal_controls(argument)
             )
             sys.stderr.write(USAGE)
             return 2
@@ -1146,7 +1172,9 @@ def main():
     except KeyboardInterrupt:
         return 130
     except Exception as exc:
-        sys.stderr.write("[grai-gate] fatal: %s\n" % exc)
+        sys.stderr.write(
+            "[grai-gate] fatal: %s\n" % _strip_terminal_controls(str(exc))
+        )
         return 2
 
 
