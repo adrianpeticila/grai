@@ -2,6 +2,8 @@
 
 <!-- mcp-name: io.github.adrianpeticila/grai-mcp -->
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-adrianpeticila-grai-5627e07b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-adrianpeticila-grai-5627e07b)
+
 Deterministic cadence scoring and cryptographic seal verification for AI-generated
 drafts, exposed as a Model Context Protocol server over stdio.
 
