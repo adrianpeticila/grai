@@ -56,9 +56,9 @@ The **grai mark** fuses two symbols into a single broadsheet proofreader's glyph
 
 ## 1. The Blocklist Paradox (Empirical Audit of 134,522 LinkedIn Posts)
 
-Across 3.5 years of continuous empirical tracking, we audited **134,522 organic LinkedIn posts** across **1,499 verified founder profiles** (LigoSocial dataset: continuous publishing over 3.5 years, minimum 2,000 followers, primary language English).
+Across 3.5 years of continuous empirical tracking, LigoSocial Research audited **134,522 organic LinkedIn posts** across **1,499 verified founder profiles** (dataset: continuous publishing over 3.5 years, minimum 2,000 followers, primary language English). grai reuses the published findings under CC BY 4.0.
 
-As awareness of synthetic copy spread, founders scrubbed mocked vocabulary words from their drafts. Yet structural and rhythmic predictability surged by **400%**:
+As awareness of synthetic copy spread, founders scrubbed mocked vocabulary words from their drafts. Yet every structural marker in the table below climbed, from 4.9x to 20.5x:
 
 | Linguistic Signal | Q1 2023 | Q3 2026 | Observed Delta |
 | :--- | :---: | :---: | :---: |
@@ -67,6 +67,8 @@ As awareness of synthetic copy spread, founders scrubbed mocked vocabulary words
 | Arrow & Emoji Bullet Cascades (`->`, `↳`, `🚀`) | `0.6%` | `12.3%` | **+20.5x** |
 | Mocked Cliché Vocabulary | `4.2%` | `0.5%` | **-88.1%** |
 | Mean Sentence Burstiness (`CV = sigma / mu`) | `0.48` | `0.23` | **-52.1%** |
+
+Source: LigoSocial Research, "Do AI-Written LinkedIn Posts Get Less Engagement?", https://ligosocial.com/research/ai-linkedin-posts. See Finding 7. The CV row is grai's own computation on the same corpus.
 
 Writers deleted the words everyone mocked. They kept the sentence rhythm that gives a language model away.
 
@@ -131,18 +133,17 @@ grai/
 
 ### Want the Full Local Workbench?
 
-The standalone **grai** desktop application (`grai.html`, about 630 KB single-file HTML5 workbench, v3.3.0) is commercial software available at **[grai.page](https://grai.page)**.
+The standalone **grai** desktop application (`grai.html`, about 630 KB single-file HTML5 workbench, **commercial workbench `v3.3.0`**; latest MCP package release on this repo is **`grai-mcp v0.1.6`**) is commercial software available at **[grai.page](https://grai.page)**.
 - **Signed seal and Style Lock (v3.3.0):** export a hash-only seal payload and sign it at [grai.page/seal](https://grai.page/seal), so a client can verify a report without ever seeing the draft; share a style rule file across a team without moving any draft text.
 - **Free browser scorer, no signup:** test the 8-rule gate and the burstiness floor on your own text at **[grai.page/#test](https://grai.page/#test)**. The page runs the same engine locally, with no account and no upload. When a draft passes, issue a signed audit card at **[grai.page/seal](https://grai.page/seal)** and send the link to a client.
 - **Shipped Pre-Built Kit (`grai.html` in the ZIP):** Ships with `default-src 'none'; connect-src 'none'` (allowing inline styles/scripts and `data:` fonts/images while blocking direct API connections) and runs out of the box in **Copy-Paste ("Any AI") mode** (`< 1,800 char` dense prompt builder).
 - **Custom Source Build (`source/src/app.html` + `scripts/build.py`):** Edit `connect-src` and rebuild with `python3 scripts/build.py` to enable direct browser-to-API calls (BYOK) or local Ollama (`http://localhost:11434`).
-- **[Starter Audit Pass ($19 once)](https://buy.stripe.com/14A00deoE51v56h1ZRds404):** Full multi-rule repair prompts, all flagged tells beyond the 2 free preview tells, and a signed ECDSA P-256 client verification card. Includes promo code `STARTER19` for a full $19 upgrade credit toward Solo or Agency within 14 days.
 - **[Solo Offline Edition ($79/yr)](https://buy.stripe.com/3cIaERgwM9hLbuF33Vds400):** Watermarked local HTML5 workbench, Voice DNA profiler with 1 voice profile, 8-rule Cadence Gate, and 1-click `.grai` local backup. Billed annually.
 - **[Agency Verification Protocol ($99/mo or $790/yr)](https://buy.stripe.com/3cI28lbcs51v2Y9bArds401):** Commercial licence for client work, up to 10 executive client voice profiles, white-label A4 Client Voice DNA Dossiers, live ECDSA P-256 seals at grai.page/verify/:hash, and offline `.grai` team sync. Annual link: https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402
 - **[Agency Pilot ($99 first month)](https://grai.page/pilot):** One client voice, 10 audited drafts, one live proof link and one A4 dossier. The $99 is credited to the $790 annual plan within 30 days.
 - **[Executive Voice DNA Architecture ($950 one-time)](https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds403):** 50 executive posts calibrated by hand in 24h, locked `.grai.json` profile, A4 reference dossier, and 1 year of Solo Workbench.
 - **[Voice DNA Archetype Presets ($39 once)](https://buy.stripe.com/fZu6oB1BS79D6algULds405):** Four pre-calibrated baseline models (The Contrarian Founder, The Technical Architect, The Boutique Ghostwriter, The Cold Outreach Closer).
-- **[Affiliate program (40% commission)](https://grai.page/affiliate):** Automated `?ref=<handle>` attribution across all 6 Stripe tiers ($19/$39/$79/$99/$790/$950) for newsletters and advisors.
+- **[Affiliate program (40% commission)](https://grai.page/affiliate):** Automated `?ref=<handle>` attribution across all 5 Stripe tiers ($39/$79/$99/$790/$950) for newsletters and advisors.
 
 ### Arcade Mastery & Ghost Sweep
 Version 3.2.0 introduces the **Cadence Mastery Arcade** directly inside the desk:
@@ -158,7 +159,13 @@ Agencies embed the calibrator with one iframe: `<iframe src="https://grai.page/e
 
 ### MCP Server (Claude Desktop / Cursor / Cline / Windsurf)
 
-Published on PyPI as `grai-mcp`. Every client below runs the same stdio server, no clone and no local path.
+Published on PyPI as **`grai-mcp v0.1.6`** (`io.github.adrianpeticila/grai-mcp` in the Official MCP Registry, 6 tools including `grai_score_draft`, `grai_open_workbench`, `grai_issue_agency_seal`, and `grai_verify_seal`).
+
+- **OpenAI ChatGPT Plugin (live):** [Try grai Cadence Gate v0.1.6 in ChatGPT](https://grai.page/try)
+- **Remote Streamable HTTP endpoint:** `https://grai.page/api/mcp`
+- **New Comparisons:** [grai vs. Voice Skills (2026 benchmarks)](https://grai.page/vs/voice-skills) · [grai vs. Prosode](https://grai.page/vs/prosode)
+
+Every stdio client below runs the same server, no clone and no local path.
 
 ```json
 {
