@@ -188,3 +188,10 @@ Sponsorships cover CI/CD compute and ongoing maintenance of the open-source laye
 - **$100/month:** your logo in the README, plus prioritized bug reports and feature requests.
 
 [Become a sponsor](https://github.com/sponsors/adrianpeticila)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-cadence-dark.webp">
+    <img src="assets/footer-cadence-light.webp" alt="grai editorial cadence waveform" width="100%">
+  </picture>
+</p>
