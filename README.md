@@ -1,64 +1,69 @@
 <div align="center">
 
-<a href="https://grai.page">
-  <img src="assets/grai-logo.svg" width="108" height="108" alt="grai logo mark" />
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.webp" />
+  <img src="assets/hero-light.webp" alt="grai: The gatekeeper and proof engine for human voice. 9 structural rules, CV >= 0.32 burstiness floor, ECDSA P-256 verification seals, and grai-mcp v0.1.6." width="100%" />
+</picture>
 
-# grai
-
-**The gatekeeper and proof engine for human voice.**
-
-*Input raw text. Get a binary PASS or FAIL against eight mechanical rules and a sentence rhythm floor. Output clean text plus a signed audit a client can verify.*
-
-*Deterministic cadence harness, Voice DNA profiler, and local-first HTML5 writing workbench.*
+<br /><br />
 
 <p align="center">
-  <a href="https://grai.page"><img src="https://img.shields.io/badge/Live%20Workbench%20%26%20Free%20Scorer-grai.page-D9480F?style=for-the-badge" alt="grai.page" /></a>
-  <a href="https://grai.page/ai-tells/"><img src="https://img.shields.io/badge/Free%20Checker-AI%20Tells-D9480F?style=for-the-badge" alt="AI Tell Checker" /></a>
-  <a href="https://grai.page/methodology"><img src="https://img.shields.io/badge/Empirical%20Study-134%2C522%20Posts-141413?style=for-the-badge" alt="Methodology Study" /></a>
-  <a href="https://grai.page/how-it-works"><img src="https://img.shields.io/badge/Gate%20Mechanics-8%20Rules%20%26%20CV%20Floor-141413?style=for-the-badge" alt="How It Works" /></a>
-  <a href="https://grai.page/faq/"><img src="https://img.shields.io/badge/Buyer%20FAQ-12%20Questions-57534B?style=for-the-badge" alt="Buyer FAQ" /></a>
-  <a href="https://grai.page/vs/"><img src="https://img.shields.io/badge/Comparisons-grai.page%2Fvs-8B6B4F?style=for-the-badge" alt="Comparisons" /></a>
-  <a href="https://grai.page/proof"><img src="https://img.shields.io/badge/Proof%20Registry-3%20live%20records-141413?style=for-the-badge" alt="Proof Registry" /></a>
-  <a href="https://grai.page/llms.txt"><img src="https://img.shields.io/badge/Agent%20Spec-llms.txt-57534B?style=for-the-badge" alt="llms.txt" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Instructions%20%26%20Skill-MIT-10B981?style=for-the-badge" alt="MIT License" /></a>
+  <a href="https://grai.page"><img src="https://img.shields.io/badge/Live%20Workbench-grai.page-C82820?style=for-the-badge" alt="grai.page" /></a>
+  <a href="https://grai.page/ai-tells/"><img src="https://img.shields.io/badge/Free%20Checker-AI%20Tells-141413?style=for-the-badge" alt="AI Tell Checker" /></a>
+  <a href="https://grai.page/try"><img src="https://img.shields.io/badge/OpenAI%20Plugin-grai--mcp%20v0.1.6-C82820?style=for-the-badge" alt="OpenAI Plugin" /></a>
+  <a href="https://grai.page/methodology"><img src="https://img.shields.io/badge/Study-134%2C522%20Posts-141413?style=for-the-badge" alt="Empirical Study" /></a>
+  <a href="https://grai.page/proof"><img src="https://img.shields.io/badge/Proof%20Registry-3%20Live%20Records-141413?style=for-the-badge" alt="Proof Registry" /></a>
+  <a href="https://grai.page/how-it-works"><img src="https://img.shields.io/badge/Gate-9%20Rules%20%2B%20CV%200.32-141413?style=for-the-badge" alt="Gate Mechanics" /></a>
+  <a href="https://grai.page/faq/"><img src="https://img.shields.io/badge/Buyer%20FAQ-12%20Questions-141413?style=for-the-badge" alt="Buyer FAQ" /></a>
+  <a href="https://grai.page/vs/"><img src="https://img.shields.io/badge/Comparisons-36%20Pages-141413?style=for-the-badge" alt="Comparisons" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Open%20Core-MIT-141413?style=for-the-badge" alt="MIT License" /></a>
 </p>
 
-<a href="https://grai.page">
-  <img src="assets/grai-social-card.png" width="100%" alt="grai: Your cadence. Measured. Then drafted." />
-</a>
+<p align="center">
+  <a href="https://grai.page/#test"><img src="https://img.shields.io/badge/Score%20Your%20Draft%20%C2%B7%20Free-C82820?style=for-the-badge" alt="Score Your Draft · Free" /></a>
+  <a href="https://grai.page/pricing/"><img src="https://img.shields.io/badge/Commercial%20Workbench%20%C2%B7%20v3.3.0-141413?style=for-the-badge" alt="Commercial Workbench · v3.3.0" /></a>
+</p>
 
 </div>
 
 ---
 
-> **Scope.** Calibrated on non-fiction prose, from 134,522 posts. Dialogue-heavy fiction inflates sentence-length variation, so a pass on fiction is not evidence of anything. Lexical filters are English-only: other languages get the cadence score plus a non-blocking advisory note.
+## Proof: Empirical Baseline & Live Verification Systems
 
-## The Gate Contract
+**Empirical Research & Live Protocol:** Calibrated on **134,522 organic LinkedIn posts** across **1,499 verified founder profiles** (Q1 2023 to Q3 2026, LigoSocial Research CC BY 4.0; CV row computed by grai). Live public registry at [grai.page/proof](https://grai.page/proof) hosts **3 live records** (including one intentionally rejected AI template at `34/100`, `CV 0.14`, unsigned `not_issued_failed_gate`) with zero prose stored.
 
-grai is not an editor and it is not a passive assistant. It is a gate with a fixed decision.
+| Sentence Burstiness (`CV = sigma / mu`) | Arrow & Emoji Cascades | Mocked Cliché Vocabulary |
+| :--- | :--- | :--- |
+| **0.48 → 0.23 (-52.1%)**<br />Sentence rhythm collapsed between Q1 2023 and Q3 2026. ([Methodology](https://grai.page/methodology)) | **0.6% → 12.3% (+20.5x)**<br />Structural templates multiplied while buzzwords fell. ([Methodology](https://grai.page/methodology)) | **4.2% → 0.5% (-88.1%)**<br />Writers deleted mocked words but kept model rhythm. ([Methodology](https://grai.page/methodology)) |
 
-1. **Input:** a raw draft, yours or a model's.
-2. **Action:** a binary PASS or FAIL against eight mechanical rules plus the sentence rhythm floor (`CV = sigma / mu >= 0.32`).
-3. **Output:** the clean text plus an ECDSA P-256 signed audit card with the score, the CV and the defect count. Share the card as `https://grai.page/seal#<record>`.
-4. **Proof:** the public registry at https://grai.page/proof shows three live records, with one rejected draft and zero prose stored.
-5. **Docs:** the full rule penalties, CV bands and offline card mechanics are documented at [grai.page/how-it-works](https://grai.page/how-it-works); buyer questions on privacy, proof and licensing are answered at [grai.page/faq](https://grai.page/faq/).
+**The Gate Contract:** Input raw text. Get a binary PASS or FAIL against **9 structural rules** (8 core regex rules plus paragraph bridge detection) + **`CV = sigma / mu >= 0.32` burstiness floor** + **Unicode integrity** (12 deterministic checks in local Python `grai-mcp`: 8 hard rules + 4 scored advisory rules). Output clean text plus an ECDSA P-256 signed audit card (`grai.page/seal#<record>` or `grai.page/verify/:hash`).
 
-## Why the Name and Mark (`grai`)
-
-**`grai`** (always written in lowercase) is the archaic Romanian word for the physical grain and living timbre of a human voice. It describes the unmistakable way a specific person speaks and thinks.
-
-The **grai mark** fuses two symbols into a single broadsheet proofreader's glyph:
-1. The calligraphic loop and ear of a lowercase typographic **`g`** (drawn from classic European press type).
-2. The mathematical symbol **`sigma` (standard deviation)**. It anchors the core metric of our cadence engine: sentence-length burstiness (`CV = sigma / mu`).
+> **Scope:** Calibrated on non-fiction English prose. Dialogue-heavy fiction inflates sentence-length variation, so a pass on fiction is not evidence of anything. Non-English drafts receive the cadence CV score plus a non-blocking advisory note. This is a deterministic style gate, not a probabilistic authorship detector ([grai vs. AI detectors](https://grai.page/vs/ai-detectors)).
 
 ---
 
-## 1. The Blocklist Paradox (Empirical Audit of 134,522 LinkedIn Posts)
+## Ways to Run grai
 
-Across 3.5 years of continuous empirical tracking, LigoSocial Research audited **134,522 organic LinkedIn posts** across **1,499 verified founder profiles** (dataset: continuous publishing over 3.5 years, minimum 2,000 followers, primary language English). grai reuses the published findings under CC BY 4.0.
+| Track | What You Get | Price | Start Here |
+| :--- | :--- | :---: | :--- |
+| **01. Free Browser Scorer & AI Tell Checker** | Same 9-rule web cadence gate and `CV >= 0.32` floor running locally in your browser. Zero account, zero upload, stateless `/api/score` endpoint. | **$0** | [grai.page/#test →](https://grai.page/#test)<br />[grai.page/ai-tells/ →](https://grai.page/ai-tells/) |
+| **02. Open-Core Skill & `grai-mcp v0.1.6`** | MIT-licensed 5-file instruction harness, Agent Skill (`skill/grai/`), zero-dependency Python stdio MCP server (`uvx --from grai-mcp grai-gate-mcp`, 12 checks), Remote Streamable HTTP (`https://grai.page/api/mcp`, 6 tools), and OpenAI ChatGPT Plugin. | **$0 (MIT)** | [OpenAI Plugin →](https://grai.page/try)<br />[MCP Guide →](MCP.md) |
+| **03. Solo-Boutique Annual Lock** | Commercial `v3.3.0` local-first HTML5 workbench (`643 KB` single file), 1 to 3 executive voice profiles, Voice DNA profiler, 3-galley Writing Desk, Style Lock, and instant self-serve Stripe delivery. | **$490/yr** | [Lock Solo-Boutique →](https://buy.stripe.com/fZueV74O451vgOZ47Zds406)<br />[Pricing →](https://grai.page/pricing/) |
+| **04. Agency Annual Lock** | Commercial licence for client work, up to 10 executive client profiles, printable A4 Client Voice DNA Dossiers, server-signed ECDSA P-256 seals (`grai.page/verify/:hash`), and offline `.grai` team sync. | **$790/yr** | [Lock Agency Annual →](https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402)<br />[Proof Registry →](https://grai.page/proof) |
+| **05. Q1 Founding Fleet** | Enterprise fleet deployment, custom multi-executive calibration, signed audit infrastructure, December 2026 invoice, January 5, 2027 kickoff. | **$3,500/quarter** | [Reserve Q1 Fleet →](https://buy.stripe.com/9B6bIVcgw0Lf42dgULds407)<br />[Enterprise →](https://grai.page/enterprise) |
 
-As awareness of synthetic copy spread, founders scrubbed mocked vocabulary words from their drafts. Yet every structural marker in the table below climbed, from 4.9x to 20.5x:
+---
+
+## Technical Architecture, MCP Setup & Deep Dives
+
+<details>
+<summary><strong>Empirical Study Table &amp; Gate Mechanics (134,522 Posts, 9 Web Rules / 12 CLI Checks + CV Floor)</strong></summary>
+
+<br />
+
+### The Blocklist Paradox (Q1 2023 to Q3 2026)
+
+Source: LigoSocial Research, "Do AI-Written LinkedIn Posts Get Less Engagement?" (`https://ligosocial.com/research/ai-linkedin-posts`, CC BY 4.0, Finding 7). The CV row is grai's own computation on the same 134,522-post corpus. Full paper at [grai.page/methodology](https://grai.page/methodology) ([Markdown mirror](https://grai.page/methodology.md)).
 
 | Linguistic Signal | Q1 2023 | Q3 2026 | Observed Delta |
 | :--- | :---: | :---: | :---: |
@@ -68,104 +73,32 @@ As awareness of synthetic copy spread, founders scrubbed mocked vocabulary words
 | Mocked Cliché Vocabulary | `4.2%` | `0.5%` | **-88.1%** |
 | Mean Sentence Burstiness (`CV = sigma / mu`) | `0.48` | `0.23` | **-52.1%** |
 
-Source: LigoSocial Research, "Do AI-Written LinkedIn Posts Get Less Engagement?", https://ligosocial.com/research/ai-linkedin-posts. See Finding 7. The CV row is grai's own computation on the same corpus.
-
-Writers deleted the words everyone mocked. They kept the sentence rhythm that gives a language model away.
-
-Read the full research paper at **[grai.page/methodology](https://grai.page/methodology)** ([Markdown mirror for agents](https://grai.page/methodology.md)).
-
----
-
-## 2. Architecture: Harness over Fine-Tuning
+### Architecture: Harness Over Fine-Tuning
 
 <p align="center">
   <img src="assets/grai-architecture.svg" width="100%" alt="grai deterministic signal chain and cockpit score comparison" />
 </p>
 
-Aligned with Google Research's **Harness2** findings, **grai** keeps model weights frozen and wraps any frontier or local LLM inside a deterministic voice harness:
+1. **Voice DNA Extraction (`03 VOICE DNA PROFILER`):** Ingests 5 to 20 real posts and computes median sentence length, burstiness coefficient (`CV = sigma / mu`), sentence starters, punctuation density, and forbidden angles.
+2. **Premise Sparring (`02 THE WRITING DESK`):** Challenges safe or unanchored ideas (`Counter-Punch`, `Adopt Angle`, or `Bypass`) and drafts three structural galleys: **THE SCALPEL**, **THE BROADSHEET**, and **THE LEDGER**.
+3. **Deterministic Cadence Gate (`01 CADENCE GATE`):** Runs outside the LLM in the browser and Cloudflare Worker against **9 structural rules** (8 `GRAI_RULES` regex checks: `CONTRASTIVE_NEGATION`, `LESS_MORE_SYMMETRY`, `EPIPHANY_OPENER`, `ARROW_BULLET_SLOP`, `TRIADIC_PADDING`, `LEXICAL_SLOP`, `VERDICT_COLON`, `PROSE_TRIAD`, plus paragraph-level `SMOOTH_BRIDGE`), enforces `CV = sigma / mu >= 0.32` (`FLAT_BURSTINESS`), and checks Unicode integrity (zero-width chars, mixed-script homoglyphs, BiDi/tag spoofing). The local Python engine (`gate.py`) runs **12 checks** (8 hard rules + 4 scored advisory rules) + `CV >= 0.32` floor.
 
-1. **Voice DNA Extraction (`03 VOICE DNA PROFILER`):** Ingests 5 to 20 of your real posts and computes quantitative baselines: median sentence length, burstiness coefficient (`CV = sigma / mu`), sentence starters, punctuation density, and forbidden angles.
-2. **Premise Sparring (`02 THE WRITING DESK`):** Before drafting a single line, grai challenges safe or unanchored ideas (`Counter-Punch`, `Adopt Angle`, or `Bypass`) and drafts three structural galleys simultaneously:
-   - **THE SCALPEL:** Compressed hook, high-contrast cadence.
-   - **THE BROADSHEET:** Concrete scene first, takeaway last.
-   - **THE LEDGER:** Empirical evidence and numbers first.
-3. **Deterministic Cadence Gate (`01 CADENCE GATE`):** Audits every draft in your browser outside the LLM against eight syntactic rules plus a mathematical burstiness floor (`CV >= 0.32`). It scores drafts from 4 to 100, highlights matching spans (`<mark class="slop-mark">`), and offers targeted span repair (`buildSurgicalTargets` / `applySurgicalReplacements`) while leaving the final decision to edit or copy with you:
-   - `CONTRASTIVE_NEGATION`: Flags synthetic strawman antithesis (`"It's not X, it's Y"`).
-   - `LESS_MORE_SYMMETRY`: Flags corporate symmetry cliches (`"Less X, more Y"`, `"Stop X, start Y"`).
-   - `EPIPHANY_OPENER`: Flags throat-clearing hooks (`"Here is why"`, `"The harsh truth is"`, `"Let that sink in"`).
-   - `ARROW_BULLET_SLOP`: Flags template arrow and emoji cascades (`->`, `↳`, `✅`, `🚀`, `1/`).
-   - `TRIADIC_PADDING`: Flags empty slogan triads (`"No X. No Y. Just Z."`).
-   - `LEXICAL_SLOP`: Flags remaining synthetic vocabulary tells while protecting domain nouns.
-   - `VERDICT_COLON`: Flags pompous summary colons (`"The reality is:"`, `"The takeaway:"`).
-   - `PROSE_TRIAD`: Flags rhetorical question cascades and tricolons in prose.
-   - `SMOOTH_BRIDGE`: Flags chained explanatory transitions between paragraphs.
-   - `FLAT_BURSTINESS`: Enforces `CV = sigma / mu >= 0.32` across sentence word counts and strips zero-width Unicode watermarks (`U+200B` to `U+200D`, `U+FEFF`).
+Full rule penalties, CV bands, and offline seal mechanics: [grai.page/how-it-works](https://grai.page/how-it-works).
 
-This is a style gate, not an authorship detector. It flags structural patterns; it does not prove who wrote a text. For the difference in proof value against probabilistic detectors, see [grai vs. AI detectors](https://grai.page/vs/ai-detectors).
+</details>
 
-Test your last published post for free in the live browser scorer at **[grai.page/#test](https://grai.page/#test)**.
+<details>
+<summary><strong>MCP Server (`grai-mcp v0.1.6`), Free Scoring API &amp; Embeddable Widget</strong></summary>
 
----
+<br />
 
-## 3. Repository Structure & Dual-Licence Model
+### MCP Server (Claude Desktop, Cursor, Cline, Windsurf, ChatGPT)
 
-This repository ships the **open-core MIT layer** of grai so developers and AI agents can inspect the linguistic specifications and load the skill directly into Claude Code or Cursor (plus Antigravity and Custom GPTs):
+Published on PyPI as **`grai-mcp v0.1.6`** (`io.github.adrianpeticila/grai-mcp` in the Official MCP Registry, Python `>=3.9`, zero third-party dependencies).
 
-```text
-grai/
-├── assets/                   # Brand mark (grai-logo.svg), architecture diagram, and social card
-├── instructions/             # MIT Licensed: LLM-agnostic 5-file instruction harness
-│   ├── SYSTEM-PROMPT.md      # Core operating contract and mode definitions
-│   ├── voice.md              # Quantitative Voice DNA extraction spec & 2023-2026 empirical table
-│   ├── write.md              # Premise sparring and 3-galley drafting rules
-│   ├── platforms.md          # Sourced platform character limits and fold cuts
-│   └── visuals.md            # Typography card and visual prompt specifications
-├── skill/grai/               # MIT Licensed: Ready-to-mount Agent Skill
-│   ├── SKILL.md              # Agent skill manifest
-│   └── references/           # Reference specifications
-├── research/
-│   └── methodology.md        # Linguistic Audit of 134,522 LinkedIn Posts (LigoSocial dataset)
-├── llms.txt                  # AI agent quick-start index
-├── llms-full.txt             # Complete technical specification for LLM grounding
-├── persona.json              # Canonical entity graph & author grounding
-└── LICENSE                   # MIT License (scoped to instructions/ and skill/)
-```
-
-### Want the Full Local Workbench?
-
-The standalone **grai** desktop application (`grai.html`, about 630 KB single-file HTML5 workbench, **commercial workbench `v3.3.0`**; latest MCP package release on this repo is **`grai-mcp v0.1.6`**) is commercial software available at **[grai.page](https://grai.page)**.
-- **Signed seal and Style Lock (v3.3.0):** export a hash-only seal payload and sign it at [grai.page/seal](https://grai.page/seal), so a client can verify a report without ever seeing the draft; share a style rule file across a team without moving any draft text.
-- **Free browser scorer, no signup:** test the 8-rule gate and the burstiness floor on your own text at **[grai.page/#test](https://grai.page/#test)**. The page runs the same engine locally, with no account and no upload. When a draft passes, issue a signed audit card at **[grai.page/seal](https://grai.page/seal)** and send the link to a client.
-- **Shipped Pre-Built Kit (`grai.html` in the ZIP):** Ships with `default-src 'none'; connect-src 'none'` (allowing inline styles/scripts and `data:` fonts/images while blocking direct API connections) and runs out of the box in **Copy-Paste ("Any AI") mode** (`< 1,800 char` dense prompt builder).
-- **Custom Source Build (`source/src/app.html` + `scripts/build.py`):** Edit `connect-src` and rebuild with `python3 scripts/build.py` to enable direct browser-to-API calls (BYOK) or local Ollama (`http://localhost:11434`).
-- **[Solo Offline Edition ($79/yr)](https://buy.stripe.com/3cIaERgwM9hLbuF33Vds400):** Watermarked local HTML5 workbench, Voice DNA profiler with 1 voice profile, 8-rule Cadence Gate, and 1-click `.grai` local backup. Billed annually.
-- **[Agency Verification Protocol ($99/mo or $790/yr)](https://buy.stripe.com/3cI28lbcs51v2Y9bArds401):** Commercial licence for client work, up to 10 executive client voice profiles, white-label A4 Client Voice DNA Dossiers, live ECDSA P-256 seals at grai.page/verify/:hash, and offline `.grai` team sync. Annual link: https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402
-- **[Agency Pilot ($99 first month)](https://grai.page/pilot):** One client voice, 10 audited drafts, one live proof link and one A4 dossier. The $99 is credited to the $790 annual plan within 30 days.
-- **[Executive Voice DNA Architecture ($950 one-time)](https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds403):** 50 executive posts calibrated by hand in 24h, locked `.grai.json` profile, A4 reference dossier, and 1 year of Solo Workbench.
-- **[Voice DNA Archetype Presets ($39 once)](https://buy.stripe.com/fZu6oB1BS79D6algULds405):** Four pre-calibrated baseline models (The Contrarian Founder, The Technical Architect, The Boutique Ghostwriter, The Cold Outreach Closer).
-- **[Affiliate program (40% commission)](https://grai.page/affiliate):** Automated `?ref=<handle>` attribution across all 5 Stripe tiers ($39/$79/$99/$790/$950) for newsletters and advisors.
-
-### Arcade Mastery & Ghost Sweep
-Version 3.2.0 introduces the **Cadence Mastery Arcade** directly inside the desk:
-- Six mechanical locks tracking real writing habits (Burstiness, Filler-Free, Anti-Corporate, Syntax, Concrete Nouns, Ghost-Clean).
-- **1-Click Ghost Sweep:** scrubs invisible zero-width unicode artifacts (`\u200B-\u200D`, `\uFEFF`, soft hyphens) and converts typographic dashes into clean punctuation.
-- **Season 0 A4 Recap:** deterministic single-page printable progress dossier with local SHA-256 integrity verification.
-
-### Embeddable Audit Widget
-Agencies embed the calibrator with one iframe: `<iframe src="https://grai.page/embed?ref=PARTNER_ID" width="100%" height="520" frameborder="0"></iframe>`. The `ref` parameter writes `aff_<PARTNER_ID>` into Stripe `client_reference_id` across all five Stripe tiers, and partners earn 40% commission automatically.
-
-### Free Scoring API
-`GET https://grai.page/api/score?text=...` or `POST https://grai.page/api/score` with `{"text": "..."}` returns the score, the cadence CV against the 0.32 floor, the failed rules and the checkout links. Stateless, no key, no storage.
-
-### MCP Server (Claude Desktop / Cursor / Cline / Windsurf)
-
-Published on PyPI as **`grai-mcp v0.1.6`** (`io.github.adrianpeticila/grai-mcp` in the Official MCP Registry, 6 tools including `grai_score_draft`, `grai_open_workbench`, `grai_issue_agency_seal`, and `grai_verify_seal`).
-
-- **OpenAI ChatGPT Plugin (live):** [Try grai Cadence Gate v0.1.6 in ChatGPT](https://grai.page/try)
-- **Remote Streamable HTTP endpoint:** `https://grai.page/api/mcp`
-- **New Comparisons:** [grai vs. Voice Skills (2026 benchmarks)](https://grai.page/vs/voice-skills) · [grai vs. Prosode](https://grai.page/vs/prosode)
-
-Every stdio client below runs the same server, no clone and no local path.
+- **OpenAI ChatGPT Plugin (live):** [grai.page/try](https://grai.page/try)
+- **Remote Streamable HTTP Endpoint (6 tools):** `https://grai.page/api/mcp` (`grai_score_draft`, `grai_open_workbench`, `grai_issue_agency_seal`, `grai_verify_seal`, `grai_repair_draft`, `grai_usage`)
+- **Local stdio Server (4 tools):** `grai_score_draft` and `grai_open_workbench` run 100% offline with zero API keys.
 
 ```json
 {
@@ -178,20 +111,72 @@ Every stdio client below runs the same server, no clone and no local path.
 }
 ```
 
-## Sponsor
+### Free Scoring API
 
-The local cadence gate engine and MCP client wrapper (`grai-mcp`) are open-source under the MIT license. The hosted Agency Verification Protocol (cryptographic SHA-256/ECDSA verification seals, hosted workbench, and agency plans) at `grai.page` is paid commercial software.
+`GET https://grai.page/api/score?text=...` or `POST https://grai.page/api/score` with `{"text": "..."}` returns the score, CV against the `0.32` floor, and flagged rules. Stateless, no API key, no prose stored.
 
-Sponsorships cover CI/CD compute and ongoing maintenance of the open-source layer.
+### Embeddable Audit Widget
 
-- **$25/month:** your name and link in the README, plus priority triage on issues you file.
-- **$100/month:** your logo in the README, plus prioritized bug reports and feature requests.
+```html
+<iframe src="https://grai.page/embed?ref=PARTNER_ID" width="100%" height="520" frameborder="0"></iframe>
+```
 
-[Become a sponsor](https://github.com/sponsors/adrianpeticila)
+</details>
+
+<details>
+<summary><strong>Repository Structure, Dual-Licence Model &amp; Workbench Security</strong></summary>
+
+<br />
+
+This public repository ships the **open-core MIT layer** (`instructions/`, `skill/grai/`, and `packages/grai-mcp/`). The standalone commercial HTML5 workbench (`v3.3.0`, `643 KB`), hosted verification seals (`grai.page/verify/:hash`), and commercial plans are governed by [COMMERCIAL-LICENCE.md](COMMERCIAL-LICENCE.md).
+
+```text
+grai/
+├── assets/                   # Editorial banners, brand mark (grai-logo.svg), architecture diagram
+├── instructions/             # MIT Licensed: LLM-agnostic 5-file instruction harness
+│   ├── SYSTEM-PROMPT.md      # Core operating contract and mode definitions
+│   ├── voice.md              # Quantitative Voice DNA extraction spec & 2023-2026 empirical table
+│   ├── write.md              # Premise sparring and 3-galley drafting rules
+│   ├── platforms.md          # Sourced platform character limits and fold cuts
+│   └── visuals.md            # Typography card and visual prompt specifications
+├── packages/grai-mcp/        # MIT Licensed: PyPI package grai-mcp v0.1.6 (stdlib-only)
+├── skill/grai/               # MIT Licensed: Ready-to-mount Agent Skill
+├── research/methodology.md   # Empirical audit of 134,522 LinkedIn posts
+├── llms.txt & llms-full.txt  # AI agent grounding specifications
+├── COMMERCIAL-LICENCE.md     # Commercial workbench & seal licence terms
+└── LICENSE                   # MIT License (scoped to open-core layer)
+```
+
+- **Pre-Built Workbench CSP:** Ships with `default-src 'none'; connect-src 'none'` for zero-network Copy-Paste ("Any AI") mode (`< 1,800 char` dense prompt builder).
+- **Custom Source Build:** Edit `connect-src` in `source/src/app.html` and rebuild with `python3 scripts/build.py` for direct BYOK API calls or local Ollama (`http://localhost:11434`).
+- **Arcade Mastery & Ghost Sweep (v3.2.0+):** Six mechanical habit locks, 1-click Ghost Sweep for invisible Unicode artifacts (`\u200B-\u200D`, `\uFEFF`, soft hyphens), and printable Season 0 A4 SHA-256 recap.
+
+</details>
+
+<details>
+<summary><strong>Name &amp; Mark Origin, 36 Comparisons &amp; Canonical References</strong></summary>
+
+<br />
+
+- **Why `grai`:** Always written in lowercase. Archaic Romanian word for the physical grain and living timbre of a human voice. The mark fuses a lowercase press-type **`g`** with **`sigma`** (standard deviation), anchoring `CV = sigma / mu`.
+- **36 Benchmarks & Comparisons:** Full index at [grai.page/vs/](https://grai.page/vs/), including [grai vs. AI detectors](https://grai.page/vs/ai-detectors), [grai vs. Voice Skills](https://grai.page/vs/voice-skills), and [grai vs. Prosode](https://grai.page/vs/prosode).
+- **Third-Party Directory:** [grai.page on SaaSHub](https://www.saashub.com/grai-page-alternatives)
+- **Agent Grounding:** [llms.txt](https://grai.page/llms.txt) · [llms-full.txt](https://grai.page/llms-full.txt) · [Buyer FAQ (12 questions)](https://grai.page/faq/)
+- **Author & Canonical Identity:** Adrian M. Peticila · Wikidata [`Q140362129`](https://www.wikidata.org/wiki/Q140362129) · ORCID [`0009-0005-9601-9527`](https://orcid.org/0009-0005-9601-9527)
+- **Sponsor Open-Core Maintenance:** [GitHub Sponsors](https://github.com/sponsors/adrianpeticila) (`$25/mo` name and link + priority triage; `$100/mo` logo + prioritized bug reports and feature requests).
+
+</details>
+
+---
+
+<div align="center">
+
+### Your cadence. Measured. Then drafted.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-cadence-dark.webp">
-    <img src="assets/footer-cadence-light.webp" alt="grai editorial cadence waveform" width="100%">
-  </picture>
+  <a href="https://grai.page/#test"><img src="https://img.shields.io/badge/Score%20Your%20Draft%20%C2%B7%20Free-C82820?style=for-the-badge" alt="Score Your Draft · Free" /></a>
+  <a href="https://grai.page/try"><img src="https://img.shields.io/badge/Try%20in%20ChatGPT%20%C2%B7%20Free-141413?style=for-the-badge" alt="Try in ChatGPT · Free" /></a>
+  <a href="https://grai.page/pricing/"><img src="https://img.shields.io/badge/Lock%20Annual%20Workbench-141413?style=for-the-badge" alt="Lock Annual Workbench" /></a>
 </p>
+
+</div>

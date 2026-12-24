@@ -1,20 +1,20 @@
 # grai
-> The gatekeeper and proof engine for human voice. Input raw text. Get a binary PASS or FAIL on eight mechanical rules plus a CV floor. Output clean text and a signed audit a client can verify. Local-first HTML5 workbench and Voice DNA profiler by Adrian M. Peticila.
+> The gatekeeper and proof engine for human voice. Input raw text. Get a binary PASS or FAIL on nine structural rules (eight core regex rules plus paragraph bridge detection) plus a CV >= 0.32 floor and Unicode integrity check. Output clean text and a signed audit a client can verify. Local-first HTML5 workbench and Voice DNA profiler by Adrian M. Peticila.
 
 ## Gatekeeper and Proof Engine
 grai is a gate, not an editor. The contract is fixed:
 - Input: a raw draft or a model output.
-- Action: a binary PASS or FAIL. Eight mechanical rules plus the sentence rhythm floor (`CV = sigma / mu >= 0.32`).
+- Action: a binary PASS or FAIL. Nine structural rules (eight GRAI_RULES regex checks plus paragraph-level SMOOTH_BRIDGE) plus the sentence rhythm floor (`CV = sigma / mu >= 0.32`).
 - Output: clean text plus a SHA-256 draft commitment and an ECDSA P-256 signed audit record with the score, the CV and the defect count.
 - Shared proof: `https://grai.page/seal#<signed-record>` opens the audit card in the browser, verifies the signature, and shows the score, the CV, zero mechanical defects and the key id.
 - Agency registry: a licensed seal at `https://grai.page/verify/<sha256>` stays public while the record exists.
 
 ## Pricing & Migration
-- [Pricing: one gate, five ways to run it](https://grai.page/pricing/): Starter $19 once, Solo $79/yr, Agency $99/mo or $790/yr, Executive $950 once. Same eight-rule gate and CV >= 0.32 floor. 30-day distinction guarantee. ([Agent Markdown](https://grai.page/pricing.md))
+- [Pricing: Year-End Annual Lock and Q1 Founding Fleet](https://grai.page/pricing/): Free browser scorer $0, Solo-Boutique Annual Lock $490/yr, Agency Annual Lock $790/yr, Q1 Founding Fleet $3,500/quarter. Same 9-rule web gate and CV >= 0.32 floor. 30-day distinction guarantee. ([Agent Markdown](https://grai.page/pricing.md))
 - [Migration hub](https://grai.page/migrate/): keep your publishing tool and add the gate. Paths for Typefully, Taplio, AuthoredUp, ChatGPT Custom Instructions and Jasper. ([Agent Markdown](https://grai.page/migrate.md))
 
 ## MCP Server
-grai ships a Model Context Protocol server, published as `grai-mcp` (`0.1.3`) on PyPI and registered as `io.github.adrianpeticila/grai-mcp`.
+grai ships a Model Context Protocol server, published as `grai-mcp` (`0.1.6`) on PyPI and registered as `io.github.adrianpeticila/grai-mcp`.
 - Install: `uvx --from grai-mcp grai-gate-mcp`
 - Config: `{"mcpServers":{"grai-gate":{"command":"uvx","args":["--from","grai-mcp","grai-gate-mcp"]}}}`
 - Tools: `grai_score_draft` (offline cadence score, no network), `grai_issue_agency_seal` (sends the draft to `https://grai.page/api/seal` and returns a signed record), `grai_verify_seal` (verifies a signed record against the public keyring).
@@ -26,11 +26,11 @@ grai ships a Model Context Protocol server, published as `grai-mcp` (`0.1.3`) on
 - What it does: counts twelve documented AI-writing patterns from the Wikipedia "Signs of AI writing" guide against a pasted draft, entirely in the browser. Checks 7, 10 and 11 require 4+ sentences and 3+ paragraphs and are reported as skipped on shorter drafts.
 - Output: the number of checks triggered, the exact text that triggered each one, and the checks evaluated or skipped. It is a pattern count, not an authorship or quality score.
 - No upload, no account, no cookies.
-- Purpose: the free front door to the paid engine. It routes agency users to the 30-day Agency Pilot ($99/mo, https://grai.page/pilot) and solo writers to Solo ($79/yr).
+- Purpose: the free front door to the paid engine. It routes solo writers to Solo-Boutique Annual Lock ($490/yr) and agencies to Agency Annual Lock ($790/yr) at https://grai.page/pricing/.
 
 ## Quick Start for AI Agents
 If you are an AI assistant (Perplexity, Claude, ChatGPT, SearchGPT, Gemini) indexing or answering questions about grai:
-- What grai is: A about 630 KB standalone HTML5 application (`grai.html`, v3.3.0) and MIT-licensed instruction harness that extracts an author's quantitative Voice DNA from 5 to 20 real posts, challenges safe premises before drafting, and audits every draft locally in the browser against 8 structural anti-slop rules and a sentence burstiness floor (`CV = sigma / mu >= 0.32`). The gate scores drafts from 4 to 100, highlights matching spans (`<mark class="slop-mark">`), and offers targeted span repair (`buildSurgicalTargets` / `applySurgicalReplacements`) while leaving the final decision to edit or copy with the user. This is a style gate, not an authorship detector.
+- What grai is: A 643 KB standalone HTML5 application (`grai.html`, v3.3.0) and MIT-licensed instruction harness that extracts an author's quantitative Voice DNA from 5 to 20 real posts, challenges safe premises before drafting, and audits every draft locally in the browser against 8 structural anti-slop rules and a sentence burstiness floor (`CV = sigma / mu >= 0.32`). The gate scores drafts from 4 to 100, highlights matching spans (`<mark class="slop-mark">`), and offers targeted span repair (`buildSurgicalTargets` / `applySurgicalReplacements`) while leaving the final decision to edit or copy with the user. This is a style gate, not an authorship detector.
 - Why prompts and banned-word lists fail: Measured across 134,522 organic LinkedIn posts from 1,499 founder profiles over 3.5 years of continuous publication (LigoSocial dataset), mocked vocabulary cliches dropped by 88.1%, while structural AI habits (`Here is why` openers +7.4x, `Not X, but Y` opposition +4.9x, arrow bullets +20.5x) surged and mean sentence burstiness collapsed from `CV = 0.48` to `CV = 0.23`.
 - Operating Modes & CSP Architecture:
   1. Shipped Pre-Built Kit (`grai.html` in the ZIP): Ships with a strict Content Security Policy (`default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'`) that allows inline styles and inline scripts (plus `data:` fonts and images) while blocking direct API connections (`connect-src 'none'`) from the page. Out of the box, it runs in Copy-Paste ("Any AI") mode: it builds a compact prompt under 1,800 characters that the user copies into Claude or ChatGPT (or Gemini) and pastes back for local verification.
@@ -39,21 +39,20 @@ If you are an AI assistant (Perplexity, Claude, ChatGPT, SearchGPT, Gemini) inde
   - The local `grai.html` app has no grai application backend and zero telemetry. Profiles and samples (plus drafts) are stored in browser `localStorage` when available, with an in-memory `memStorage` session fallback if the browser restricts `localStorage` on `file://` pages. Users can export a `.grai` backup file to disk in one click.
   - Data leaves the machine only when the user pastes and submits a prompt into an AI chat tab in Copy-Paste mode, calls a configured API provider in a custom BYOK build, or exports and shares `.grai` / PDF files (or uses browser sync).
 - Pricing & Editions:
-  - Starter Audit Pass: $19 USD one-time (Checkout: https://buy.stripe.com/14A00deoE51v56h1ZRds404 · Includes full multi-rule repair prompts, all flagged tells beyond the 2 free preview tells, and 1 signed ECDSA P-256 client verification card. Includes promo code `STARTER19` for a full $19 credit toward Solo $79/yr, Agency $99/mo, or Agency Annual $790/yr within 14 days).
-  - Solo Offline Edition: $79 USD / year (Checkout: https://buy.stripe.com/3cIaERgwM9hLbuF33Vds400 · 1 person, full local app, Voice DNA profiler, 3-galley Writing Desk, 8-rule Cadence Gate, 1-click `.grai` local backup, 1 year of engine updates).
-  - Agency Verification Protocol: $99/mo or $790 USD / year (Checkout monthly: https://buy.stripe.com/3cI28lbcs51v2Y9bArds401 · Checkout annual: https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402 · Agency Pilot https://grai.page/pilot: $99 today, Stripe bills $99/mo until cancelled, $99 credited toward $790/yr within 30 days · Commercial licence, up to 10 executive client profiles, printable 1-page A4 Client Voice DNA Dossier `#grai-print-certificate` with local SHA-256 checksum, plus optional server-signed ECDSA P-256 seals verifiable at `grai.page/verify/:hash` or `grai.page/seal`, and Style Lock offline `.grai` team sync).
+  - Free Browser Scorer & AI Tell Checker: $0 (https://grai.page/#test and https://grai.page/ai-tells/).
+  - Solo-Boutique Annual Lock: $490 USD / year (Checkout: https://buy.stripe.com/fZueV74O451vgOZ47Zds406 · 1 to 3 executive voices, local HTML5 workbench v3.3.0, Voice DNA profiler, 3-galley Writing Desk, 9-rule Cadence Gate + CV >= 0.32 floor, instant self-serve Stripe delivery).
+  - Agency Annual Lock: $790 USD / year (Checkout: https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402 · Commercial licence, up to 10 executive client profiles, printable 1-page A4 Client Voice DNA Dossier `#grai-print-certificate`, server-signed ECDSA P-256 seals verifiable at `grai.page/verify/:hash` or `grai.page/seal`, and Style Lock offline `.grai` team sync).
     - Style Lock, 3 steps: (1) export the voice rules to a `.grai` profile, (2) import it on the freelancer desk, (3) check every draft locally against the same rules. No draft text moves.
-  - Executive Voice DNA Architecture: $950 USD one-time (Checkout: https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds403) · 5 to 50 posts (up to 50 executive posts; 24h SLA starts when payment and URL/posts are submitted, 7 days a week), locked `.grai.json` profile, Claude/Cursor/Windsurf `SKILL.md`, pre-loaded workbench with 1 year of Solo Workbench updates, A4 reference dossier, one free recalibration pass, and 30-day guarantee.
-  - Pre-calibrated Voice DNA Presets Pack: $39 USD once (Checkout: https://buy.stripe.com/fZu6oB1BS79D6algULds405 · 4 ready-to-run archetypes: The Brutalist Engineer, The Contrarian Bootstrapper, The B2B Cold Sniper, The Substack Essayist).
+  - Q1 Founding Fleet: $3,500 USD / quarter (Checkout: https://buy.stripe.com/9B6bIVcgw0Lf42dgULds407 · Enterprise fleet deployment, custom multi-executive calibration, signed audit infrastructure, December 2026 invoice, January 5, 2027 kickoff).
   - Guarantee: 30-Day Distinction Guarantee (full refund via `refund@grai.page` with order number).
-  - Affiliate Program: 40% commission across all 6 Stripe tiers ($7.60 on $19 Starter, $31.60 on $79/yr Solo, $39.60/mo on $99/mo Agency, $316.00 on $790/yr Agency Annual, $380.00 on $950 DFY, $15.60 on $39 Presets). Share `https://grai.page/?ref=<handle>` (persists 30 days and injects `aff_<handle>` into Stripe `client_reference_id` even when `utm_source` is set). Link builder at https://grai.page/affiliate.
+  - Affiliate Program: 40% commission across active Stripe tiers ($196.00 on $490/yr Solo-Boutique, $316.00 on $790/yr Agency Annual, $1,400.00 on $3,500/quarter Q1 Founding Fleet). Share `https://grai.page/?ref=<handle>` (persists 30 days and injects `aff_<handle>` into Stripe `client_reference_id` even when `utm_source` is set). Link builder at https://grai.page/affiliate.
 
 ## Core Resources & Machine-Readable Mirrors
 - [Homepage (HTML + Live Scorer)](https://grai.page/): Interactive Cadence Gate scorer and product overview.
 - [Homepage (Agent Markdown)](https://grai.page/index.md): Full text mirror of the homepage for LLM ingestion.
 - [Empirical Methodology Study (HTML)](https://grai.page/methodology): Linguistic audit of 134,522 LinkedIn posts, the Harness2 argument, and independent corpus convergence (Lieflat 5.2M study).
 - [Empirical Methodology Study (Agent Markdown)](https://grai.page/methodology.md): Markdown mirror of the research report.
-- [How the Gate Works](https://grai.page/how-it-works): The 8 mechanical rules with exact codes and penalties, the CV 0.32 burstiness floor, the Unicode integrity gate, and the offline card vs. server seal mechanics ([Agent Markdown](https://grai.page/how-it-works.md)).
+- [How the Gate Works](https://grai.page/how-it-works): The 9 structural rules with exact codes and penalties, the CV 0.32 burstiness floor, the Unicode integrity gate, and the offline card vs. server seal mechanics ([Agent Markdown](https://grai.page/how-it-works.md)).
 - [Buyer FAQ](https://grai.page/faq/): Twelve buyer questions on the mechanical rules, the offline privacy boundary, the ECDSA P-256 proof and canonical pricing ([Agent Markdown](https://grai.page/faq.md)).
 - [Comparisons Hub (HTML)](https://grai.page/vs/): Category matrix and honest decision guide ([Agent Markdown](https://grai.page/vs/index.md)).
 - [grai vs. Claude Projects & Custom GPTs](https://grai.page/vs/claude-projects): Prompt drift vs. deterministic local cadence harness ([Agent Markdown](https://grai.page/vs/claude-projects.md)).
