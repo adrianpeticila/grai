@@ -1,15 +1,16 @@
 # grai for Substack and Beehiiv Newsletter Writers (2026)
 
-> **Last verified against public pricing and vendor documentation:** 2026-10-29
+> **Last verified against public pricing and vendor documentation:** 2026-11-20
+> **Next scheduled audit:** 2026-12-20
 > **Canonical URL:** https://grai.page/vs/substack-writers
 
-**Direct Answer:** A newsletter lives or dies on one thing: whether the essay sounds like the person who wrote it. `grai` ($79/yr, Solo Offline Edition, or $99/mo or $790/yr Agency) measures your published cadence, flags the drafts that flatten into the same register every AI newsletter uses, and enforces a `CV >= 0.32` floor before you hit send.
+**Direct Answer:** A newsletter lives or dies on one thing: whether the essay sounds like the person who wrote it. `grai` ($490/yr, Solo Offline Edition, or $790/yr Agency) measures your published cadence, flags the drafts that flatten into the same register every AI newsletter uses, and enforces a `CV >= 0.32` floor before you hit send.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Essay writers who publish weekly and need the cadence to stay jagged on draft eleven. | **$79/yr** (AI model/API usage separate if used) | about 630 KB local workbench. Voice DNA from 5 to 20 essays, 8 rules, `CV >= 0.32` floor. No account. |
+| **`grai`** (Solo) | Essay writers who publish weekly and need the cadence to stay jagged on draft eleven. | **$490/yr** (AI model/API usage separate if used) | about 643 KB local workbench. Voice DNA from 5 to 20 essays, 9 structural rules, `CV >= 0.32` floor. No account. |
 | **Doing nothing** | Writers who assume the voice survives without a check. | **$0** | The cadence drifts toward the model default, one edited paragraph at a time. |
 
 ---
@@ -28,7 +29,7 @@ The vocabulary survives that drift. The structure does not. A writer can cut eve
 
 Newsletter writers recommend tools constantly, usually for free. The grai partner program pays 40% across all 6 Stripe tiers.
 
-Every eligible Stripe sale pays 40%: $7.60 on the $19 Starter Pass, $31.60 on the $79/yr Solo, $39.60 per $99/mo Agency cycle, $316 on the $790/yr Agency Annual, $380 on the $950 DFY. The footer line is one sentence, and the link can carry your partner code instead of the plain checkout URL.
+Every eligible Stripe sale pays 40%: $196.00 on Solo-Boutique ($490/yr), $316.00 on Agency Annual ($790/yr), and $1,400.00 on Q1 Founding Fleet ($3,500/quarter).
 
 - **Partner link:** https://grai.page/affiliate
 - **Solo checkout:** https://grai.page/#tiers
@@ -38,11 +39,11 @@ Every eligible Stripe sale pays 40%: $7.60 on the $19 Starter Pass, $31.60 on th
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | No cadence check |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | No cadence check |
 | :--- | :--- | :--- |
-| Price | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **$0**, plus the slow cost of a drifting voice |
+| Price | **$490/yr** (Solo) or **$790/yr** (Agency) | **$0**, plus the slow cost of a drifting voice |
 | What it measures | Cadence profile from 5 to 20 published essays | Nothing, until a reader notices |
-| Gate | 8 rules and `CV >= 0.32`, with flagged spans | None |
+| Gate | 9 structural rules and `CV >= 0.32`, with flagged spans | None |
 | Revenue side | **40% affiliate** across all 6 Stripe tiers | None |
 | Where the text lives | In the browser, no upload in the shipped kit | Depends on the tools in the draft loop |
 | What happens if you stop paying | You keep `grai.html` and your `.grai` files | The drift continues |
@@ -53,9 +54,9 @@ Every eligible Stripe sale pays 40%: $7.60 on the $19 Starter Pass, $31.60 on th
 
 | Setup | Month 1 | 12-Month Total | 24-Month Total | What Is Included |
 | :--- | :--- | :--- | :--- | :--- |
-| **`grai` Solo** (annual) | $79 | $79 | $158 | One voice profile, the 8-rule gate, local workbench |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client or pen-name profiles, A4 SHA-256 Dossiers |
-| **Two Solo referrals** (40% each) | - | -$63.20 | -$63.20 | 40% commission on two $79/yr Solo sales |
+| **`grai` Solo** (annual) | $490 | $490 | $980 | One voice profile, the 9-rule gate, local workbench |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client or pen-name profiles, SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
+| **Two Solo referrals** (40% each) | - | -$63.20 | -$63.20 | 40% commission on two $490/yr Solo sales |
 | **Solo Offline Edition net after two Solo referrals** | $79 | $15.80 | $15.80 | Net cost after $63.20 in Stripe commission |
 
 ---
@@ -70,9 +71,9 @@ Every eligible Stripe sale pays 40%: $7.60 on the $19 Starter Pass, $31.60 on th
 
 ## 6. Verdict: Which Should You Choose?
 
-**Choose grai ($79/yr) if:** you publish an essay every week and the draft is starting to sound like the tool that helped you write it.
+**Choose grai ($490/yr) if:** you publish an essay every week and the draft is starting to sound like the tool that helped you write it.
 
-**Choose the Agency Verification Protocol ($99/mo or $790/yr) if:** you write under more than one name, or you edit other people's newsletters and need separate profiles.
+**Choose the Agency Verification Protocol ($790/yr) if:** you write under more than one name, or you edit other people's newsletters and need separate profiles.
 
 **Use the partner program either way.** A footer line with your partner link turns a tool you already bought into a small revenue stream at 40% on eligible Stripe sales.
 
@@ -92,4 +93,4 @@ You register at the partner link, get a `?ref=<handle>` link, and earn 40% on ea
 
 Yes. Paste the draft into the local bench and run the audit. The gate reads text, not a file format, and the shipped kit keeps it in the browser.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

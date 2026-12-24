@@ -1,19 +1,27 @@
 # grai: Full Technical Specification & Empirical Voice Architecture (v3.3.0)
-> The gatekeeper and proof engine for human voice. Input raw text, get a binary PASS or FAIL on eight mechanical rules plus the CV floor, and output clean text with an ECDSA signed audit card. Built by Adrian M. Peticila (`https://peticila.ro/#person`, Wikidata `Q140362129`, ORCID `0009-0005-9601-9527`).
+
+## Agentic commerce
+
+- [grai agent storefront](https://agents.grai.page/llms.txt?src=llms-txt): full catalog, live pay-per-call prices ($0.01 score/verify, $0.05 seal), and self-serve payment via ZeroClick.
+- Launch announcement: https://grai.page/agents-launch (Markdown: https://grai.page/agents-launch.md)
+- Hugging Face smolagents tool: https://huggingface.co/AdrianMPeticila/grai-smolagents-tool
+
+> The gatekeeper and proof engine for human voice. Input raw text, get a binary PASS or FAIL on nine structural rules plus the CV floor, and output clean text with an ECDSA signed audit card. Built by Adrian M. Peticila (`https://peticila.ro/#person`, Wikidata `Q140362129`, ORCID `0009-0005-9601-9527`).
 
 ---
 
 ## 1. Product Thesis: Why Banned-Word Lists Stopped Working
 
-Across 3.5 years of continuous publication, grai audited 134,522 organic LinkedIn posts across 1,499 verified founder profiles (LigoSocial dataset: continuous publishing over 3.5 years, minimum 2,000 followers, primary language English).
+LigoSocial Research audited 134,522 LinkedIn posts across 1,499 real profiles from January 2023 to September 2026 (half-year CSV `2021H1` to partial `2026H2`; authors chose to use an AI writing assistant at some point; all follower bands starting under 1,000 followers). grai reuses the published findings under CC BY 4.0. Change ratios below use unrounded post-weighted annual averages (2023 `n=8,357` vs 2026 `n=33,478` through Sept 25).
 
-| Metric | Q1 2023 | Q3 2026 | Observed Delta |
-|---|---:|---:|---:|
-| Opening Formula ("Here is why" / "The truth is") | 1.3% | 9.6% | +7.4x |
-| Forced Opposition ("Not X, but Y") | 1.2% | 5.9% | +4.9x |
-| Arrow & Emoji Bullet Cascades (`->`, `=>`, emoji bullets) | 0.6% | 12.3% | +20.5x |
-| Mocked Lexical Clichés | 4.2% | 0.5% | -88.1% |
-| Mean Sentence Burstiness (`CV = sigma / mu`) | 0.48 | 0.23 | -52.1% |
+| Metric | Unit | 2023 (n=8,357) | 2026 (n=33,478) | Change |
+|---|---|---:|---:|---:|
+| "Here's why" set-ups | % of posts | 1.3% | 9.6% | 7.5x |
+| "It's not X, it's Y" contrasts | % of posts | 1.2% | 5.9% | 4.8x |
+| Arrow bullet prevalence | % of posts | 0.6% | 12.3% | 21.0x |
+| Famous AI buzzwords ("delve", "game-changer", "ever-evolving landscape") | % of posts | 4.2% | 0.5% | -87.8% |
+
+Source: LigoSocial Research, "Do AI-Written LinkedIn Posts Get Less Engagement?", https://ligosocial.com/research/ai-linkedin-posts. See Finding 7. Data: https://ligosocial.com/research/data/linkedin-2026-em-dash-ai-patterns.csv. Note: the CSV contains aggregate percentages only; grai's `CV >= 0.32` floor is a calibrated non-fiction style-gate heuristic, not a LigoSocial corpus measurement.
 
 Authors deleted the vocabulary everyone mocked and kept the syntactic rhythm that gives a language model away. Prompting an LLM to "sound human" fails because the model averages its training distribution.
 
@@ -24,7 +32,7 @@ grai solves this using the **Harness over Fine-Tuning** architecture (aligned wi
 ## 2. The Deterministic Signal Chain (Three Rooms)
 
 ### 01 CADENCE GATE (Deterministic Browser Engine)
-Runs locally in JavaScript in your browser. Every draft is stripped of invisible zero-width watermarks (`U+200B` through `U+200D`, `U+FEFF`) and scored from 4 to 100 against eight structural rule families plus a mathematical rhythm floor. `SMOOTH_BRIDGE` is a secondary check inside the cadence family, and `FLAT_BURSTINESS` is the floor:
+Runs locally in JavaScript in your browser. Every draft passes a deterministic Unicode & Homoglyph Integrity Gate (flagging zero-width watermarks `U+200B`-`U+200D`/`U+FEFF`, BiDi/tag smuggling, and mixed-script homoglyphs) and is scored from 4 to 100 against eight structural rule families plus a mathematical rhythm floor. `SMOOTH_BRIDGE` is a secondary check inside the cadence family, and `FLAT_BURSTINESS` is the floor:
 
 1. `CONTRASTIVE_NEGATION` (First hit: -14 pts, Repeat: -8 pts): Catches synthetic antithesis formulas where a sentence negates a strawman before stating the point.
 2. `LESS_MORE_SYMMETRY` (First hit: -10 pts, Repeat: -6 pts): Catches corporate symmetry cliches (`"Less X, more Y"`, `"Stop doing X. Start doing Y."`).
@@ -59,7 +67,7 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 ## 3. Execution Modes, CSP Policy & Local Storage Boundary
 
 - **1. Shipped Pre-Built Kit (`grai.html` in the ZIP): Local App with Direct API Connections Blocked by Default (Copy-Paste Mode)**
-  The pre-built `grai.html` (about 630 KB) ships with a strict Content Security Policy:
+  The pre-built `grai.html` (about 643 KB) ships with a strict Content Security Policy:
   `default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'`
   This policy allows inline styles and inline scripts (plus `data:` fonts and images) while blocking direct API connections (`connect-src 'none'`) from the page (`AIR_GAP = true`). Out of the box, it runs in **Copy-Paste ("Any AI") mode**: it builds a compact, self-contained prompt under 1,800 characters (`buildDensePrompt`) that the user copies into their existing ChatGPT Plus or Claude Pro web tab (or Gemini), then pastes back into `grai` for deterministic verification. Zero API cost.
 - **2. Custom Source Build (`source/src/app.html` + `scripts/build.py`): Direct BYOK API & Local Ollama Mode**
@@ -70,35 +78,55 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 
 ---
 
-## 3.1 Public Proof Registry
+## 3.1 Public Proof Registry and Agency Proof Protocol
 
 - HTML: https://grai.page/proof
 - Markdown: https://grai.page/proof.md
-- Three live records: one verified human cadence sample (100/100), one rejected AI template (34/100, CV 0.14, 5 of 8 rules), one verified executive draft (100/100).
+- Use case: how ghostwriting agencies prove a draft is not AI slop. The 4-step workflow (calibrate Voice DNA from 5 to 20 posts, gate locally, seal the SHA-256 commitment with ECDSA P-256, hand over the live verify link), plus agency unit economics ($790/yr against a $2,000 to $3,000/mo retainer at risk).
+- Three live records: one verified human cadence sample (100/100), one rejected AI template (34/100, CV 0.14, 5 of 9 structural rules), one verified executive draft (100/100).
 - The registry stores hashes, scores, CV, rule counts and signature status only. Zero client prose is stored.
+
+---
+
+## 3.2 Engine Reference: How It Works
+
+- HTML: https://grai.page/how-it-works
+- Markdown: https://grai.page/how-it-works.md
+- The nine structural rules with their exact internal codes and first/repeat penalties: CONTRASTIVE_NEGATION (14/8), LESS_MORE_SYMMETRY (10/6), EPIPHANY_OPENER (10/7), ARROW_BULLET_SLOP (12/4), TRIADIC_PADDING (12/8), LEXICAL_SLOP (6/5), VERDICT_COLON (8/4), PROSE_TRIAD (10/5), plus SMOOTH_BRIDGE reported separately.
+- Burstiness thresholds across both engines: the browser/seal engine enforces CV >= 0.32 as one binary floor; the CLI/MCP gate (gate.py) uses four bands (below 0.32 flat fail -20, 0.32 to 0.35 low burst fail -14, 0.35 to 0.40 borderline -3, 0.40 and above human band, 0.45 target).
+- The CLI/MCP gate adds em_dash, triplet, run_on and the closing flag on top of the shared rule families.
+- The offline audit card vs the server seal: local A4 certificate with a browser-computed SHA-256 fingerprint under connect-src 'none', hash-only seal payloads (salted draftHash, never the draft), and the audited server seal that runs the gate once in volatile RAM and stores zero prose.
+
+---
+
+## 3.3 Buyer FAQ
+
+- HTML: https://grai.page/faq/
+- Markdown: https://grai.page/faq.md
+- Twelve buyer questions in four groups: Product and Mechanical Rules, Privacy and Offline Architecture, Agencies and Cryptographic Proof, then Pricing and Licence. All answers verified against shipped code and canonical pricing. The three homepage agency questions and the four pricing edition questions are not duplicated.
 
 ---
 
 ## 4. Commercial Editions & Licence Structure
 
-- **Canonical live pricing (verified 2026-11-17):** Presets Pack $39 one-time, Starter $19 one-time, Solo $79/yr, Agency $99/mo or $790/yr, DFY $950 one-time. All checkout runs on Stripe.
+- **Canonical live pricing (verified 2026-11-17):** Solo $490/yr, Agency $790/yr, DFY $3,500/quarter. All checkout runs on Stripe.
 - **Pricing page:** https://grai.page/pricing/ (https://grai.page/pricing.md). One gate, five ways to run it. Every paid edition carries the 30-day distinction guarantee.
 - **Migration hub:** https://grai.page/migrate/ (https://grai.page/migrate.md). Keep the publishing tool and add the gate. Paths for Typefully, Taplio, AuthoredUp, ChatGPT Custom Instructions and Jasper.
-- **Public `#test` Preview vs Full Workbench Gate:** The free browser scorer displays the score (`/100`), burstiness `CV`, passed/failed rule counts, SVG receipt, and the first 2 flagged tells. Full multi-rule repair prompts, tells beyond the first 2, and signed ECDSA P-256 client verification cards open with Starter Audit Pass ($19) or Agency ($99/mo). Returning checkout flows (`?checkout=success` or `?key=`) activate browser access and strip checkout parameters via `history.replaceState`.
-- **Starter Audit Pass ($19 USD one-time, https://buy.stripe.com/14A00deoE51v56h1ZRds404):**
+- **Public `#test` Preview vs Full Workbench Gate:** The free browser scorer displays the score (`/100`), burstiness `CV`, passed/failed rule counts, SVG receipt, and the first 2 flagged tells. Full multi-rule repair prompts, tells beyond the first 2, and signed ECDSA P-256 client verification cards open with Starter Audit Pass ($19) or Agency Annual Lock ($790/yr). Returning checkout flows (`?checkout=success` or `?key=`) activate browser access and strip checkout parameters via `history.replaceState`.
+- **Solo-Boutique Annual Lock ($490 USD / year, https://buy.stripe.com/fZueV74O451vgOZ47Zds406):**
   - `$0.63/day over 30 days` one-time diagnostic pass on live drafts.
   - Full multi-rule repair prompts, all flagged tells beyond 2, and a signed ECDSA P-256 client verification card.
-  - Includes promo code `STARTER19` for a full $19 upgrade credit toward Solo ($79/yr), Agency ($99/mo), or Agency Annual ($790/yr) within 14 days.
+  - Includes promo code annual lock for a upgrade toward Solo-Boutique ($490/yr), Agency Annual Lock ($790/yr), or Agency Annual ($790/yr) within 14 days.
 - **Agency Pilot:** https://grai.page/pilot (https://grai.page/pilot.md) · $99 today; Stripe bills $99 per month until cancelled. Paid first month, not a free trial. Credited toward the $790 annual plan within 30 days, or full 30-day refund at `refund@grai.page`.
 - **Dual Licence Split:**
   - The 5 markdown instruction files (`instructions/*.md`) and the Agent Skill (`skill/grai/SKILL.md`) are **MIT Licensed** and publicly available at [github.com/adrianpeticila/grai](https://github.com/adrianpeticila/grai).
   - The standalone application (`grai.html`, the 3-column workbench, the deterministic browser engine, and the A4 certificate generator) is **Commercial Software**.
-- **Solo Offline Edition ($79 USD / year, https://buy.stripe.com/3cIaERgwM9hLbuF33Vds400):**
+- **Solo-Boutique Annual Lock ($490 USD / year, https://buy.stripe.com/fZueV74O451vgOZ47Zds406):**
   - Complete local `grai.html` application (macOS, Windows, Linux).
-  - Voice DNA profiler, Premise Sparring, 3-galley Writing Desk, 8-rule Cadence Gate.
+  - Voice DNA profiler, Premise Sparring, 3-galley Writing Desk, 9-rule Cadence Gate.
   - 1-Click Local Backup & Device Migration (`.grai` file).
   - 1 year of engine updates. Single user licence.
-- **Agency Verification Protocol ($99/mo or $790 USD / year, monthly: https://buy.stripe.com/3cI28lbcs51v2Y9bArds401, annual: https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402):**
+- **Agency Verification Protocol ($790 USD / year, https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402):**
   - Everything in Solo Offline Edition + Commercial licence for client ghostwriting.
   - Up to 10 executive client profiles and a multi-client voice switcher.
   - Printable 1-page A4 **Client Voice DNA Dossier** (`#grai-print-certificate`) displaying 8 concrete DOM fields: (1) `cert-voice` (Voice profile name), (2) `cert-samples` (Samples analysed count), (3) `cert-len` (Target sentence length), (4) `cert-platforms` (Selected platforms), (5) `cert-rules` (`X of 8` rules passed), (6) `cert-score` (`score/100 (CV X.XX)`), (7) `cert-date` (`YYYY-MM-DD` generation date), and (8) `cert-fingerprint` (`SHA-256 ` + locally computed checksum over the JSON payload of profile and audit metrics via Web Crypto or `sha256OfflineFallback`; this is a deterministic fingerprint over the sealed payload; the optional ECDSA seal record adds `keyId`, `signedAt`, and `sig`, verifiable at grai.page/seal).
@@ -107,16 +135,16 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
     1. Export: the owner saves the client voice rules as a `.grai` profile. Rules only. No draft text.
     2. Import: the freelancer loads the file once. The rules bind to the active voice and persist locally.
     3. Check: every draft runs the same rules before it leaves the desk. Drafts stay local. No seat fees.
-- **Executive Voice DNA Architecture ($950 USD one-time, https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds403):**
+- **Executive Voice DNA Architecture ($3,500 USD / quarter, https://buy.stripe.com/9B6bIVcgw0Lf42dgULds407):**
   - 5 to 50 past posts (up to 50 executive posts; minimum 5 usable posts).
   - Turnaround SLA: self-service console is instant; for URL extraction, the 24-hour clock starts when payment and public URL are submitted (7 days a week).
-  - Locked `.grai.json` profile, Claude/Cursor/Windsurf `SKILL.md`, pre-loaded HTML5 workbench with 1 year of Solo Workbench updates, and SHA-256 A4 reference dossier.
+  - Locked `.grai.json` profile, Claude/Cursor/Windsurf `SKILL.md`, pre-loaded HTML5 workbench with 1 year of Solo Workbench updates, and a SHA-256 content-hashed A4 reference Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`).
   - Covered by one free recalibration pass and the 30-Day Distinction Guarantee (`refund@grai.page`).
-- **Pre-calibrated Voice DNA Presets Pack ($39 USD one-time, https://buy.stripe.com/fZu6oB1BS79D6algULds405):**
+- **Solo-Boutique Annual Lock ($490 USD / year, https://buy.stripe.com/fZueV74O451vgOZ47Zds406):**
   - 4 measured archetypes: The Brutalist Engineer (CV 0.52), The Contrarian Bootstrapper (CV 0.44), The B2B Cold Sniper (CV 0.38), The Substack Essayist (CV 0.41).
 - **Affiliate Program (40% Commission across All 6 Stripe Tiers):**
   - Automatic `?ref=<handle>` tracking persists 30 days in browser storage and injects `aff_<handle>` into Stripe `client_reference_id` (preserved alongside `utm_source`).
-  - Commission payouts: `$7.60` (Starter $19), `$31.60` (Solo $79/yr), `$39.60/mo` (Agency $99/mo), `$316.00` (Agency Annual $790/yr), `$380.00` (DFY $950), and `$15.60` (Presets $39).
+  - Commission payouts: `$196.00` (Solo-Boutique $490/yr), `$316.00` (Agency Annual $790/yr), and `$1,400.00` (Q1 Founding Fleet $3,500/quarter).
   - Partner link generator: `https://grai.page/affiliate` (`https://grai.page/?ref=<handle>`).
 - **The 30-Day Distinction Guarantee:**
   - If grai does not make your writing visibly sharper and faster within 30 days, email `refund@grai.page` with your order number for a 100% refund. No forms, no questions.
@@ -124,9 +152,9 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 ---
 
 ## 5. Side-by-Side Comparison Guides
+
+Every page carries a visible pricing verification stamp and a 30-day re-audit date. The hub, the October re-verification batch, and the Wave 1 pages were last verified against public pricing and vendor documentation on 2026-11-20, next scheduled audit 2026-12-20. Earlier pages keep their own staggered stamp dates, and unverified cells render as [UNVERIFIED - MANUAL CHECK REQUIRED] with the vendor pricing URL.
 - **Comparison Hub:** `https://grai.page/vs/` (`https://grai.page/vs/index.md`)
-- **Buyer FAQ:** `https://grai.page/faq/` (`https://grai.page/faq.md`)
-- **How the Gate Works:** `https://grai.page/how-it-works` (`https://grai.page/how-it-works.md`)
 - **grai vs. Claude Projects & Custom GPTs:** `https://grai.page/vs/claude-projects` (`https://grai.page/vs/claude-projects.md`)
 - **grai vs. ContentIn & Cloud LinkedIn SaaS:** `https://grai.page/vs/contentin` (`https://grai.page/vs/contentin.md`)
 - **grai vs. Retainer Ghostwriting Agencies:** `https://grai.page/vs/ghostwriting-agency` (`https://grai.page/vs/ghostwriting-agency.md`)
@@ -152,6 +180,15 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 - **grai vs. Ghostbase:** `https://grai.page/vs/ghostbase` (`https://grai.page/vs/ghostbase.md`)
 - **grai vs. Componi:** `https://grai.page/vs/componi` (`https://grai.page/vs/componi.md`)
 - **grai vs. Oiti:** `https://grai.page/vs/oiti` (`https://grai.page/vs/oiti.md`)
+- **grai vs. Planable:** `https://grai.page/vs/planable` (`https://grai.page/vs/planable.md`). Cloud approval workflow at $33 to $49 per workspace per month (annual billing: 2 months free), versus $490/yr Solo or $790/yr Agency: ten Pro workspaces cost $4,900/yr against one flat licence.
+- **grai vs. MagicPost:** `https://grai.page/vs/magicpost` (`https://grai.page/vs/magicpost.md`). LinkedIn-verified cloud writer at EUR 39 to EUR 59 per month, Agency pack EUR 49 per seat per month, versus $490/yr Solo or $790/yr Agency: EUR 5,880/yr in agency seats against a flat licence.
+- **Best AuthoredUp Alternatives for Ghostwriting Agencies:** `https://grai.page/vs/authoredup-alternatives` (`https://grai.page/vs/authoredup-alternatives.md`). AuthoredUp, Taplio, Supergrow, Hypefury, Typefully, ContentIn, Oiti and grai priced, with 12 and 24-month agency TCO and the voice measurement gap.
+- **Best Taplio Alternatives Without AI Slop:** `https://grai.page/vs/taplio-alternatives` (`https://grai.page/vs/taplio-alternatives.md`). Typefully, Buffer, Hootsuite, Supergrow, Hypefury and AuthoredUp priced against grai, with the honest gate-plus-queue hybrid stack at $1,990/yr.
+- **Best Grammarly Business Alternatives for Executive Voice:** `https://grai.page/vs/grammarly-business-alternatives` (`https://grai.page/vs/grammarly-business-alternatives.md`). Wordtune, ProWritingAid, Hemingway Editor Plus and grai priced against the $144 per seat per year Grammarly seat tax, with unverified cells marked.
+- **grai vs. Wordtune:** `https://grai.page/vs/wordtune` (`https://grai.page/vs/wordtune.md`). Probabilistic sentence rewriter at $0 Basic (10 rewrites/day), $4.89 to $6.99 Advanced and $6.99 to $9.99 Unlimited per user per month, versus $490/yr Solo or $790/yr Agency: ten Unlimited annual seats cost $838.80/yr with no per-client voice isolation and no dossier.
+- **grai vs. ProWritingAid:** `https://grai.page/vs/prowritingaid` (`https://grai.page/vs/prowritingaid.md`). Manuscript style checker at EUR 120/yr Premium and EUR 144/yr Premium Pro, lifetime EUR 399 and EUR 699, versus $490/yr Solo or $790/yr Agency: regular list prices in EUR with no conversion; ten Premium Pro annual seats cost EUR 1,440/yr.
+- **grai vs. ContentStudio:** `https://grai.page/vs/contentstudio` (`https://grai.page/vs/contentstudio.md`). Multi-channel scheduler at regular list $29/mo Standard ($348/yr), $69/mo Advanced ($828/yr) and $139/mo Agency Unlimited ($1,668/yr), versus $490/yr Solo or $790/yr Agency: promo prices stay outside the math.
+- **grai vs. Hemingway:** `https://grai.page/vs/hemingway` (`https://grai.page/vs/hemingway.md`). Grade-level readability editor at $100/yr Individual 5K, $150/yr Individual 10K and $150 per user per year Team 10K, versus $490/yr Solo or $790/yr Agency: ten Team seats cost $1,500/yr.
 - **Public Verification Registry:** `https://grai.page/proof` (`https://grai.page/proof.md`)
 - **Executive DFY Calibration Console:** `https://grai.page/dfy` (`https://grai.page/dfy.md`)
 - **Partner & Affiliate Protocol:** `https://grai.page/affiliate` (`https://grai.page/affiliate.md`)
@@ -161,7 +198,6 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 ## 6. Knowledge Graph Entity & Grounding
 
 - **Product:** `grai` (`https://grai.page/`)
-- **Entity disambiguation:** grai.page is the writing voice and cadence verification gate: a local-first HTML5 workbench that scores drafts against eight mechanical rules, a CV 0.32 burstiness floor and a Unicode integrity gate, and issues ECDSA P-256 signed audit receipts. It is a different product from grai.io, the open-source data lineage and orchestration project.
 - **Author & Architect:** Adrian M. Peticila (`https://peticila.ro/#person`)
 - **Wikidata:** `https://www.wikidata.org/wiki/Q140362129`
 - **ORCID:** `https://orcid.org/0009-0005-9601-9527`
@@ -172,6 +208,10 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
   - GitHub Profile: `https://github.com/adrianpeticila`
   - Public Repository: `https://github.com/adrianpeticila/grai`
   - GitHub Action: `https://github.com/adrianpeticila/grai-gate-action`
+  - LinkedIn: `https://www.linkedin.com/in/adrian-peticila/`
+  - X: `https://x.com/adrianmpeticila`
+- **Canonical Person sameAs:** the JSON-LD Person node (`https://peticila.ro/#person`) is identical in the @graph of every page, with the 19-entry sameAs array covering peticila.ro, aah.monster, hydra.peticila.ro, grai.page, GitHub profile and both grai repositories, LinkedIn, X, Wikidata Q140362129, ORCID, Crunchbase, dev.to, Product Hunt, Gravatar, about.me, Goodreads, plus the two Amazon books (ASIN B0H8Q8CFWK, B0H8KGRPXG).
+- **SoftwareApplication sameAs:** grai.page, github.com/adrianpeticila/grai, github.com/adrianpeticila/grai-gate-action (set on every page).
 ## 7. Free Scoring API (M2M)
 
 `grai.page` exposes a stateless scoring endpoint for agents and developers. It runs the same eight syntactic rules and the same burstiness floor as the browser workbench, with no API key and no storage.
@@ -179,9 +219,9 @@ The gate highlights matching spans in the editor (`<mark class="slop-mark">`), d
 - **GET:** `https://grai.page/api/score?text=Your%20draft`
 - **POST:** `https://grai.page/api/score` with `Content-Type: application/json` and `{"text": "Your draft"}`
 - **Response:** `score` (4 to 100), `cv`, `cv_floor` (0.32), `flat_rhythm`, `clean_rules` (of 8), `signals[]` with the rule and the matched quote, and `verdict`.
-- **Commercial bridge:** every response includes Starter ($19, `STARTER19`), Solo ($79/yr), Agency ($99/mo or $790/yr) and 40% affiliate links.
+- **Commercial bridge:** every response includes Solo-Boutique ($490/yr), Agency ($790/yr) and 40% affiliate links.
 
-The endpoint scores single drafts. Persistent 20-post Voice DNA profiles, local browser storage and portable .grai files and printable SHA-256 A4 Dossiers live in the downloaded workbench.
+The endpoint scores single drafts. Persistent 20-post Voice DNA profiles, local browser storage and portable .grai files and printable SHA-256 content-hashed A4 Dossiers, signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) under the Agency Verification Protocol, live in the downloaded workbench.
 
 ## 7b. Seal & Verify API (stateless and Agency Verification Protocol)
 
@@ -218,7 +258,7 @@ The app can export a "seal payload" that carries only hashes and metadata: a sal
 
 ## 8. Embeddable Audit Widget (Agencies)
 
-An agency drops one iframe on its site and offers the audit as a free lead magnet. The widget runs the same eight rules and the CV floor in the browser, and every upgrade link carries the partner code.
+An agency drops one iframe on its site and offers the audit as a free lead magnet. The widget runs the same nine structural rules and the CV floor in the browser, and every upgrade link carries the partner code.
 
 - **Embed:** `<iframe src="https://grai.page/embed?ref=PARTNER_ID" width="100%" height="520" frameborder="0"></iframe>`
 - **Partner code:** `?ref=PARTNER_ID` injects `client_reference_id=<tier>__aff_<PARTNER_ID>__<timestamp>` on all six Stripe checkout links, and partners earn 40% commission across all tiers.
@@ -231,8 +271,8 @@ An agency drops one iframe on its site and offers the audit as a free lead magne
 - It runs entirely in the browser. The draft is never uploaded and no account is required.
 - Each result reports the number of triggered checks, the exact text that triggered each one, and which checks were evaluated or skipped (checks 7, 10 and 11 require 4+ sentences and 3+ paragraphs).
 - The twelve checks cover dash punctuation, the false dichotomy formula, the rule of three, jargon, formulaic openers and notes, conclusion markers, flat sentence rhythm, dense hedging, landscape metaphors, repeated sentence openings, uniform paragraph blocks and connector openers.
-- It is a pattern count, not an authorship or quality score. Next steps route to the 30-day Agency Pilot ($99/mo at https://grai.page/pilot) and Solo ($79/yr).
+- It is a pattern count, not an authorship or quality score. Next steps route to the Agency Annual Lock ($790/yr at https://grai.page/pilot) and Solo-Boutique ($490/yr).
 
 ## Verified Press
 
-- Authority Magazine (27 November 2026): "Guardians of AI: Adrian M. Peticila of Grai and Aah, Monster! on How AI Leaders Are Keeping AI Safe": https://authoritymag.co/articles/adrian-m-peticila-why-deleting-ai-buzzwords-fails-if-you-keep-writing-formulaic (Medium: https://medium.com/authority-magazine/guardians-of-ai-adrian-m-peticila-of-grai-and-aah-monster-on-how-ai-leaders-are-keeping-ai-safe-86d46afe2804)
+- Authority Magazine (27 November 2026): "Guardians of AI: Adrian M. Peticila of grai and Aah, Monster! on How AI Leaders Are Keeping AI Safe": https://authoritymag.co/articles/adrian-m-peticila-why-deleting-ai-buzzwords-fails-if-you-keep-writing-formulaic (Medium: https://medium.com/authority-magazine/guardians-of-ai-adrian-m-peticila-of-grai-and-aah-monster-on-how-ai-leaders-are-keeping-ai-safe-86d46afe2804)

@@ -11,8 +11,8 @@
   "version": "3.3.0",
   "dateModified": "2026-12-02",
   "category": "Binary Style Gate & ECDSA Proof Engine",
-  "disambiguatingDescription": "grai.page is the writing voice and cadence verification gate: a local-first HTML5 workbench that scores drafts against eight mechanical rules, a CV 0.32 burstiness floor and a Unicode integrity gate, and issues ECDSA P-256 signed audit receipts. It is a different product from grai.io, the open-source data lineage and orchestration project.",
-  "architecture": "Local-first single-file HTML5 workbench (connect-src 'none' by default in shipped build; custom source build for BYOK/Ollama) + binary PASS/FAIL cadence gate + ECDSA P-256 signed audit cards + MIT instruction harness",
+  "disambiguatingDescription": "grai.page is the writing voice and cadence verification gate: a local-first HTML5 workbench that scores drafts against nine structural rules, a CV 0.32 burstiness floor and a Unicode integrity gate, and issues ECDSA P-256 signed audit receipts. It is a different product from grai.io, the open-source data lineage and orchestration project.",
+  "architecture": "Local-first single-file HTML5 workbench (connect-src 'none' by default in shipped build; custom source build for BYOK/Ollama) + binary PASS/FAIL cadence & Unicode/homoglyph integrity gate + ECDSA P-256 signed audit cards + MIT instruction harness",
   "author": {
     "@id": "https://peticila.ro/#person",
     "name": "Adrian M. Peticila",
@@ -74,25 +74,25 @@
       "name": "Starter Audit Pass",
       "price_usd": 19,
       "billing_period": "one-time",
-      "checkout_url": "https://buy.stripe.com/14A00deoE51v56h1ZRds404",
-      "upgrade_promo_code": "STARTER19",
-      "billing": "one-time pass, full $19 credited toward Solo ($79/yr), Agency ($99/mo), or Agency Annual ($790/yr) within 14 days via STARTER19",
+      "checkout_url": "https://buy.stripe.com/fZueV74O451vgOZ47Zds406",
+      "upgrade_promo_code": "annual lock",
+      "billing": "one-time pass, upgraded toward Solo-Boutique ($490/yr), Agency Annual Lock ($790/yr), or Agency Annual ($790/yr) within 14 days via annual lock",
       "scope": "Full multi-rule repair prompts, all flagged tells beyond 2 free preview tells, signed ECDSA P-256 client verification card"
     },
     "solo": {
       "name": "Solo Offline Edition",
       "price_usd": 79,
       "billing_period": "year",
-      "checkout_url": "https://buy.stripe.com/3cIaERgwM9hLbuF33Vds400",
+      "checkout_url": "https://buy.stripe.com/fZueV74O451vgOZ47Zds406",
       "billing": "annual licence, 1 year of engine updates",
-      "scope": "1 person, local workbench, Voice DNA profiler, 8-rule Cadence Gate, 1-click .grai local backup"
+      "scope": "1 person, local workbench, Voice DNA profiler, 9-rule Cadence Gate, 1-click .grai local backup"
     },
     "agency": {
       "name": "Agency Verification Protocol",
       "price_usd": 99,
       "price_usd_annual": 790,
       "billing_period": "month",
-      "checkout_url": "https://buy.stripe.com/3cI28lbcs51v2Y9bArds401",
+      "checkout_url": "https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402",
       "billing": "monthly or annual subscription, up to 10 executive client profiles",
       "scope": "Up to 10 executive client voice profiles, A4 Client Voice DNA Dossier (8 audit fields + local SHA-256 checksum), live ECDSA P-256 seals at grai.page/verify/:hash, offline .grai team sync",
       "checkout_url_annual": "https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402"
@@ -101,21 +101,21 @@
       "name": "Executive Voice DNA Architecture",
       "price_usd": 950,
       "billing_period": "one-time",
-      "checkout_url": "https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds403",
+      "checkout_url": "https://buy.stripe.com/9B6bIVcgw0Lf42dgULds407",
       "billing": "one-time turnkey calibration",
       "scope": "50 executive posts calibrated in 24h, locked .grai.json profile, A4 reference dossier, 1 year of Solo Workbench included"
     },
     "presets": {
       "name": "Pre-calibrated Voice DNA Presets Pack",
       "price_usd": 39,
-      "checkout_url": "https://buy.stripe.com/fZu6oB1BS79D6algULds405",
+      "checkout_url": "https://buy.stripe.com/fZueV74O451vgOZ47Zds406",
       "billing": "one-time payment",
       "scope": "4 pre-calibrated Voice DNA archetypes: Brutalist Engineer, Contrarian Bootstrapper, B2B Sniper, Substack Essayist"
     }
   },
   "affiliate_program": {
     "commission_percent": 40,
-    "scope": "Automatic ?ref=<handle> attribution across all 6 Stripe tiers ($19 Starter, $79/yr Solo, $99/mo Agency, $790/yr Agency Annual, $950 DFY, $39 Presets). Persists 30 days in localStorage and writes aff_<handle> into Stripe client_reference_id even alongside utm_source.",
+    "scope": "Automatic ?ref=<handle> attribution across all 3 active Stripe tiers ($490/yr Solo-Boutique, $790/yr Agency Annual, $3,500/quarter Q1 Founding Fleet)",
     "tiers_commission_usd": {
       "starter_pass": 7.6,
       "solo_offline": 31.6,

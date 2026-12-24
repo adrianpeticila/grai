@@ -1,15 +1,16 @@
 # grai for Executive PR and Thought Leadership Agencies (2026)
 
-> **Last verified against public pricing and vendor documentation:** 2026-10-29
+> **Last verified against public pricing and vendor documentation:** 2026-11-20
+> **Next scheduled audit:** 2026-12-20
 > **Canonical URL:** https://grai.page/vs/pr-agencies
 
-**Direct Answer:** A PR agency sells one scarce asset: a C-suite voice that sounds like the executive and not like the agency. `grai` Agency ($99/mo or $790/yr) calibrates up to 10 executive voices in local browser storage and .grai files. It enforces the same 8 rules and `CV >= 0.32` floor on every draft, then prints an A4 Client Voice DNA Dossier signed with a SHA-256 hash for each executive profile.
+**Direct Answer:** A PR agency sells one scarce asset: a C-suite voice that sounds like the executive and not like the agency. `grai` Agency ($790/yr) calibrates up to 10 executive voices in local browser storage and .grai files. It enforces the same 9 structural rules and `CV >= 0.32` floor on every draft, then prints an A4 Client Voice DNA Dossier that is SHA-256 content-hashed, signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) for each executive profile.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Agency $99/mo or $790/yr) | Comms teams that hold several executive voices and must prove the writing is bespoke. | **$99/mo or $790/yr** (up to 10 profiles) | Local workbench, air-gapped by default, per-executive profiles and printable SHA-256 A4 Dossiers. |
+| **`grai`** (Agency $790/yr) | Comms teams that hold several executive voices and must prove the writing is bespoke. | **$790/yr** (up to 10 profiles) | Local workbench, air-gapped by default, per-executive profiles and printable SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`). |
 | **Manual style guides** | Agencies that sell a long discovery process as part of the retainer. | **Weeks of billable time** | A document of adjectives that drifts the moment a new writer takes over. |
 
 ---
@@ -35,19 +36,19 @@ The Agency Verification Protocol adds the two things a comms team actually needs
 ### After the draft
 
 - **Gate every version:** 8 syntactic rules and the rhythm floor, with the exact failed spans.
-- **Print the dossier:** an A4 Client Voice DNA Dossier with a SHA-256 hash the client can verify.
+- **Print the dossier:** an SHA-256 content-hashed A4 Client Voice DNA Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`).
 - **Repeat per executive:** up to 10 isolated profiles in one licence.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai Agency Verification Protocol ($99/mo or $790/yr) | Cloud writing tool plus a style guide |
+| Criterion | grai Agency Verification Protocol ($790/yr) | Cloud writing tool plus a style guide |
 | :--- | :--- | :--- |
-| Price model | **$99/mo or $790/yr** for up to 10 executive profiles | Per-seat monthly fees, plus the discovery project |
-| Voice proof | A4 Dossier with a SHA-256 hash per executive | A document that can change without a trace |
+| Price model | **$790/yr** for up to 10 executive profiles | Per-seat monthly fees, plus the discovery project |
+| Voice proof | SHA-256 content-hashed A4 Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) per executive | A document that can change without a trace |
 | Data boundary | Local by default, `connect-src 'none'` in the shipped kit | Drafts stored in a vendor cloud |
-| Gate | 8 rules and `CV >= 0.32`, deterministic | A model opinion, if anything |
+| Gate | 9 structural rules and `CV >= 0.32`, deterministic | A model opinion, if anything |
 | Capacity | up to 10 isolated profiles in one local workbench | One workspace per seat |
 | What happens if you stop paying | You keep `grai.html` and the `.grai` files | Access stops |
 
@@ -59,7 +60,7 @@ The Agency Verification Protocol adds the two things a comms team actually needs
 | :--- | :--- | :--- | :--- | :--- |
 | **Cloud writing seats, five people** | $75 | $900 | $1,800 | Shared workspace and a monthly subscription |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 executive profiles, local gate and A4 Dossiers |
-| **`grai` Solo Offline Edition** (annual, solo) | $79 | $79 | $158 | One profile and the full gate |
+| **`grai` Solo Offline Edition** (annual, solo) | $490 | $490 | $980 | One profile and the full gate |
 
 ---
 
@@ -73,7 +74,7 @@ The Agency Verification Protocol adds the two things a comms team actually needs
 
 ## 6. Verdict: Which Should You Choose?
 
-**Choose grai Agency Verification Protocol ($99/mo or $790/yr) if:** your team holds several executive voices and the client asks how the writing stays bespoke. The dossier answers that question with a measurement.
+**Choose grai Agency Verification Protocol ($790/yr) if:** your team holds several executive voices and the client asks how the writing stays bespoke. The dossier answers that question with a measurement.
 
 **Keep the cloud suite if:** the team needs collaborative editing and approval workflows. grai is not a document editor and does not try to be.
 
@@ -89,10 +90,10 @@ The shipped kit runs with `connect-src 'none'`, so the draft and the profiles st
 
 ### How many executives can one Agency licence hold?
 
-Up to 10 isolated Client Voice Profiles in local browser storage and .grai files, each with its own A4 Client Voice DNA Dossier signed with a SHA-256 hash.
+Up to 10 isolated Client Voice Profiles in local browser storage and .grai files, each with its own A4 Client Voice DNA Dossier that is SHA-256 content-hashed, signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`).
 
 ### Does it replace a PR agency?
 
 No. It measures and protects the executive voice inside the agency's process. Strategy, media relations and the client relationship stay with the team.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

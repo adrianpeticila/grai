@@ -1,15 +1,16 @@
-# grai vs. Writesonic: $79/yr vs. $948 to $4,788 per Year (2026)
+# grai vs. Writesonic: $490/yr vs. $948 to $4,788 per Year (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-16
+> **Next scheduled audit:** 2026-12-16
 > **Canonical URL:** https://grai.page/vs/writesonic
 
-**Direct Answer:** Writesonic is an AI search visibility platform: it tracks prompts and answers across ChatGPT, Gemini and Google AI Overviews, then produces AI articles and site audits to close the gaps. Starter costs $99 per month, or $79 per month billed annually at $948 per year. Basic costs $249 per month, or $199 per month annually at $2,388 per year, and Growth costs $499 per month, or $399 per month annually at $4,788 per year. Enterprise is custom. `grai` ($79/yr, Solo Offline Edition, or $99/mo or $790/yr Agency) is a local-first HTML5 workbench that measures your existing voice and blocks the drafts that break it.
+**Direct Answer:** Writesonic is an AI search visibility platform: it tracks prompts and answers across ChatGPT, Gemini and Google AI Overviews, then produces AI articles and site audits to close the gaps. Starter costs $99 per month, or $79 per month billed annually at $948 per year. Basic costs $249 per month, or $199 per month annually at $2,388 per year, and Growth costs $499 per month, or $399 per month annually at $4,788 per year. Enterprise is custom. `grai` ($490/yr, Solo Offline Edition, or $790/yr Agency) is a local-first HTML5 workbench that measures your existing voice and blocks the drafts that break it.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Keeping a measured personal cadence while drafting, with a deterministic gate before publishing. | **$79/yr** (AI model/API usage separate if used) | about 630 KB local workbench. Voice DNA from 5 to 20 samples, 8 structural rules, `CV >= 0.32` floor, no account. |
+| **`grai`** (Solo) | Keeping a measured personal cadence while drafting, with a deterministic gate before publishing. | **$490/yr** (AI model/API usage separate if used) | about 643 KB local workbench. Voice DNA from 5 to 20 samples, 9 structural rules, `CV >= 0.32` floor, no account. |
 | **Writesonic** | Teams that need to track AI search visibility and produce SEO content to close the gaps. | **$99/month** (Starter; or $79/mo billed annually at $948/yr) | AI search visibility platform with prompt tracking, AI articles and site audits. Visibility is the product, verification is not. |
 
 ---
@@ -37,16 +38,16 @@ The failure mode of a generator is sameness. Every customer runs a similar promp
 
 - **Measured voice:** a profile from 5 to 20 of your posts, stored locally, not a preset typed into a form.
 - **Deterministic gate:** eight regex rules plus a `CV >= 0.32` floor, with the exact failed spans listed before publishing.
-- **annual price:** $79/yr against $948 to $4,788 per year, and the workbench keeps running after the year ends.
+- **annual price:** $490/yr against $948 to $4,788 per year, and the workbench keeps running after the year ends.
 - **Local by default:** in the shipped kit the draft never leaves the browser, and there is no account.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | Writesonic (Starter $99, Basic $249, Growth $499 per month) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | Writesonic (Starter $99, Basic $249, Growth $499 per month) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **Starter $99/mo** ($79/mo annual, $948/yr), **Basic $249/mo** ($199/mo annual, $2,388/yr), **Growth $499/mo** ($399/mo annual, $4,788/yr), Enterprise custom |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **Starter $99/mo** ($79/mo annual, $948/yr), **Basic $249/mo** ($199/mo annual, $2,388/yr), **Growth $499/mo** ($399/mo annual, $4,788/yr), Enterprise custom |
 | Primary job | Voice extraction and deterministic cadence verification | AI search visibility tracking, AI articles and site audits |
 | Voice model | Quantitative profile from 5 to 20 samples | Brand voice preset configured in the workspace |
 | Cadence verification | 8 regex rules + `CV >= 0.32` floor, with flagged spans | No sentence-rhythm floor |
@@ -63,7 +64,7 @@ The failure mode of a generator is sameness. Every customer runs a similar promp
 | **Writesonic Basic** (annual billing) | $199 | $2,388 | $4,776 | 100 prompts, 25 AI articles and 20 site audits per month |
 | **Writesonic Growth** (annual billing) | $399 | $4,788 | $9,576 | 200 prompts, 50 AI articles, sentiment and agentic workflows |
 | **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + A4 SHA-256 Client Voice DNA Dossiers |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---
 
@@ -79,7 +80,7 @@ The failure mode of a generator is sameness. Every customer runs a similar promp
 
 **Choose Writesonic (Starter $99, Basic $249, Growth $499 per month) if:** volume is the problem. You need SEO drafts and social variants faster than a person can write them.
 
-**Choose grai ($79/yr) if:** the drafts already exist, they all sound alike, and another generator would only add to the pile. A measured gate tells you which draft is publishable.
+**Choose grai ($490/yr) if:** the drafts already exist, they all sound alike, and another generator would only add to the pile. A measured gate tells you which draft is publishable.
 
 **Use both if:** Writesonic produces the first draft and grai audits it before publishing. Run the gate before you publish.
 
@@ -93,10 +94,10 @@ No. grai drafts posts and short arguments in three editorial galleys and audits 
 
 ### How does the two-year cost compare?
 
-Writesonic costs $948 to $4,788 per year on annual billing, so $1,896 to $9,576 over 24 months. grai Solo Offline is $79/yr and the Agency Verification Protocol is $99/mo or $790/yr, with annual or monthly billing.
+Writesonic costs $948 to $4,788 per year on annual billing, so $1,896 to $9,576 over 24 months. grai Solo-Boutique Annual Lock is $490/yr and the Agency Verification Protocol is $790/yr, with annual or monthly billing.
 
 ### Can grai check text that Writesonic generated?
 
 Yes. Paste the generated draft into the local bench and run the audit. The gate does not care which model produced the text, only whether the cadence matches a measured human profile.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

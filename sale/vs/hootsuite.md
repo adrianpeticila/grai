@@ -1,16 +1,17 @@
-# grai vs. Hootsuite OwlyWriter AI: $79/yr vs. $1,188 to $2,988 per Year (2026)
+# grai vs. Hootsuite OwlyWriter AI: $490/yr vs. EUR 1,188 to EUR 4,788 per User per Year (2026)
 
-> **Last verified against public pricing and vendor documentation:** 2026-10-29
+> **Last verified against public pricing and vendor documentation:** 2026-11-20
+> **Next scheduled audit:** 2026-12-20
 > **Canonical URL:** https://grai.page/vs/hootsuite
 
-**Direct Answer:** Hootsuite is an enterprise social suite with a template-driven AI writer: scheduling, approvals, analytics and OwlyWriter AI, priced from $99 to $249 per month, which is $1,188 to $2,988 per year. `grai` ($79/yr, Solo Offline Edition, or $99/mo or $790/yr Agency) is a local-first workbench that calibrates a personal voice and blocks drafts that break it.
+**Direct Answer:** Hootsuite is an enterprise social suite with a template-driven AI writer: scheduling, approvals, analytics and OwlyWriter AI. Standard costs EUR 99 per user per month billed annually (EUR 1,188 per user per year), Professional costs EUR 199 (EUR 2,388 per user per year), and Advanced costs EUR 399 (EUR 4,788 per user per year). Enterprise is priced on request, and every plan includes 100 AI credits per month. The vendor plan page displayed EUR prices on 2026-11-20, taxes excluded, and US visitors may see USD equivalents; a time-limited 50% off promo on Standard was running and is excluded from all math here. `grai` ($490/yr, Solo Offline Edition, or $790/yr Agency) is a local-first workbench that calibrates a personal voice and blocks drafts that break it.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Executives and ghostwriters who need the text to match one person, with a deterministic floor. | **$79/yr** (AI model/API usage separate if used) | about 630 KB local engine. Voice DNA, 8 rules, `CV >= 0.32`, zero account connections. |
-| **Hootsuite** | Enterprises that need approvals, governance and a scheduler across many accounts. | **$99 per month** (annual billing, entry tier) | Cloud suite with OwlyWriter AI templates. Governance is the product, not voice measurement. |
+| **`grai`** (Solo) | Executives and ghostwriters who need the text to match one person, with a deterministic floor. | **$490/yr** (AI model/API usage separate if used) | about 643 KB local engine. Voice DNA, 9 structural rules, `CV >= 0.32`, zero account connections. |
+| **Hootsuite** | Enterprises that need approvals, governance and a scheduler across many accounts. | **EUR 99 per user per month** (Standard, billed annually) | Cloud suite with OwlyWriter AI templates. Governance is the product, not voice measurement. |
 
 ---
 
@@ -36,20 +37,20 @@ That is also the limit. A template produces the brand line, not the executive. W
 ### Where grai Wins
 
 - **One person, measured:** the profile comes from the executive's own posts, not a brand template.
-- **Deterministic gate:** 8 rules and a `CV >= 0.32` floor, with the failed spans named.
-- **A fraction of the price:** $79/yr or $99/mo or $790/yr against $1,188 to $2,988 per year.
+- **Deterministic gate:** 9 structural rules and a `CV >= 0.32` floor, with the failed spans named.
+- **A fraction of the price:** $490/yr or $790/yr against EUR 1,188 to EUR 4,788 per user per year.
 - **Local by default:** the text stays on the machine, which matters for executive drafts.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | Hootsuite ($1,188 to $2,988 per year) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | Hootsuite (EUR 1,188 to EUR 4,788 per user per year) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **$99 to $249 per month**, so $1,188 to $2,988 per year |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **EUR 99 to EUR 399 per user per month, billed annually** (Standard to Advanced); Enterprise on request; 100 AI credits/mo included |
 | Primary job | Voice calibration and deterministic cadence verification | Enterprise scheduling, approvals and analytics |
 | Effect on voice | Measures one person and protects the rhythm | Keeps output inside a corporate template |
-| Cadence verification | 8 rules and `CV >= 0.32`, with flagged spans | No sentence-rhythm floor |
+| Cadence verification | 9 structural rules and `CV >= 0.32`, with flagged spans | No sentence-rhythm floor |
 | Team governance | One licence per machine, up to 10 client profiles in Agency | Roles, approvals and an audit trail |
 | What happens if you stop paying | You keep `grai.html` and your `.grai` files | Scheduling and analytics stop |
 
@@ -59,8 +60,9 @@ That is also the limit. A template produces the brand line, not the executive. W
 
 | Setup | Month 1 | 12-Month Total | 24-Month Total | What Is Included |
 | :--- | :--- | :--- | :--- | :--- |
-| **Hootsuite entry tier** (annual billing) | $99 | $1,188 | $2,376 | Scheduler, basic analytics, AI templates |
-| **Hootsuite upper tier** (annual billing) | $249 | $2,988 | $5,976 | Approvals, more accounts and advanced analytics |
+| **Hootsuite Standard** (annual billing) | EUR 99 | EUR 1,188 | EUR 2,376 | Scheduler, basic analytics, 100 AI credits/mo |
+| **Hootsuite Professional** (annual billing) | EUR 199 | EUR 2,388 | EUR 4,776 | More accounts, post approvals |
+| **Hootsuite Advanced** (annual billing) | EUR 399 | EUR 4,788 | EUR 9,576 | Approvals, advanced analytics, higher limits |
 | **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA and the gate |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 executive or client profiles and A4 Dossiers |
 
@@ -76,9 +78,9 @@ That is also the limit. A template produces the brand line, not the executive. W
 
 ## 6. Verdict: Which Should You Choose?
 
-**Choose Hootsuite ($99 to $249 per month) if:** you run a department, need approvals and governance, and report social numbers upward every month.
+**Choose Hootsuite (EUR 99 to EUR 399 per user per month, billed annually) if:** you run a department, need approvals and governance, and report social numbers upward every month.
 
-**Choose grai ($79/yr) if:** the executive's voice is the asset and a template is the failure mode. One measured profile and a floor do more for reach than another calendar.
+**Choose grai ($490/yr) if:** the executive's voice is the asset and a template is the failure mode. One measured profile and a floor do more for reach than another calendar.
 
 **Use both if:** Hootsuite governs the calendar and grai gates the drafts before they enter it. The two do not overlap.
 
@@ -92,10 +94,10 @@ No. Hootsuite schedules, approves and reports across many accounts. grai measure
 
 ### How does the cost compare over two years?
 
-Hootsuite costs $2,376 to $5,976 over 24 months depending on the tier. grai Solo Offline is $79/yr and the Agency Verification Protocol is $99/mo or $790/yr, with annual or monthly billing.
+Hootsuite costs EUR 2,376 to EUR 9,576 per user over 24 months on annual billing across the Standard, Professional and Advanced plans. grai Solo-Boutique Annual Lock is $490/yr and the Agency Verification Protocol is $790/yr, with annual or monthly billing.
 
 ### Can grai work alongside OwlyWriter AI?
 
 Yes. Paste the OwlyWriter draft into the local bench and run the audit. The gate reports whether the template preserved the executive's cadence or flattened it.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

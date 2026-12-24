@@ -2,8 +2,6 @@
 
 <!-- mcp-name: io.github.adrianpeticila/grai-mcp -->
 
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-adrianpeticila-grai-5627e07b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-adrianpeticila-grai-5627e07b)
-
 Deterministic cadence scoring and cryptographic seal verification for AI-generated
 drafts, exposed as a Model Context Protocol server over stdio.
 
@@ -72,7 +70,7 @@ If your client runs with pip instead of uv, use:
 
 | Tool | Mode | Description |
 | --- | --- | --- |
-| `grai_score_draft` | Local (stdio) & Hosted | Score a draft (0-100) against the 8-rule cadence gate and CV floor offline. |
+| `grai_score_draft` | Local (stdio) & Hosted | Score a draft (0-100) against the 9-rule web cadence gate (12 deterministic checks locally) and CV floor offline. |
 | `grai_open_workbench` | Local (stdio) | Open the interactive cadence gate workbench to score drafts, verify seals, or issue seals. |
 | `grai_issue_agency_seal` | Hosted (via `grai.page`) | Audit a finished client draft and issue a signed ECDSA P-256 verification link. |
 | `grai_verify_seal` | Hosted (via `grai.page`) | Verify a signed grai seal record against the public keyring. |

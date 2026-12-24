@@ -1,15 +1,16 @@
 # grai vs. Typefully: Local Voice Ownership vs. Cloud Publishing Calendar (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-16
+> **Next scheduled audit:** 2026-12-16
 > **Canonical URL:** https://grai.page/vs/typefully
 
-**Direct Answer:** Typefully is a cloud publishing tool for X/Twitter, Bluesky, LinkedIn, Threads, Mastodon and Substack. It combines a thread composer, a queue, a publishing calendar and post analytics. Plans run from Free to Creator at $99 per year, with Business at $18 per social set per month on annual billing. It also publishes an API, an MCP server and AI Agent Skills, so Claude, ChatGPT or Notion can queue drafts and read the calendar. `grai` starts at $79/yr for Solo, or $99/mo or $790/yr for Agency, and it is a local-first HTML5 voice workbench that never connects to a social account. It profiles your Voice DNA locally, shapes the argument in three editorial galleys, and audits every draft against 8 structural regex rules plus a mathematical burstiness floor (`CV >= 0.32`).
+**Direct Answer:** Typefully is a cloud publishing tool for X/Twitter, Bluesky, LinkedIn, Threads, Mastodon and Substack. It combines a thread composer, a queue, a publishing calendar and post analytics. Plans run from Free to Creator at $99 per year, with Business at $18 per social set per month on annual billing. It also publishes an API, an MCP server and AI Agent Skills, so Claude, ChatGPT or Notion can queue drafts and read the calendar. `grai` starts at $490/yr for Solo, or $790/yr for Agency, and it is a local-first HTML5 voice workbench that never connects to a social account. It profiles your Voice DNA locally, shapes the argument in three editorial galleys, and audits every draft against 8 structural regex rules plus a mathematical burstiness floor (`CV >= 0.32`).
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Making the text itself sound like you, before it reaches any scheduler. | **$79/yr** (AI model/API usage separate if used) | Offline about 630 KB HTML5 workbench. Voice DNA, 3-galley Writing Desk and the 8-rule cadence gate run in your browser. No social account connection. |
+| **`grai`** (Solo) | Making the text itself sound like you, before it reaches any scheduler. | **$490/yr** (AI model/API usage separate if used) | Offline about 643 KB HTML5 workbench. Voice DNA, 3-galley Writing Desk and the 9-rule cadence gate run in your browser. No social account connection. |
 | **Typefully** | Writing threads and shipping a consistent posting calendar across X/Twitter, Bluesky, LinkedIn, Threads, Mastodon and Substack. | **$8.25/month** (Creator, $99/year, annual only) | Hosted cloud composer, queue and analytics for six networks, plus an API, an MCP server and AI Agent Skills. Account OAuth is required for publishing. |
 
 ---
@@ -37,18 +38,18 @@ The order matters. A post scheduled at the perfect hour with flat, generic caden
 
 ### Where grai Wins
 
-- **annual price ($79/yr vs. $99 to $240/year):** Creator is $99 per year, which is about $8.25 per month. Business is $18 per social set per month on annual billing, or $20 monthly. grai is an annual licence; Typefully is a recurring subscription.
+- **annual price ($490/yr vs. $99 to $240/year):** Creator is $99 per year, which is about $8.25 per month. Business is $18 per social set per month on annual billing, or $20 monthly. grai is an annual licence; Typefully is a recurring subscription.
 - **Zero social OAuth exposure:** `grai` holds no token for X, LinkedIn or any other network and never acts on your account, so no third-party automation flag can reach you.
-- **Deterministic cadence gate (`CV >= 0.32`):** audits sentence-length burstiness and 8 structural rules in JavaScript, highlights the matching spans and offers targeted repair.
+- **Deterministic cadence gate (`CV >= 0.32`):** audits sentence-length burstiness and 9 structural rules in JavaScript, highlights the matching spans and offers targeted repair.
 - **Premise before prose:** three galleys (THE SCALPEL, THE BROADSHEET, THE LEDGER) decide the structure of the argument before a single sentence is written.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | Typefully (Free, Creator $99/yr, Business from $18/set/mo, API and MCP) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | Typefully (Free, Creator $99/yr, Business from $18/set/mo, API and MCP) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **Free, Creator $99/year (annual only), Business $18 per set per month annual or $20 monthly** |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **Free, Creator $99/year (annual only), Business $18 per set per month annual or $20 monthly** |
 | Where the text is produced | **Shipped `grai.html`:** Copy-Paste mode (`connect-src 'none'` blocks direct API calls). **Custom source build:** direct BYOK API or local Ollama | Inside the Typefully cloud composer |
 | Cadence verification | Deterministic browser audit: 8 regex rules + `CV >= 0.32` floor + span highlights + targeted repair | No deterministic sentence-rhythm gate |
 | Scheduling | None. `grai` writes and audits, nothing else | Queue and auto-publish across X/Twitter, Bluesky, LinkedIn, Threads, Mastodon and Substack |
@@ -66,7 +67,7 @@ The order matters. A post scheduled at the perfect hour with flat, generic caden
 | **Typefully Creator** (annual billing) | $8.25 | $99 | $198 | Composer, queue, calendar, 1 social set, 1,000 posts/month, AI, X analytics, API and MCP |
 | **Typefully Business** (annual billing, 1 set) | $18 | $216 | $432 | Up to 50 social sets, teams, approvals, higher limits, API and MCP |
 | **`grai` Solo + existing Claude Pro / ChatGPT Plus** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + A4 SHA-256 Client Voice DNA Dossiers |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---
 
@@ -82,7 +83,7 @@ The order matters. A post scheduled at the perfect hour with flat, generic caden
 
 **Choose Typefully (free plan, Creator $99/year, Business from $18/set/month) if:** you publish across several networks on a schedule and want a queue plus analytics without opening the social app.
 
-**Choose grai ($79/yr) if:** the problem is the writing. A scheduling tool cannot tell you that your sentences are all the same length, and that is the tell readers notice first.
+**Choose grai ($490/yr) if:** the problem is the writing. A scheduling tool cannot tell you that your sentences are all the same length, and that is the tell readers notice first.
 
 **Use both if:** you draft and audit in grai, then paste the audited text into Typefully and let it publish on schedule. The two do not overlap at all.
 
@@ -96,10 +97,10 @@ No. Typefully is a cloud publisher with a queue and account connections. grai is
 
 ### How does the 12-month cost compare?
 
-Typefully costs $0 on the Free plan, $99 per year on Creator (about $8.25 per month, annual billing only), and $18 per social set per month on Business when billed yearly, or $20 monthly. grai Solo Offline Edition is $79/yr, and the Agency Verification Protocol is $99/mo or $790/yr.
+Typefully costs $0 on the Free plan, $99 per year on Creator (about $8.25 per month, annual billing only), and $18 per social set per month on Business when billed yearly, or $20 monthly. grai Solo Offline Edition is $490/yr, and the Agency Verification Protocol is $790/yr.
 
 ### Can I use grai and Typefully together?
 
 Yes. Draft and audit in grai, then paste the result into Typefully for scheduling. The cadence gate runs before the text reaches the scheduler, which is the order that matters.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

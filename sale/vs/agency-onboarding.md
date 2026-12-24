@@ -1,15 +1,16 @@
 # grai vs. Manual Client Voice Onboarding Docs (2026)
 
-> **Last verified against public pricing and vendor documentation:** 2026-10-29
+> **Last verified against public pricing and vendor documentation:** 2026-11-20
+> **Next scheduled audit:** 2026-12-20
 > **Canonical URL:** https://grai.page/vs/agency-onboarding
 
-**Direct Answer:** A boutique agency usually onboards a new client with a style guide: a Google Doc assembled over two or three weeks of calls, sample posts and revisions. `grai` Agency ($99/mo or $790/yr) replaces the document with a measurement. The client supplies 5 to 20 posts, the profiler extracts a Voice DNA profile, and the A4 dossier is signed with a SHA-256 hash the client can verify.
+**Direct Answer:** A boutique agency usually onboards a new client with a style guide: a Google Doc assembled over two or three weeks of calls, sample posts and revisions. `grai` Agency ($790/yr) replaces the document with a measurement. The client supplies 5 to 20 posts, the profiler extracts a Voice DNA profile, and the A4 dossier is SHA-256 content-hashed, signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`), so the client can verify it.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Agency $99/mo or $790/yr) | Solo ghostwriters and studios of one to five people who need fast, verifiable client onboarding. | **$99/mo or $790/yr** (up to 10 client profiles) | Ten-minute calibration, a measured profile per client, an A4 SHA-256 dossier and a deterministic gate. The writing stays with you. |
+| **`grai`** (Agency $790/yr) | Solo ghostwriters and studios of one to five people who need fast, verifiable client onboarding. | **$790/yr** (up to 10 client profiles) | Ten-minute calibration, a measured profile per client, an SHA-256 content-hashed A4 Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) and a deterministic gate. The writing stays with you. |
 | **Manual onboarding doc** | Agencies that sell strategy and a long discovery process as part of the retainer. | **Two to three weeks of billable time** | A written guide of rules and examples. Useful, but unmeasured and easy to drift from once the writer changes. |
 
 ---
@@ -26,7 +27,7 @@ The document has a second problem. It describes a voice in adjectives, and adjec
 
 ## 2. The Ten-Minute Calibration
 
-The onboarding session has four steps. Open a client profile, paste 5 to 20 of their posts, run the profiler, and print the A4 Client Voice DNA Dossier. The dossier holds the measured profile, the eight-rule result, the CV value and a SHA-256 hash over the payload.
+The onboarding session has four steps. Open a client profile, paste 5 to 20 of their posts, run the profiler, and print the A4 Client Voice DNA Dossier. The dossier holds the measured profile, the eight-rule result, the CV value and a SHA-256 content hash over the payload, with the dossier signed under ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`).
 
 The hash is the part a document cannot offer. Anyone can edit a Google Doc after delivery, and nobody can prove what changed. A dossier whose hash no longer matches its content is visibly altered, so the client holds a claim that can be checked.
 
@@ -36,7 +37,7 @@ Then the work continues as it did before, except each draft passes through the g
 
 ## 3. The Economics of the Switch
 
-A three-week onboarding at an agency day rate is a real cost, and it is paid before the first post exists. The Agency Verification Protocol is $99/mo or $790/yr and covers up to 10 client profiles, so the calibration layer stops being a project and becomes a step in the first meeting.
+A three-week onboarding at an agency day rate is a real cost, and it is paid before the first post exists. The Agency Verification Protocol is $790/yr and covers up to 10 client profiles, so the calibration layer stops being a project and becomes a step in the first meeting.
 
 The comparison is not a like-for-like swap. An agency sells strategy, distribution and a team, and a document is part of that package. If the client is buying the strategy layer, keep the document.
 
@@ -46,12 +47,12 @@ But when the deliverable is posts that sound like the founder, the measurement i
 
 ## 4. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai Agency Verification Protocol ($99/mo or $790/yr) | Manual onboarding doc (two to three weeks) |
+| Criterion | grai Agency Verification Protocol ($790/yr) | Manual onboarding doc (two to three weeks) |
 | :--- | :--- | :--- |
 | Time to first draft | One sitting, about ten minutes | Two to three weeks of calls and revisions |
-| Artifact | A4 Client Voice DNA Dossier with a SHA-256 hash | A Google Doc with adjectives and examples |
+| Artifact | SHA-256 content-hashed A4 Client Voice DNA Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) | A Google Doc with adjectives and examples |
 | Verifiable | Yes, the hash breaks if the dossier is edited | No, the document can change silently |
-| Per-client cost | **$99/mo or $790/yr** for up to 10 clients | Billable hours before the first post |
+| Per-client cost | **$790/yr** for up to 10 clients | Billable hours before the first post |
 | Handover | A new writer runs drafts against the profile | A new writer interprets the document |
 | Who writes | The ghostwriter, with every draft gated locally | The ghostwriter, without a deterministic check |
 
@@ -62,8 +63,8 @@ But when the deliverable is posts that sound like the founder, the measurement i
 | Setup | Month 1 | 12-Month Total | 24-Month Total | What Is Included |
 | :--- | :--- | :--- | :--- | :--- |
 | **Manual onboarding project** | Two to three weeks of billable time | Same | Same per new client | A style document and a calibration call |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client profiles, A4 SHA-256 Dossiers, local gate |
-| **`grai` Solo Offline Edition** (solo, annual) | $79 | $79 | $158 | One personal voice profile and the full gate |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client profiles, SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`), local gate |
+| **`grai` Solo Offline Edition** (solo, annual) | $490 | $490 | $980 | One personal voice profile and the full gate |
 | **Agency Verification Protocol + one replacement client** | $790 | $790 | $1,580 | The up to 10 profiles cover the next 24 clients at no extra cost |
 
 ---
@@ -80,7 +81,7 @@ But when the deliverable is posts that sound like the founder, the measurement i
 
 **Keep the manual doc if:** the client is buying strategy, workshops and a discovery process. The document is part of a larger engagement and the three weeks are part of what they pay for.
 
-**Switch to grai Agency Verification Protocol ($99/mo or $790/yr) if:** the deliverable is posts in the founder's voice and the onboarding is overhead. Ten minutes and a verifiable dossier beat three weeks and a document.
+**Switch to grai Agency Verification Protocol ($790/yr) if:** the deliverable is posts in the founder's voice and the onboarding is overhead. Ten minutes and a verifiable dossier beat three weeks and a document.
 
 **Run both if:** you sell the strategy engagement and use grai to deliver the writing layer. The dossier becomes the artifact the client forwards internally.
 
@@ -94,10 +95,10 @@ No. It measures the client's voice and blocks drafts that break the measured cad
 
 ### What does the A4 dossier contain?
 
-The measured Voice DNA profile, the eight-rule audit result, the CV value with the 0.32 floor, the sample size and a SHA-256 hash over the profile and audit payload.
+The measured Voice DNA profile, the eight-rule audit result, the CV value with the 0.32 floor, the sample size, and a SHA-256 content hash over the profile and audit payload, with the dossier signed under ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`).
 
 ### Can one licence cover several clients?
 
-The Agency Verification Protocol is $99/mo or $790/yr and includes up to 10 isolated client profiles, so a studio can onboard its book of clients without a per-seat or monthly fee.
+The Agency Verification Protocol is $790/yr and includes up to 10 isolated client profiles, so a studio can onboard its book of clients without a per-seat or monthly fee.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

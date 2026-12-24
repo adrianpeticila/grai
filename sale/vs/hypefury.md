@@ -1,15 +1,16 @@
-# grai vs. Hypefury: $79/yr vs. $60 to $390 per Year (2026)
+# grai vs. Hypefury: $490/yr vs. $60 to $390 per Year (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-16
+> **Next scheduled audit:** 2026-12-16
 > **Canonical URL:** https://grai.page/vs/hypefury
 
-**Direct Answer:** Hypefury is a social scheduler with an AI ghostwriter for X and LinkedIn: a queue, evergreen posts that recycle, auto-plugs and analytics. Flexible costs $6 per month per platform ($60 per year per platform). Creator costs $19 per month, or $190 billed yearly; Pro costs $39 per month, or $390 billed yearly. `grai` ($79/yr, Solo Offline Edition, or $99/mo or $790/yr Agency) is a local-first HTML5 voice workbench that measures your cadence and enforces a `CV >= 0.32` floor before a post goes anywhere.
+**Direct Answer:** Hypefury is a social scheduler with an AI ghostwriter for X and LinkedIn: a queue, evergreen posts that recycle, auto-plugs and analytics. Flexible costs $6 per month per platform ($60 per year per platform). Creator costs $19 per month, or $190 billed yearly; Pro costs $39 per month, or $390 billed yearly. `grai` ($490/yr, Solo Offline Edition, or $790/yr Agency) is a local-first HTML5 voice workbench that measures your cadence and enforces a `CV >= 0.32` floor before a post goes anywhere.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Keeping a measured personal cadence across every draft, with a deterministic gate before publishing. | **$79/yr** (AI model/API usage separate if used) | about 630 KB local workbench. Voice DNA from 5 to 20 samples, 8 structural rules, `CV >= 0.32` floor, no social account connection. |
+| **`grai`** (Solo) | Keeping a measured personal cadence across every draft, with a deterministic gate before publishing. | **$490/yr** (AI model/API usage separate if used) | about 643 KB local workbench. Voice DNA from 5 to 20 samples, 9 structural rules, `CV >= 0.32` floor, no social account connection. |
 | **Hypefury** | Creators who post often on X and LinkedIn and want a queue, evergreen recycling and auto-plugs. | **$6/month per platform** (Flexible, $60/yr per platform); Creator $19/mo, Pro $39/mo | Hosted scheduler plus an AI ghostwriter that drafts in a generic voice tuned by prompts, not by a measured profile. |
 
 ---
@@ -37,16 +38,16 @@ Those are complementary, not equivalent. A scheduler can publish a flat draft on
 
 - **Measured, not prompted:** the profile comes from 5 to 20 real samples, so the gate compares the draft to your numbers, not to a paraphrase of your style.
 - **Deterministic gate:** eight regex rules and a `CV >= 0.32` floor, computed in JavaScript, with flagged spans and targeted repair.
-- **annual price:** $79/yr against $60 to $390 per year, and the workbench keeps running after the year ends.
+- **annual price:** $490/yr against $60 to $390 per year, and the workbench keeps running after the year ends.
 - **No social OAuth:** `grai` holds no X or LinkedIn token and never acts on your account.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | Hypefury (Flexible $6/platform, Creator $19, Pro $39 per month) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | Hypefury (Flexible $6/platform, Creator $19, Pro $39 per month) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **Flexible $6/mo per platform** ($60/yr), **Creator $19/mo** ($190/yr), **Pro $39/mo** ($390/yr) |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **Flexible $6/mo per platform** ($60/yr), **Creator $19/mo** ($190/yr), **Pro $39/mo** ($390/yr) |
 | Primary job | Voice extraction and deterministic cadence verification | Scheduling, evergreen recycling and AI-assisted drafting |
 | Voice model | Quantitative profile from 5 to 20 samples, stored in your browser | AI drafting guided by prompt instructions |
 | Cadence verification | 8 regex rules + `CV >= 0.32` floor, with flagged spans | No deterministic sentence-rhythm gate |
@@ -63,7 +64,7 @@ Those are complementary, not equivalent. A scheduler can publish a flat draft on
 | **Hypefury Creator** (annual billing) | $19 | $190 | $380 | All 6 platforms, 300 AI posts per month and 2 workspaces |
 | **Hypefury Pro** (annual billing) | $39 | $390 | $780 | 5 workspaces, social listening and 1,000 AI posts per month |
 | **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + A4 SHA-256 Client Voice DNA Dossiers |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---
 
@@ -79,7 +80,7 @@ Those are complementary, not equivalent. A scheduler can publish a flat draft on
 
 **Choose Hypefury (Flexible $6/platform, Creator $19, Pro $39 per month) if:** volume and consistency are the problem. You want a queue, evergreen recycling and an auto-plug doing the distribution work.
 
-**Choose grai ($79/yr) if:** the text is the problem, and another scheduling layer will not fix it. A scheduler cannot tell you that every sentence is twelve words long, and an AI ghostwriter will not measure it either.
+**Choose grai ($490/yr) if:** the text is the problem, and another scheduling layer will not fix it. A scheduler cannot tell you that every sentence is twelve words long, and an AI ghostwriter will not measure it either.
 
 **Use both if:** you gate in grai, then paste into Hypefury. Nothing overlaps.
 
@@ -93,10 +94,10 @@ grai drafts in the Writing Desk through three editorial galleys and, in a custom
 
 ### How does the cost compare over two years?
 
-Hypefury costs $60 to $390 per year depending on the plan, so $120 to $780 over 24 months. grai Solo Offline is $79/yr and the Agency Verification Protocol is $99/mo or $790/yr, with annual or monthly billing.
+Hypefury costs $60 to $390 per year depending on the plan, so $120 to $780 over 24 months. grai Solo-Boutique Annual Lock is $490/yr and the Agency Verification Protocol is $790/yr, with annual or monthly billing.
 
 ### Does grai publish or schedule anything?
 
 No. grai never connects to X or LinkedIn and cannot publish. It writes and audits; the scheduler does the publishing.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

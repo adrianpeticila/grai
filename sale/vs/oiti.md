@@ -1,16 +1,17 @@
-# grai vs. Oiti: $79/yr Local Voice Gate vs. $49 to $79/mo LinkedIn AI Clone (2026)
+# grai vs. Oiti: $490/yr Local Voice Gate vs. $49 to $79/mo LinkedIn AI Clone (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-16
+> **Next scheduled audit:** 2026-12-16
 > **Canonical URL:** https://grai.page/vs/oiti
 
-**Direct Answer:** Oiti is a cloud AI clone for LinkedIn content. Creator costs $49/month, Pro costs $79/month, and both include a 7-day free trial. It reads your LinkedIn and website, researches your ICP, keeps a Knowledge Base and long-term memory, then writes, designs, schedules and measures posts through LinkedIn's official APIs. `grai` ($79/yr Solo, or $99/mo or $790/yr Agency) is an approximately 630 KB local HTML5 workbench. It measures your own posts, audits every draft against 8 deterministic structural rules plus a `CV >= 0.32` burstiness floor, and keeps up to 10 client profiles with A4 SHA-256 Dossiers and ECDSA P-256 verification links.
+**Direct Answer:** Oiti is a cloud AI clone for LinkedIn content. Creator costs $49/month, Pro costs $79/month, and both include a 7-day free trial. It reads your LinkedIn and website, researches your ICP, keeps a Knowledge Base and long-term memory, then writes, designs, schedules and measures posts through LinkedIn's official APIs. `grai` ($490/yr Solo, or $790/yr Agency) is an approximately 643 KB local HTML5 workbench. It measures your own posts, audits every draft against 8 deterministic structural rules plus a `CV >= 0.32` burstiness floor, and keeps up to 10 client profiles with SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`).
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | One founder or writer who wants a local Voice DNA profile and a deterministic cadence gate before publishing. | **$79/yr** | about 630 KB local HTML5 file. 8 structural rules + `CV >= 0.32` floor + exact span highlights + targeted repair. |
-| **`grai`** (Agency) | Ghostwriters and boutique studios checking up to 10 client voices with a printable proof artifact. | **$99/mo or $790/yr** | Up to 10 isolated client profiles + A4 SHA-256 Client Voice DNA Dossiers + public ECDSA P-256 verification links. |
+| **`grai`** (Solo) | One founder or writer who wants a local Voice DNA profile and a deterministic cadence gate before publishing. | **$490/yr** | about 643 KB local HTML5 file. 9 structural rules + `CV >= 0.32` floor + exact span highlights + targeted repair. |
+| **`grai`** (Agency) | Ghostwriters and boutique studios checking up to 10 client voices with a printable proof artifact. | **$790/yr** | Up to 10 isolated client profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) + public ECDSA P-256 verification links. |
 | **Oiti** (Creator) | Solos who want a LinkedIn AI clone, research agent, infographics and scheduling in one cloud tool. | **$49/mo**, 7-day free trial | Clone from LinkedIn and website, Knowledge Base, long-term memory, 23,000+ templates, official LinkedIn API scheduling. |
 | **Oiti** (Pro) | Operators and small teams managing several personal and company LinkedIn accounts. | **$79/mo**, 7-day free trial | Up to 3 AI clones, unlimited writing styles, 3 personal accounts, 10+ company accounts, advanced tone editing and priority support. |
 
@@ -20,7 +21,7 @@
 
 Oiti starts with a clone. You connect your LinkedIn and website, and it builds a voice profile, brand pillars and a content strategy in about 30 seconds. It also researches your ICP across X, Reddit and the wider web, then keeps a Knowledge Base and long-term memory for every draft.
 
-`grai` starts with measurement. You paste 5 to 20 posts you actually wrote. It extracts average sentence length, sentence-length variance, openings, endings and signature words. Every later draft is checked against 8 structural rules plus a burstiness floor at `CV >= 0.32`, and the exact failing span is highlighted. The check runs in one file, in the browser. No account. No server.
+`grai` starts with measurement. You paste 5 to 20 posts you actually wrote. It extracts average sentence length, sentence-length variance, openings, endings and signature words. Every later draft is checked against 9 structural rules plus a burstiness floor at `CV >= 0.32`, and the exact failing span is highlighted. The check runs in one file, in the browser. No account. No server.
 
 The purchase decision is not "which tool writes more". It is "do you want a cloud clone that researches and publishes for you, or a local gate that decides whether the draft still sounds like you". Oiti sells the first. `grai` sells the second.
 
@@ -41,16 +42,16 @@ The purchase decision is not "which tool writes more". It is "do you want a clou
 - **Deterministic gate:** 8 regex rules plus a `CV >= 0.32` floor, with exact span highlights and targeted repair. The same input returns the same result. Oiti's clone and memory are generation features, not a published mechanical rhythm check.
 - **Local ownership:** the shipped `grai.html` runs with `connect-src 'none'`. Profiles and drafts live in browser `localStorage` and portable `.grai` files, not in a vendor workspace.
 - **No LinkedIn OAuth:** `grai` never holds a session token and never schedules or publishes. There is no automation surface to restrict.
-- **Client proof ($790/yr Agency):** up to 10 isolated client profiles, A4 SHA-256 Client Voice DNA Dossiers and public ECDSA P-256 verification links at `grai.page/verify/:hash`. Oiti's public pricing page does not list a per-client proof artifact.
+- **Client proof ($790/yr Agency):** up to 10 isolated client profiles, SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`). Oiti's public pricing page does not list a per-client proof artifact.
 - **One annual price for 10 client voices:** $790/yr Agency against a per-account cloud subscription. The Agency price does not grow with every LinkedIn account.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | Oiti (Creator $49/mo / Pro $79/mo) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | Oiti (Creator $49/mo / Pro $79/mo) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **$49/mo** Creator, **$79/mo** Pro, 7-day free trial |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **$49/mo** Creator, **$79/mo** Pro, 7-day free trial |
 | Billing unit | One licence, up to 10 client profiles on Agency | One cloud account, with up to 3 AI clones and 3 personal accounts on Pro |
 | Primary job | Measure and enforce your own or a client's cadence before publishing | Clone your LinkedIn voice, research, write, design, schedule and measure content |
 | Cadence verification | Deterministic 8 regex rules + `CV >= 0.32` floor + exact span highlights + targeted repair | Clone, long-term memory and style matrix used for generation, without a published deterministic sentence-rhythm gate |
@@ -58,7 +59,7 @@ The purchase decision is not "which tool writes more". It is "do you want a clou
 | LinkedIn connection | None. `grai` never schedules or publishes | Official LinkedIn APIs for scheduling and publishing, with analytics |
 | Research and publishing | None. It writes and audits text only | ICP research, Knowledge Base with citations, infographics, scheduler and analytics |
 | Languages | Voice extraction in any language. The 8 deterministic rules are tuned for English | Content generation and clone work in the languages supported by the underlying models, with an English-first interface |
-| Client proof | A4 SHA-256 Client Voice DNA Dossier + public ECDSA P-256 receipts at `grai.page/verify/:hash` | No per-client deterministic cadence record or public verification link stated |
+| Client proof | SHA-256 content-hashed A4 Client Voice DNA Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) | No per-client deterministic cadence record or public verification link stated |
 | What happens if you stop paying | You keep `grai.html` and your `.grai` voice files permanently | Access to the cloud workspace, clone and scheduler stops |
 
 ---
@@ -71,8 +72,8 @@ Oiti prices are in USD and grai prices are in USD. The table uses the standard m
 | :--- | :--- | :--- | :--- | :--- |
 | **Oiti Creator** (monthly) | $49 | $588 | $1,176 | Clone, 23,000+ templates, Knowledge Base, scheduler, analytics, 1 persona |
 | **Oiti Pro** (monthly) | $79 | $948 | $1,896 | 3 clones, 3 personal accounts, 10+ company accounts, advanced tone editing |
-| **`grai` Solo Offline Edition** (annual) | $79 | $79 | $158 | One voice profile + 8-rule Cadence Gate + `grai-mcp` |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | Up to 10 client profiles + A4 SHA-256 Dossiers + live ECDSA seals at `/verify/:hash` |
+| **`grai` Solo Offline Edition** (annual) | $490 | $490 | $980 | One voice profile + 9-rule Cadence Gate + `grai-mcp` |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | Up to 10 client profiles + SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 | **`grai` Agency Verification Protocol** (monthly) | $99 | $1,188 | $2,376 | Same Agency features, cancellable monthly |
 
 ---
@@ -90,7 +91,7 @@ Oiti prices are in USD and grai prices are in USD. The table uses the standard m
 
 **Choose Oiti ($49/mo Creator or $79/mo Pro) if:** the job is LinkedIn growth and you want a cloud clone that researches your audience, keeps memory, designs infographics, schedules through the official API and reports analytics. The 7-day trial lets you test the workflow before paying.
 
-**Choose grai ($79/yr Solo, or $99/mo or $790/yr Agency) if:** the job is voice fidelity and proof. You want a deterministic 8-rule + `CV >= 0.32` gate, exact span repairs, portable `.grai` profiles, and up to 10 client Dossiers with public ECDSA verification for one flat annual price.
+**Choose grai ($490/yr Solo, or $790/yr Agency) if:** the job is voice fidelity and proof. You want a deterministic 9-rule + `CV >= 0.32` gate, exact span repairs, portable `.grai` profiles, and up to 10 client Dossiers with public ECDSA verification for one flat annual price.
 
 **Use both if:** Oiti handles research, drafts and scheduling, and `grai` runs the final cadence check before anything is queued. The two do not overlap.
 
@@ -102,7 +103,7 @@ Oiti prices are in USD and grai prices are in USD. The table uses the standard m
 
 ### How does Oiti pricing compare with grai?
 
-Oiti costs $49 per month on Creator and $79 per month on Pro, with a 7-day free trial. grai Solo is $79 per year, and the Agency Verification Protocol is $99 per month or $790 per year for up to 10 isolated client profiles. Oiti also lists a limited 50% yearly discount for early supporters, which is not treated as the standard price here.
+Oiti costs $49 per month on Creator and $79 per month on Pro, with a 7-day free trial. grai Solo is $490 per year, and the Agency Verification Protocol is $790 per year for up to 10 isolated client profiles. Oiti also lists a limited 50% yearly discount for early supporters, which is not treated as the standard price here.
 
 ### Does Oiti include a deterministic cadence checker?
 
@@ -112,4 +113,4 @@ No. Oiti builds a cloud AI clone from your LinkedIn and website, researches your
 
 Yes. Use Oiti to research, draft and schedule on LinkedIn, then paste the final draft into grai or the free scorer at https://grai.page/#test. grai returns the measured cadence and the failing spans. grai never connects to LinkedIn and never publishes anything.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

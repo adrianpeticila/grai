@@ -20,10 +20,9 @@ The same eight syntactic rules and the same `CV >= 0.32` burstiness floor as `ht
 
 ## Commercial links
 
-- Starter Audit Pass, $19 once (`STARTER19` 14-day upgrade credit): https://buy.stripe.com/14A00deoE51v56h1ZRds404
-- Solo Offline Edition, $79/yr: https://buy.stripe.com/3cIaERgwM9hLbuF33Vds400
-- Agency Verification Protocol, $99/mo: https://buy.stripe.com/3cI28lbcs51v2Y9bArds401
+- Starter Audit Pass, $490/yr (Year-End Lock 14-day upgrade credit): https://buy.stripe.com/fZueV74O451vgOZ47Zds406
+- Solo Offline Edition, $490/yr: https://buy.stripe.com/fZueV74O451vgOZ47Zds406
 - Agency Verification Protocol, $790/yr: https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402
-- Executive Voice DNA Architecture, $950 one-time: https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds403
-- Voice DNA Archetype Presets, $39 once: https://buy.stripe.com/fZu6oB1BS79D6algULds405
+- Agency Verification Protocol, $790/yr: https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402
+- Executive Voice DNA Architecture, $3,500/quarter one-time: https://buy.stripe.com/9B6bIVcgw0Lf42dgULds407
 - Partner program & link generator (40% commission): https://grai.page/affiliate

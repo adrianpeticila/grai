@@ -1,16 +1,17 @@
 # grai vs. ContentIn: Local Voice Ownership vs. Cloud LinkedIn SaaS (2026)
 
-> **Last verified against public pricing and source architecture:** 2026-10-24
+> **Last verified against public pricing and source architecture:** 2026-11-20
+> **Next scheduled audit:** 2026-12-20
 > **Canonical URL:** https://grai.page/vs/contentin
 
-**Direct Answer:** ContentIn ($39/month, or $468/year on monthly billing) is a hosted cloud LinkedIn SaaS that combines AI ghostwriting, post templates, and LinkedIn post scheduling. `grai` ($79/yr, Solo Offline Edition) is a local-first HTML5 voice workbench that stores your Voice DNA locally and requires zero LinkedIn account connection. It audits every draft against 8 structural regex rules and a mathematical burstiness floor (`CV >= 0.32`).
+**Direct Answer:** ContentIn is a hosted cloud LinkedIn platform. Growth costs $39/month, or $31/month billed annually ($372/year), and Pro costs $59/month, or $48/month billed annually ($576/year). There is no free plan. Both paid plans start with a 7-day free trial that requires a card, and the Ghostwriter / Agency plan is priced on request. `grai` ($490/yr, Solo Offline Edition) is a local-first HTML5 voice workbench that stores your Voice DNA locally and requires zero LinkedIn account connection. It audits every draft against 8 structural regex rules and a mathematical burstiness floor (`CV >= 0.32`).
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Quantitative Voice DNA profiling and repeatable local cadence audits before publishing. | **$79/yr** (AI model/API usage separate if used) | Offline about 630 KB HTML5 file. Profiles and cadence checks stay local in your browser, though external AI prompts reach the provider you choose. Requires no LinkedIn connection. |
-| **ContentIn** | LinkedIn post drafting and direct calendar scheduling. | **$39/month** (Growth plan on monthly billing) | Hosted cloud SaaS with integrated AI generation and LinkedIn post scheduling. |
+| **`grai`** (Solo) | Quantitative Voice DNA profiling and repeatable local cadence audits before publishing. | **$490/yr** (AI model/API usage separate if used) | Offline about 643 KB HTML5 file. Profiles and cadence checks stay local in your browser, though external AI prompts reach the provider you choose. Requires no LinkedIn connection. |
+| **ContentIn** | LinkedIn post drafting and direct calendar scheduling. | **$39/month** (Growth monthly billing; $31/month billed annually) | Hosted cloud SaaS with integrated AI generation and LinkedIn post scheduling. |
 
 ---
 
@@ -18,7 +19,7 @@
 
 ContentIn is built for users who want a single cloud dashboard where they can browse viral post ideas, generate drafts with hosted AI credits, and schedule posts directly to LinkedIn via OAuth.
 
-`grai` deliberately refuses to be a social media scheduler. It is an approximately 630 KB local HTML5 workbench (`grai.html`) designed for one job: extracting your quantitative Voice DNA and auditing every draft so you never publish synthetic AI slop under your name.
+`grai` deliberately refuses to be a social media scheduler. It is an approximately 643 KB local HTML5 workbench (`grai.html`) designed for one job: extracting your quantitative Voice DNA and auditing every draft so you never publish synthetic AI slop under your name.
 
 ---
 
@@ -31,18 +32,18 @@ ContentIn is built for users who want a single cloud dashboard where they can br
 - **LinkedIn Profile Analytics:** Track impressions and follower growth inside the same cloud dashboard.
 
 ### Where grai Wins
-- **Local Ownership ($79/yr vs. $468/yr):** Buy once. Your Voice DNA profile never gets locked behind an expired monthly subscription.
+- **Local Ownership ($490/yr vs. $468/yr):** Buy once. Your Voice DNA profile never gets locked behind an expired monthly subscription.
 - **Zero LinkedIn OAuth Exposure:** `grai` never connects to your LinkedIn account and never triggers third-party automation flags.
-- **Deterministic Cadence Gate (`CV >= 0.32`):** Audits sentence-length burstiness (`CV = sigma / mu >= 0.32`) and 8 structural rules in JavaScript, highlights matching spans, and offers targeted span repair.
-- **Multi-Client Agency Dossier ($99/mo or $790/yr):** up to 10 client profiles, 1-click `.grai` Slack sync, and a printable A4 Dossier with 8 audit fields.
+- **Deterministic Cadence Gate (`CV >= 0.32`):** Audits sentence-length burstiness (`CV = sigma / mu >= 0.32`) and 9 structural rules in JavaScript, highlights matching spans, and offers targeted span repair.
+- **Multi-Client Agency Dossier ($790/yr):** up to 10 client profiles, 1-click `.grai` Slack sync, and a printable A4 Dossier with 8 audit fields.
 
 ---
 
 ## 3. Side-by-Side Technical & Commercial Matrix
 
-| Criterion | `grai` (Solo $79/yr / Agency $99/mo or $790/yr) | ContentIn ($39/mo Cloud SaaS) |
+| Criterion | `grai` (Solo $490/yr / Agency $790/yr) | ContentIn (Growth $39/mo / Pro $59/mo Cloud SaaS) |
 | :--- | :--- | :--- |
-| **Pricing model** | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **$39/month** recurring ($468 over 12 months / $936 over 24 months on monthly billing) |
+| **Pricing model** | **$490/yr** (Solo) or **$790/yr** (Agency) | **Growth $39/month** ($468/yr monthly billing, $372/yr annual billing at $31/month) or **Pro $59/month** ($708/yr monthly, $576/yr annual at $48/month); Ghostwriter / Agency plan priced on request |
 | **How AI generation runs** | **Shipped `grai.html`:** Copy-Paste mode (`connect-src 'none'` blocks direct API calls). **Custom source build:** Direct BYOK API or local Ollama after editing CSP and running `python3 scripts/build.py` | Cloud-hosted LLM generation included in the monthly subscription |
 | **Cadence & anti-slop verification** | Deterministic browser audit: 8 regex rules + `CV >= 0.32` floor + span highlights + targeted span repair; user keeps final control over editing and copying | Cloud prompt emulation ("AI Ghostwriter") without a deterministic local `CV` floor |
 | **LinkedIn account connection** | None required (zero OAuth tokens) | Requires LinkedIn OAuth connection for scheduling and analytics |
@@ -54,9 +55,10 @@ ContentIn is built for users who want a single cloud dashboard where they can br
 
 | Setup | Month 1 | 12-Month Total | 24-Month Total | What Is Included |
 | :--- | :--- | :--- | :--- | :--- |
-| **ContentIn** (monthly billing) | $39 | $468 | $936 | Cloud AI ghostwriter + templates + LinkedIn scheduler |
+| **ContentIn Growth** (monthly billing) | $39 | $468 ($372 annual) | $936 ($744 annual) | Cloud AI ghostwriter + templates + LinkedIn scheduler |
+| **ContentIn Pro** (monthly billing) | $59 | $708 ($576 annual) | $1,416 ($1,152 annual) | Adds multiple LinkedIn profiles, team seats and higher generation limits |
 | **`grai` Solo + existing Claude Pro / ChatGPT Plus** (Copy-Paste mode) | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + frontier AI subscription you already use for work *(or $279 / $558 with annual Claude billing at $200/yr)* |
-| **`grai` Solo + custom source build (Local Ollama)** | $79/yr + $0 API fee | $79/yr + $0 API fee | $79/yr + $0 API fee | Local Voice DNA + Cadence Gate + local model *(local hardware/electricity applies; zero API fees)* |
+| **`grai` Solo + custom source build (Local Ollama)** | $490/yr + $0 API fee | $490/yr + $0 API fee | $490/yr + $0 API fee | Local Voice DNA + Cadence Gate + local model *(local hardware/electricity applies; zero API fees)* |
 
 ---
 
@@ -70,6 +72,6 @@ ContentIn is built for users who want a single cloud dashboard where they can br
 
 ## 6. Verdict: Which Should You Choose?
 
-- **Choose ContentIn ($39/month) if:** you want a cloud LinkedIn scheduler, analytics dashboard, and template swipe file bundled with hosted AI generation.
-- **Choose `grai` ($79/yr, or $99/mo or $790/yr Agency) if:** you prefer to publish manually without connecting third-party OAuth apps to your LinkedIn account, already use Claude or ChatGPT (or local Ollama), and want a deterministic local cadence gate (`CV >= 0.32`) that you own for life.
-- **Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) · [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+- **Choose ContentIn (Growth $39/month, Pro $59/month) if:** you want a cloud LinkedIn scheduler, analytics dashboard, and template swipe file bundled with hosted AI generation.
+- **Choose `grai` ($490/yr, or $790/yr Agency) if:** you prefer to publish manually without connecting third-party OAuth apps to your LinkedIn account, already use Claude or ChatGPT (or local Ollama), and want a deterministic local cadence gate (`CV >= 0.32`) that you own for life.
+- **Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) · [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

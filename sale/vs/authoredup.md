@@ -1,15 +1,16 @@
 # grai vs. AuthoredUp: Voice DNA and Cadence Gate vs. LinkedIn Text Formatter (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-16
+> **Next scheduled audit:** 2026-12-16
 > **Canonical URL:** https://grai.page/vs/authoredup
 
-**Direct Answer:** AuthoredUp ($19.95/month, $239.40/year on monthly billing, or $16.63/month billed at $199.50/year) is a LinkedIn formatting extension: bold and italic Unicode, fold preview, snippets and post analytics. Coauthor, its AI writing assistant in closed beta, learns from your own posts, but AuthoredUp publishes no quantitative Voice DNA method and no sentence-length burstiness threshold. `grai` ($79/yr, Solo Offline Edition) is a local voice workbench: it profiles 5 to 20 real texts, runs an 8-rule syntactic gate plus a `CV >= 0.32` floor, and prints an A4 Voice DNA Dossier with a SHA-256 hash.
+**Direct Answer:** AuthoredUp ($19.95/month, $239.40/year on monthly billing, or $16.63/month billed at $199.50/year) is a LinkedIn formatting extension: bold and italic Unicode, fold preview, snippets and post analytics. Coauthor, its AI writing assistant in closed beta, learns from your own posts, but AuthoredUp publishes no quantitative Voice DNA method and no sentence-length burstiness threshold. `grai` ($490/yr, Solo Offline Edition) is a local voice workbench: it profiles 5 to 20 real texts, runs an 9-rule syntactic gate plus a `CV >= 0.32` floor, and prints an SHA-256 content-hashed A4 Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`).
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Proving the text itself does not read like a flat model draft, before it is published. | **$79/yr** (AI model/API usage separate if used) | Local HTML5 workbench, about 630 KB. 8-rule gate + `CV >= 0.32` floor + A4 SHA-256 Dossier. No LinkedIn connection. |
+| **`grai`** (Solo) | Proving the text itself does not read like a flat model draft, before it is published. | **$490/yr** (AI model/API usage separate if used) | Local HTML5 workbench, about 643 KB. 9-rule gate + `CV >= 0.32` floor + SHA-256 content-hashed A4 Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`). No LinkedIn connection. |
 | **AuthoredUp** | Making a finished post look right on LinkedIn: bold, italics, fold preview, snippets. | **$19.95/month** ($239.40/yr monthly, or $16.63/mo billed $199.50/yr) | Browser extension for visual formatting and analytics, plus Coauthor AI in closed beta. No published quantitative voice method or CV floor. |
 
 ---
@@ -38,7 +39,7 @@ One does not replace the other. A post can be beautifully formatted and still re
 - **Quantitative Voice DNA:** extracts measurable habits from 5 to 20 real texts instead of guessing at a tone.
 - **Deterministic gate:** 8 syntactic rules plus a burstiness floor (`CV >= 0.32`), computed in JavaScript, with flagged spans and targeted repair.
 - **Premise Sparring:** three galleys (THE SCALPEL, THE BROADSHEET, THE LEDGER) reshape the argument before the draft exists, which no formatter does.
-- **Client evidence ($99/mo or $790/yr Agency):** an A4 Client Voice DNA Dossier signed with a SHA-256 hash, for studios that must prove the deliverable is not generic.
+- **Client evidence ($790/yr Agency):** an A4 Client Voice DNA Dossier that is SHA-256 content-hashed, signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`), for studios that must prove the deliverable is not generic.
 
 ---
 
@@ -50,9 +51,9 @@ A practical sequence: shape the premise in `grai` (THE SCALPEL for a sharp claim
 
 ## 4. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | AuthoredUp ($19.95/mo, or $16.63/mo billed yearly) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | AuthoredUp ($19.95/mo, or $16.63/mo billed yearly) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **$19.95/mo** ($239.40/yr) or **$16.63/mo** billed $199.50/yr for Individual. Business **$14.95/profile/mo** or **$12.46/profile/mo** billed $149.50/yr |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **$19.95/mo** ($239.40/yr) or **$16.63/mo** billed $199.50/yr for Individual. Business **$14.95/profile/mo** or **$12.46/profile/mo** billed $149.50/yr |
 | Primary job | Voice extraction and deterministic cadence verification | Visual formatting and layout inside LinkedIn |
 | Voice DNA profile | Yes: quantitative profile from 5 to 20 samples, stored locally | Coauthor (closed beta) learns from your posts; no published quantitative Voice DNA method |
 | Cadence verification | 8 regex rules + `CV >= 0.32` burstiness floor, with flagged spans | Readability grade and length insights; no published sentence-rhythm metric or CV threshold |
@@ -70,9 +71,9 @@ A practical sequence: shape the premise in `grai` (THE SCALPEL for a sharp claim
 | **AuthoredUp Individual** (annual billing) | $16.63 | $199.50 | $399.00 | Same plan billed yearly |
 | **AuthoredUp Business** (monthly billing, per profile) | $14.95 | $179.40 | $358.80 | 3 profile minimum; formatting, analytics, team features |
 | **AuthoredUp Business** (annual billing, per profile) | $12.46 | $149.50 | $299.00 | 3 profile minimum; billed yearly |
-| **`grai` Solo** (annual) | $79 | $79 | $158 | Local Voice DNA + Cadence Gate + A4 Dossier export, forever |
+| **`grai` Solo** (annual) | $490 | $490 | $980 | Local Voice DNA + Cadence Gate + A4 Dossier export, forever |
 | **Both, used together** (AuthoredUp monthly) | $88.95 | $308.40 | $547.80 | Formatted posts that also pass the cadence gate |
-| **`grai` Agency Verification Protocol** (annual, for studios) | $790 | $790 | $1,580 | up to 10 client profiles and client-ready SHA-256 Dossiers |
+| **`grai` Agency Verification Protocol** (annual, for studios) | $790 | $790 | $1,580 | up to 10 client profiles and client-ready SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---
 
@@ -88,7 +89,7 @@ A practical sequence: shape the premise in `grai` (THE SCALPEL for a sharp claim
 
 **Choose AuthoredUp ($19.95/month, or $16.63/month billed yearly) if:** your posts already sound like you and the missing piece is presentation inside LinkedIn.
 
-**Choose grai ($79/yr) if:** the text is the problem. Flat rhythm and generic transitions survive every formatter, no matter how clean the layout looks. Only a measurement gate catches them.
+**Choose grai ($490/yr) if:** the text is the problem. Flat rhythm and generic transitions survive every formatter, no matter how clean the layout looks. Only a measurement gate catches them.
 
 **Choose both if:** you publish often and want the argument, the rhythm and the layout controlled at the same time. The combined first-year cost is $308.40, which is less than two years of AuthoredUp alone.
 
@@ -106,6 +107,6 @@ Only if you want both jobs done. AuthoredUp formats a post inside LinkedIn; grai
 
 ### Which one is cheaper over two years?
 
-grai Solo Offline is $79/yr. AuthoredUp at $19.95 per month costs $478.80 over 24 months, or $399.00 over 24 months on the Individual annual plan at $199.50/year. They solve different problems, so the honest answer is that the comparison only matters if you need voice verification at all.
+grai Solo-Boutique Annual Lock is $490/yr. AuthoredUp at $19.95 per month costs $478.80 over 24 months, or $399.00 over 24 months on the Individual annual plan at $199.50/year. They solve different problems, so the honest answer is that the comparison only matters if you need voice verification at all.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

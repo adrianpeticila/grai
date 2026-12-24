@@ -1,15 +1,16 @@
-# grai vs. Supergrow: $79/yr vs. $372 to $2,388 per Year (2026)
+# grai vs. Supergrow: $490/yr vs. $372 to $2,388 per Year (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-12
+> **Next scheduled audit:** 2026-12-12
 > **Canonical URL:** https://grai.page/vs/supergrow
 
-**Direct Answer:** Supergrow is a LinkedIn personal branding SaaS with an idea library, a carousel maker, a posting queue and analytics. Pro costs $39/month ($31/month billed annually at $372/yr, or $468/yr monthly) and Teams costs $199/month ($189/month billed annually at $2,268/yr, or $2,388/yr monthly). `grai` ($79/yr, Solo Offline Edition, or $99/mo or $790/yr Agency) is a local-first HTML5 voice workbench. It never connects to a LinkedIn account, and it measures your Voice DNA instead of stocking a content calendar.
+**Direct Answer:** Supergrow is a LinkedIn personal branding SaaS with an idea library, a carousel maker, a posting queue and analytics. Pro costs $39/month ($31/month billed annually at $372/yr, or $468/yr monthly) and Teams costs $199/month ($189/month billed annually at $2,268/yr, or $2,388/yr monthly). `grai` ($490/yr, Solo Offline Edition, or $790/yr Agency) is a local-first HTML5 voice workbench. It never connects to a LinkedIn account, and it measures your Voice DNA instead of stocking a content calendar.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Making each post match a measured personal cadence before it ships. | **$79/yr** (AI model/API usage separate if used) | about 630 KB local workbench. Voice DNA, 3-galley Writing Desk and a deterministic 8-rule gate with a `CV >= 0.32` floor. No LinkedIn account connection. |
+| **`grai`** (Solo) | Making each post match a measured personal cadence before it ships. | **$490/yr** (AI model/API usage separate if used) | about 643 KB local workbench. Voice DNA, 3-galley Writing Desk and a deterministic 9-rule gate with a `CV >= 0.32` floor. No LinkedIn account connection. |
 | **Supergrow** | Solos who want a steady LinkedIn pipeline: ideas, carousels, queue and analytics in one tab. | **$39/month** ($31/month billed annually, Pro tier) | Hosted personal branding suite with a scheduler and carousel builder. The voice layer is a preset, not a measurement. |
 
 ---
@@ -35,7 +36,7 @@ The two tools answer different questions. A full calendar with a flat rhythm sti
 
 ### Where grai Wins
 
-- **annual price:** $79/yr against $372 to $2,388 per year, and the files keep working after the year ends.
+- **annual price:** $490/yr against $372 to $2,388 per year, and the files keep working after the year ends.
 - **Measured Voice DNA:** a profile from 5 to 20 real samples, stored in your browser, not a brand preset typed into a form.
 - **Deterministic gate:** eight regex rules plus a `CV >= 0.32` burstiness floor, with flagged spans and targeted repair before anything ships.
 - **Zero OAuth exposure:** `grai` holds no LinkedIn token and cannot trip a third-party automation flag.
@@ -44,9 +45,9 @@ The two tools answer different questions. A full calendar with a flat rhythm sti
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | Supergrow (Pro $39 / Teams $199 per month) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | Supergrow (Pro $39 / Teams $199 per month) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **$39 to $199 per month** ($31 to $189/month billed annually) |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **$39 to $199 per month** ($31 to $189/month billed annually) |
 | Where the text is produced | **Shipped `grai.html`:** Copy-Paste mode (`connect-src 'none'`). **Custom source build:** direct BYOK API or local Ollama | Inside the Supergrow cloud workspace |
 | Cadence verification | Deterministic browser audit: 8 regex rules + `CV >= 0.32` floor + span highlights | No deterministic sentence-rhythm gate |
 | Scheduling | None. `grai` writes and audits, nothing else | Queue and scheduled publishing for LinkedIn |
@@ -62,7 +63,7 @@ The two tools answer different questions. A full calendar with a flat rhythm sti
 | **Supergrow Pro** (monthly billing) | $39 | $468 ($372 annual) | $936 ($744 annual) | Ideas, carousel maker, queue and analytics for one profile |
 | **Supergrow Teams** (monthly billing) | $199 | $2,388 ($2,268 annual) | $4,776 ($4,536 annual) | Agency and team workspace with client management |
 | **`grai` Solo + existing Claude Pro / ChatGPT Plus** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + A4 SHA-256 Client Voice DNA Dossiers |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---
 
@@ -78,7 +79,7 @@ The two tools answer different questions. A full calendar with a flat rhythm sti
 
 **Choose Supergrow ($39 to $199/month) if:** the blocker is consistency. You need ideas, carousels and a queue that keeps the week moving.
 
-**Choose grai ($79/yr) if:** the blocker is that the posts all sound alike and the calendar will not fix it. A scheduler cannot measure cadence, and a preset cannot replace a profile.
+**Choose grai ($490/yr) if:** the blocker is that the posts all sound alike and the calendar will not fix it. A scheduler cannot measure cadence, and a preset cannot replace a profile.
 
 **Use both if:** you draft and audit in grai, then paste the approved text into Supergrow and let the queue do the publishing. The tools do not overlap.
 
@@ -92,10 +93,10 @@ No. Supergrow is a personal branding suite with a queue and a LinkedIn connectio
 
 ### How does the 12-month cost compare?
 
-Supergrow Pro costs $39 per month ($468 per year monthly, or $31 per month billed annually at $372 per year) and Supergrow Teams costs $199 per month ($2,388 per year monthly, or $189 per month billed annually at $2,268 per year). grai Solo Offline Edition is $79/yr, and the Agency Verification Protocol is $99/mo or $790/yr.
+Supergrow Pro costs $39 per month ($468 per year monthly, or $31 per month billed annually at $372 per year) and Supergrow Teams costs $199 per month ($2,388 per year monthly, or $189 per month billed annually at $2,268 per year). grai Solo Offline Edition is $490/yr, and the Agency Verification Protocol is $790/yr.
 
 ### Can I use grai and Supergrow together?
 
 Yes. Draft and audit in grai, then paste the result into Supergrow for carousels and scheduling. The cadence gate runs before the text reaches the queue, which is the order that matters.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

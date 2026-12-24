@@ -17,7 +17,9 @@ The Done-For-You Executive Voice DNA Architecture is delivered at https://grai.p
 
 ## Price
 
-Pay $950 once (no recurring charge): https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds403
+An interactive local cadence scorer (`https://grai.page/embed?offer=dfy`) sits directly above the email field and buy button on `/dfy` so you can check a post before ordering.
+
+Pay $3,500/quarter (no recurring charge): https://buy.stripe.com/9B6bIVcgw0Lf42dgULds407
 
 - **Turnaround SLA:** Self-service calibration in the console is instant. For URL extraction requests, the 24-hour turnaround clock starts when payment and the public URL are submitted (7 days a week).
 - **Privacy:** Source posts are processed in volatile memory only, never stored as raw prose, and never sent to third-party models.
@@ -25,7 +27,7 @@ Pay $950 once (no recurring charge): https://buy.stripe.com/aFa5kx1BS2Tn8it47Zds
 
 ## Related offers
 
-- Solo Offline Edition ($79/yr): https://buy.stripe.com/3cIaERgwM9hLbuF33Vds400
-- Agency Verification Protocol ($99/mo or $790/yr): https://buy.stripe.com/3cI28lbcs51v2Y9bArds401
+- Solo-Boutique Annual Lock ($490/yr): https://buy.stripe.com/fZueV74O451vgOZ47Zds406
+- Agency Annual Lock ($790/yr): https://buy.stripe.com/dRmfZb2FWalP42d5c3ds402
 - Free cadence audit: https://grai.page/#test
 - Free AI Tell Checker: https://grai.page/ai-tells/

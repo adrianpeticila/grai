@@ -1,15 +1,16 @@
 # grai vs. ScriptGrain: Local Voice Ownership vs. Cloud Voice Brain SaaS (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-12
+> **Next scheduled audit:** 2026-12-12
 > **Canonical URL:** https://grai.page/vs/scriptgrain
 
-**Direct Answer:** ScriptGrain is a hosted voice profiling and drafting SaaS that builds a 45-point voice profile across 8 groups and stores a persistent Voice Brain across drafts. Paid plans run from Writer (GBP 12/mo or GBP 115/yr) and Operator (GBP 29/mo or GBP 279/yr) to Studio (GBP 99/mo or GBP 949/yr) and Agency (GBP 299/mo or GBP 2,870/yr), with MCP on all tiers. `grai` ($79/yr Solo or $99/mo or $790/yr Agency) is an approximately 630 KB local HTML5 workbench and open-source MCP server. It keeps your `.grai` profiles on your machine, runs a published 8-rule + `CV >= 0.32` deterministic gate offline, and issues ECDSA P-256 verification receipts at `grai.page/verify/:hash`.
+**Direct Answer:** ScriptGrain is a hosted voice profiling and drafting SaaS that builds a 45-point voice profile across 8 groups and stores a persistent Voice Brain across drafts. Paid plans run from Writer (GBP 12/mo or GBP 115/yr) and Operator (GBP 29/mo or GBP 279/yr) to Studio (GBP 99/mo or GBP 949/yr) and Agency (GBP 299/mo or GBP 2,870/yr), with MCP on all tiers. `grai` ($490/yr Solo or $790/yr Agency) is an approximately 643 KB local HTML5 workbench and open-source MCP server. It keeps your `.grai` profiles on your machine, runs a published 9-rule + `CV >= 0.32` deterministic gate offline, and issues ECDSA P-256 verification receipts at `grai.page/verify/:hash`.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Writers and agencies who want local profile files, an open deterministic gate, and signed client proof. | **$79/yr** Solo ($99/mo or $790/yr Agency) | about 630 KB local HTML5 app + MIT `grai-mcp` server. 8 regex rules + `CV >= 0.32` floor + ECDSA P-256 receipts. |
+| **`grai`** (Solo) | Writers and agencies who want local profile files, an open deterministic gate, and signed client proof. | **$490/yr** Solo ($790/yr Agency) | about 643 KB local HTML5 app + MIT `grai-mcp` server. 8 regex rules + `CV >= 0.32` floor + ECDSA P-256 receipts. |
 | **ScriptGrain** | Teams that want a hosted cloud workspace with a 45-point profile and cross-draft Voice Brain memory. | **GBP 12/month** (GBP 115/yr on Writer; Free tier has 1 draft) | Cloud SaaS with a 120-word 6-signal instant preview, 45-point profile in 8 groups, and hosted Voice Brain memory. |
 
 ---
@@ -18,7 +19,7 @@
 
 ScriptGrain is the closest cloud competitor in the voice-profiling category. It analyses writing across 45 points grouped into 8 dimensions, maintains a hosted Voice Brain that remembers prior drafts and edits, and exposes that profile through an MCP integration.
 
-`grai` takes the opposite architectural stance. Instead of storing your voice profile and draft history in a vendor database, `grai` runs inside a single about 630 KB HTML5 file on your laptop. Your voice profile exports as a local `.grai` JSON file, and the cadence gate is published regex and burstiness math (`CV = sigma / mu >= 0.32`) that you can inspect line by line.
+`grai` takes the opposite architectural stance. Instead of storing your voice profile and draft history in a vendor database, `grai` runs inside a single about 643 KB HTML5 file on your laptop. Your voice profile exports as a local `.grai` JSON file, and the cadence gate is published regex and burstiness math (`CV = sigma / mu >= 0.32`) that you can inspect line by line.
 
 Both tools agree that generic AI prompts fail. They disagree on who should hold the profile and whether the audit rulebook should be a closed cloud score or an open mathematical contract.
 
@@ -35,22 +36,22 @@ Both tools agree that generic AI prompts fail. They disagree on who should hold 
 
 ### Where grai Wins
 
-- **Annual cost at Solo and Agency scale:** $79/yr Solo versus GBP 115 to GBP 279/yr, and $790/yr Agency (up to 10 client profiles) versus GBP 949/yr (Studio) or GBP 2,870/yr (Agency).
-- **Open, inspectable gate rules:** the 8 structural rules and the `CV >= 0.32` burstiness floor are public code in both the browser workbench and the MIT-licensed `grai-mcp` PyPI package.
-- **Zero-prose cryptographic proof:** agencies issue live ECDSA P-256 verification links at `grai.page/verify/:hash` and printable A4 SHA-256 Dossiers without storing client prose on a server.
+- **Annual cost at Solo and Agency scale:** $490/yr Solo versus GBP 115 to GBP 279/yr, and $790/yr Agency (up to 10 client profiles) versus GBP 949/yr (Studio) or GBP 2,870/yr (Agency).
+- **Open, inspectable gate rules:** the 9 structural rules and the `CV >= 0.32` burstiness floor are public code in both the browser workbench and the MIT-licensed `grai-mcp` PyPI package.
+- **Zero-prose cryptographic proof:** agencies issue live ECDSA P-256 verification links at `grai.page/verify/:hash` and printable SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) without storing client prose on a server.
 - **Permanent local ownership:** your `grai.html` file and `.grai` voice profiles stay on your disk even if you stop renewing.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | ScriptGrain (GBP 12 to GBP 299 per month) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | ScriptGrain (GBP 12 to GBP 299 per month) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | Free (1 profile, 1 draft), **GBP 12/mo** Writer (GBP 115/yr), **GBP 29/mo** Operator (GBP 279/yr), **GBP 99/mo** Studio (GBP 949/yr), **GBP 299/mo** Agency (GBP 2,870/yr) |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | Free (1 profile, 1 draft), **GBP 12/mo** Writer (GBP 115/yr), **GBP 29/mo** Operator (GBP 279/yr), **GBP 99/mo** Studio (GBP 949/yr), **GBP 299/mo** Agency (GBP 2,870/yr) |
 | Where the voice profile lives | Browser `localStorage` and portable `.grai` files on your disk | ScriptGrain cloud account and hosted Voice Brain database |
 | Scoring transparency | Published 8 regex rules + `CV >= 0.32` formula, identical in browser and open-source `grai-mcp` | Proprietary 45-point cloud scoring across 8 groups |
 | MCP server | Offline stdio server via `uvx --from grai-mcp grai-gate-mcp` (MIT license, zero network required for scoring) | Hosted MCP connection tied to your ScriptGrain account |
-| Client verification deliverable | Printable A4 SHA-256 Dossier + public ECDSA P-256 seal at `grai.page/verify/:hash` | Workspace exports and dashboard review |
+| Client verification deliverable | Printable SHA-256 content-hashed A4 Dossier signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) | Workspace exports and dashboard review |
 | What happens if you cancel | You keep `grai.html` and every exported `.grai` profile permanently | Cloud workspace access and hosted Voice Brain quotas end |
 
 ---
@@ -62,8 +63,8 @@ Both tools agree that generic AI prompts fail. They disagree on who should hold 
 | **ScriptGrain Writer** (annual billing) | GBP 12 | GBP 115 (GBP 144 monthly) | GBP 230 (GBP 288 monthly) | Entry solo tier with hosted profile and draft limits |
 | **ScriptGrain Operator** (annual billing) | GBP 29 | GBP 279 (GBP 348 monthly) | GBP 558 (GBP 696 monthly) | Full solo operator tier with Voice Brain memory |
 | **ScriptGrain Studio / Agency** (annual billing) | GBP 99 to GBP 299 | GBP 949 to GBP 2,870 | GBP 1,898 to GBP 5,740 | Multi-profile studio and agency tiers |
-| **`grai` Solo Offline Edition** | $79 | $79 | $158 | Local about 630 KB workbench + Voice DNA profiler + 8-rule Cadence Gate + `grai-mcp` |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | Up to 10 client profiles + A4 SHA-256 Dossiers + live ECDSA seals at `/verify/:hash` |
+| **`grai` Solo Offline Edition** | $490 | $490 | $980 | Local about 643 KB workbench + Voice DNA profiler + 9-rule Cadence Gate + `grai-mcp` |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | Up to 10 client profiles + SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---
 
@@ -79,7 +80,7 @@ Both tools agree that generic AI prompts fail. They disagree on who should hold 
 
 **Choose ScriptGrain (GBP 12 to GBP 299/month) if:** you want a hosted cloud application that stores your draft history in a persistent Voice Brain and you prefer a managed SaaS subscription over local files.
 
-**Choose grai ($79/yr Solo, or $99/mo or $790/yr Agency) if:** you want to own your voice profiles as local `.grai` files, run an open deterministic cadence gate offline in your browser or MCP client, and hand agency clients cryptographic verification links at `grai.page/verify/:hash`.
+**Choose grai ($490/yr Solo, or $790/yr Agency) if:** you want to own your voice profiles as local `.grai` files, run an open deterministic cadence gate offline in your browser or MCP client, and hand agency clients cryptographic verification links at `grai.page/verify/:hash`.
 
 ---
 
@@ -97,4 +98,4 @@ ScriptGrain paid plans start at GBP 12 per month (GBP 115 per year on Writer) an
 
 Yes. ScriptGrain includes MCP access across its hosted tiers. grai ships the open-source `grai-mcp` server on PyPI (`uvx --from grai-mcp grai-gate-mcp`), which scores drafts offline against the eight structural rules and `CV >= 0.32` floor with zero network calls.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)

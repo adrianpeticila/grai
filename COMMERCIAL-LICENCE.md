@@ -16,11 +16,9 @@ The instruction set, the skill, the `grai-mcp` package, the `grai-gate` plugin, 
 
 ## 2. Commercial editions and terms
 
-- **Starter Audit Pass ($19 once):** Full multi-rule repair prompts, all flagged spans beyond the free preview, and signed ECDSA P-256 client verification cards for one writer. Includes a 14-day $19 upgrade credit (`STARTER19`).
-- **Solo Offline Edition ($79/yr):** One named person may run the watermarked local HTML5 workbench on any number of their own devices with one calibrated voice profile and one year of engine updates.
-- **Agency Verification Protocol ($99/mo or $790/yr):** One named agency or company may manage up to 10 executive client voice profiles, generate white-label A4 Client Dossiers, export Style Lock `.grai` rules for contracted writers, and issue live verification links at `grai.page/verify/:hash`. The $99/mo Agency Pilot bills $99 today and $99 per month via Stripe until cancelled, with a conditional $99 credit toward the $790 annual plan within 30 days.
-- **Executive Voice DNA Architecture ($950 once):** Turnkey calibration from 5 to 50 posts, `.grai.json` profile, Claude/Cursor/Windsurf `SKILL.md`, pre-loaded workbench, A4 reference dossier, and 1 year of Solo Workbench updates.
-- **Voice DNA Archetype Presets ($39 once):** Four static pre-calibrated `.grai` baseline profiles for personal or internal use.
+- **Solo-Boutique Annual Lock ($490/yr):** One named person may run the watermarked local HTML5 workbench on any number of their own devices with one calibrated voice profile and one year of engine updates.
+- **Agency Verification Protocol ($790/yr):** One named agency or company may manage up to 10 executive client voice profiles, generate white-label A4 Client Dossiers, export Style Lock `.grai` rules for contracted writers, and issue live verification links at `grai.page/verify/:hash`. The $99/mo Agency Pilot bills $99 today and $99 per month via Stripe until cancelled, with a conditional $99 credit toward the $790 annual plan within 30 days.
+- **Executive Voice DNA Architecture ($3,500/quarter):** Turnkey calibration from 5 to 50 posts, `.grai.json` profile, Claude/Cursor/Windsurf `SKILL.md`, pre-loaded workbench, A4 reference dossier, and 1 year of Solo Workbench updates.
 - **Legacy lifetime licences ($69 Founder / $149 Agency):** Existing legacy lifetime licences remain grandfathered with their promised updates, client profiles, and verification links without subscription charges.
 
 ## 3. Grant

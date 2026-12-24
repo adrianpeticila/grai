@@ -1,15 +1,16 @@
-# grai vs. Grammarly Pro: $79/yr vs. $144 per Year (2026)
+# grai vs. Grammarly Pro: $490/yr vs. $144 per Year (2026)
 
 > **Last verified against public pricing and vendor documentation:** 2026-11-16
+> **Next scheduled audit:** 2026-12-16
 > **Canonical URL:** https://grai.page/vs/grammarly
 
-**Direct Answer:** Grammarly Pro is a correctness and clarity layer: grammar, tone suggestions and a shared style guide. Pro costs $12 per seat per month, or $144 per year per seat; the EUR page shows €12 per month. Enterprise runs on custom pricing through contact sales. `grai` ($79/yr, Solo Offline Edition, or $99/mo or $790/yr Agency) is a local-first HTML5 voice engine that measures your own cadence and enforces a `CV >= 0.32` floor instead of smoothing every sentence toward a corporate register.
+**Direct Answer:** Grammarly Pro is a correctness and clarity layer: grammar, tone suggestions and a shared style guide. Pro costs $12 per seat per month, or $144 per year per seat; the EUR page shows €12 per month. Enterprise runs on custom pricing through contact sales. `grai` ($490/yr, Solo Offline Edition, or $790/yr Agency) is a local-first HTML5 voice engine that measures your own cadence and enforces a `CV >= 0.32` floor instead of smoothing every sentence toward a corporate register.
 
 ### TL;DR Comparison
 
 | Option | Best For | Starting Price | Key Difference |
 | :--- | :--- | :--- | :--- |
-| **`grai`** (Solo) | Keeping a measurable personal cadence while fixing structure before publishing. | **$79/yr** (AI model/API usage separate if used) | about 630 KB local engine. Voice DNA from 5 to 20 samples, 8 structural rules, `CV >= 0.32` floor, no account. |
+| **`grai`** (Solo) | Keeping a measurable personal cadence while fixing structure before publishing. | **$490/yr** (AI model/API usage separate if used) | about 643 KB local engine. Voice DNA from 5 to 20 samples, 9 structural rules, `CV >= 0.32` floor, no account. |
 | **Grammarly** | Teams that need clean grammar, clarity and one shared tone across every document. | **$144 per year per seat** (Pro, annual billing) | Hosted correctness layer plus a tone and style system. It improves the sentence and flattens the signature. |
 
 ---
@@ -37,16 +38,16 @@ The same smoothing works against a founder's voice. Distinct writing lives in th
 
 - **Measured, not smoothed:** a quantitative profile from your own samples, so the gate protects the jagged rhythm instead of removing it.
 - **Deterministic floor:** eight regex rules plus a `CV >= 0.32` burstiness check, computed in JavaScript, with the failed spans listed.
-- **annual price:** $79/yr against $144 per year per seat, which compounds with every seat you add.
+- **annual price:** $490/yr against $144 per year per seat, which compounds with every seat you add.
 - **Local by default:** the text never leaves the browser in the shipped kit, and there is no account to create.
 
 ---
 
 ## 3. Side-by-Side Technical and Commercial Matrix
 
-| Criterion | grai (Solo $79/yr / Agency $99/mo or $790/yr) | Grammarly Pro ($144 per year per seat; Enterprise custom) |
+| Criterion | grai (Solo $490/yr / Agency $790/yr) | Grammarly Pro ($144 per year per seat; Enterprise custom) |
 | :--- | :--- | :--- |
-| Pricing model | **$79/yr** (Solo) or **$99/mo or $790/yr** (Agency) | **Pro $144 per year per seat** ($12/mo, €12 in the EUR region); **Enterprise custom** |
+| Pricing model | **$490/yr** (Solo) or **$790/yr** (Agency) | **Pro $144 per year per seat** ($12/mo, €12 in the EUR region); **Enterprise custom** |
 | Primary job | Voice extraction and deterministic cadence verification | Grammar, clarity and tone correction |
 | Effect on rhythm | Preserves it and flags where it broke | Normalizes it toward a clean corporate register |
 | Team scale | One licence per machine; up to 10 client profiles in Agency | Per-seat licensing, which multiplies with the team |
@@ -62,7 +63,7 @@ The same smoothing works against a founder's voice. Distinct writing lives in th
 | **Grammarly Pro, one seat** | $12 | $144 | $288 | Grammar, clarity and tone for one writer |
 | **Grammarly Enterprise** | Custom | Custom | Custom | Contact sales; shared style guide and admin controls |
 | **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
-| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + A4 SHA-256 Client Voice DNA Dossiers |
+| **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---
 
@@ -78,7 +79,7 @@ The same smoothing works against a founder's voice. Distinct writing lives in th
 
 **Choose Grammarly Pro ($144 per year per seat, Enterprise custom) if:** correctness and team consistency are the problem. It is the strongest general-purpose clarity layer, and it earns the price.
 
-**Choose grai ($79/yr) if:** your drafts are already clean and still sound like the model. Grammar is not the failure mode; a flat rhythm is.
+**Choose grai ($490/yr) if:** your drafts are already clean and still sound like the model. Grammar is not the failure mode; a flat rhythm is.
 
 **Use both if:** Grammarly handles the final correctness pass and grai gates the cadence before the draft reaches Grammarly. Run the gate first, or the smoothing wins.
 
@@ -96,6 +97,6 @@ Because it is the part readers recognize. The 134,522-post dataset behind grai s
 
 ### How does the cost compare for a team of five?
 
-Grammarly Pro for five seats costs about $720 per year and $1,440 over two years, and Enterprise is quoted on request. grai Agency Verification Protocol is $99/mo or $790/yr for up to 10 client profiles, and the Solo Offline Edition is $79/yr for one writer.
+Grammarly Pro for five seats costs about $720 per year and $1,440 over two years, and Enterprise is quoted on request. grai Agency Verification Protocol is $790/yr for up to 10 client profiles, and the Solo Offline Edition is $490/yr for one writer.
 
-**Checkout:** [Solo Offline Edition ($79/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($99/mo or $790/yr)](https://grai.page/#tiers)
+**Checkout:** [Solo-Boutique Annual Lock ($490/yr)](https://grai.page/#tiers) | [Agency Verification Protocol ($790/yr)](https://grai.page/#tiers)
