@@ -62,7 +62,7 @@ The same smoothing works against a founder's voice. Distinct writing lives in th
 | :--- | :--- | :--- | :--- | :--- |
 | **Grammarly Pro, one seat** | $12 | $144 | $288 | Grammar, clarity and tone for one writer |
 | **Grammarly Enterprise** | Custom | Custom | Custom | Contact sales; shared style guide and admin controls |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---

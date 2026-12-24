@@ -62,7 +62,7 @@ The two tools answer different questions. A full calendar with a flat rhythm sti
 | :--- | :--- | :--- | :--- | :--- |
 | **Supergrow Pro** (monthly billing) | $39 | $468 ($372 annual) | $936 ($744 annual) | Ideas, carousel maker, queue and analytics for one profile |
 | **Supergrow Teams** (monthly billing) | $199 | $2,388 ($2,268 annual) | $4,776 ($4,536 annual) | Agency and team workspace with client management |
-| **`grai` Solo + existing Claude Pro / ChatGPT Plus** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use |
+| **`grai` Solo-Boutique + existing Claude Pro / ChatGPT Plus** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---

@@ -125,7 +125,7 @@ Run of Nov 27, 2026. Method frozen before the run.
 - Watermarked `grai.html` local workbench.
 - 1 named voice profile with 1 year of engine updates.
 
-### Pre-calibrated Voice DNA Archetypes ($39 Pack)
+### Pre-calibrated Voice DNA Archetypes (Included in Annual Lock)
 *Four pre-calibrated baseline profiles for instant calibration.*
 - **Archetypes:** Brutalist Engineer (CV 0.52), Contrarian Bootstrapper (CV 0.44), B2B Sniper (CV 0.38), Substack Essayist (CV 0.41).
 - **Checkout:** https://buy.stripe.com/fZueV74O451vgOZ47Zds406

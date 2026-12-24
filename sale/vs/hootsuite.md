@@ -63,7 +63,7 @@ That is also the limit. A template produces the brand line, not the executive. W
 | **Hootsuite Standard** (annual billing) | EUR 99 | EUR 1,188 | EUR 2,376 | Scheduler, basic analytics, 100 AI credits/mo |
 | **Hootsuite Professional** (annual billing) | EUR 199 | EUR 2,388 | EUR 4,776 | More accounts, post approvals |
 | **Hootsuite Advanced** (annual billing) | EUR 399 | EUR 4,788 | EUR 9,576 | Approvals, advanced analytics, higher limits |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA and the gate |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA and the gate |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 executive or client profiles and A4 Dossiers |
 
 ---

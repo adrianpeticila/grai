@@ -63,7 +63,7 @@ Those are complementary, not equivalent. A scheduler can publish a flat draft on
 | **Hypefury Flexible** (annual billing, per platform) | $6 | $60 | $120 | Scheduling queue, analytics and 20 AI posts per month |
 | **Hypefury Creator** (annual billing) | $19 | $190 | $380 | All 6 platforms, 300 AI posts per month and 2 workspaces |
 | **Hypefury Pro** (annual billing) | $39 | $390 | $780 | 5 workspaces, social listening and 1,000 AI posts per month |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---

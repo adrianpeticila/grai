@@ -62,7 +62,7 @@ That rewriter is also the risk. It is tuned to produce a clean, broadly acceptab
 | :--- | :--- | :--- | :--- | :--- |
 | **Buffer Essentials** (1 channel, annual billing) | $5 | $60 | $120 | Queue and calendar, AI Assistant metered at 1,000 requests per channel per month |
 | **Buffer Team** (10 channels, monthly billing) | $120 | $1,440 | $2,880 | $12 per channel per month, unlimited scheduled posts, 3,000 AI requests per channel per month |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA and the gate |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA and the gate |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client profiles and SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---

@@ -57,7 +57,7 @@ Every eligible Stripe sale pays 40%: $196.00 on Solo-Boutique ($490/yr), $316.00
 | **`grai` Solo** (annual) | $490 | $490 | $980 | One voice profile, the 9-rule gate, local workbench |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client or pen-name profiles, SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 | **Two Solo referrals** (40% each) | - | -$63.20 | -$63.20 | 40% commission on two $490/yr Solo sales |
-| **Solo Offline Edition net after two Solo referrals** | $79 | $15.80 | $15.80 | Net cost after $63.20 in Stripe commission |
+| **Solo-Boutique Annual Lock net after two referrals** | $490 | $98 | $196 | Net cost after $63.20 in Stripe commission |
 
 ---
 

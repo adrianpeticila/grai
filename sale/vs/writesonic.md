@@ -63,7 +63,7 @@ The failure mode of a generator is sameness. Every customer runs a similar promp
 | **Writesonic Starter** (annual billing) | $79 | $948 | $1,896 | 50 prompts, 15 AI articles and 10 site audits per month |
 | **Writesonic Basic** (annual billing) | $199 | $2,388 | $4,776 | 100 prompts, 25 AI articles and 20 site audits per month |
 | **Writesonic Growth** (annual billing) | $399 | $4,788 | $9,576 | 200 prompts, 50 AI articles, sentiment and agentic workflows |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---

@@ -63,7 +63,7 @@ The honest split: if the bottleneck is process, Copy.ai addresses it. If the bot
 | **Copy.ai Chat** (monthly billing) | $29 | $348 | $696 | 5 seats included, unlimited chat and projects |
 | **Copy.ai Chat** (annual billing) | $24 | $288 | $576 | Same plan billed yearly |
 | **Copy.ai Growth** (monthly billing) | $1,000 | $12,000 | $24,000 | 75 seats and 20K workflow credits per month |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client profiles + SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`), with an active licence |
 
 ---

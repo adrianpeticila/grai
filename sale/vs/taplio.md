@@ -64,7 +64,7 @@ That difference decides the purchase. If the bottleneck is posting consistency, 
 | **Taplio Starter** (monthly billing) | $39 | $468 ($384 annual) | $936 ($768 annual) | Scheduler, carousels, analytics, without AI credits |
 | **Taplio Growth** (with AI, monthly billing) | $69 | $828 ($588 annual) | $1,656 ($1,176 annual) | Adds AI writing credits to the cloud dashboard |
 | **Taplio Pro** (monthly billing) | $199 | $2,388 ($1,788 annual) | $4,776 ($3,576 annual) | Higher limits for teams and agencies |
-| **`grai` Solo + existing Claude Pro / ChatGPT Plus** (Copy-Paste mode) | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use for work |
+| **`grai` Solo-Boutique + existing Claude Pro / ChatGPT Plus** (Copy-Paste mode) | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use for work |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`), with an active licence |
 
 ---

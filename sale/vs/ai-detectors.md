@@ -76,7 +76,7 @@ Copy-pasted model output often carries invisible characters: zero-width space (`
 | **`grai` Solo** (annual) | $490 | $490 | $980 | Local Voice DNA + Cadence Gate + Unicode cleaner + A4 Dossier export |
 | **`grai` Agency Verification Protocol** (annual, for studios) | $790 | $790 | $1,580 | up to 10 client profiles and client-ready SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 | **Detector or humanizer subscription** | Vendor price | Vendor price | Vendor price | A score or a rewrite, renewed for as long as you need it |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | The model you already use, gated locally before publishing |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | The model you already use, gated locally before publishing |
 
 ---
 

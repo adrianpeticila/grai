@@ -64,7 +64,7 @@ The Harness2 architecture in `grai` is deliberate: the language model is frozen,
 | **Jasper Pro** (one seat, annual billing) | $59 | $708 | $1,416 | Cloud templates, 2 Brand Voices and campaign workflows for one seat |
 | **Jasper Pro** (one seat, monthly billing) | $69 | $828 | $1,656 | Monthly flexibility for one seat on Pro |
 | **Jasper Pro, three seats** (annual billing) | $177 | $2,124 | $4,248 | Three seats on annual billing ($207/mo or $2,484/yr on monthly billing) |
-| **`grai` Solo + existing AI subscription** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
+| **`grai` Solo-Boutique + existing AI subscription** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the model you already use |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client profiles + SHA-256 content-hashed A4 Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`), with an active licence |
 
 ---

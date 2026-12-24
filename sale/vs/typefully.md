@@ -66,7 +66,7 @@ The order matters. A post scheduled at the perfect hour with flat, generic caden
 | :--- | :--- | :--- | :--- | :--- |
 | **Typefully Creator** (annual billing) | $8.25 | $99 | $198 | Composer, queue, calendar, 1 social set, 1,000 posts/month, AI, X analytics, API and MCP |
 | **Typefully Business** (annual billing, 1 set) | $18 | $216 | $432 | Up to 50 social sets, teams, approvals, higher limits, API and MCP |
-| **`grai` Solo + existing Claude Pro / ChatGPT Plus** | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use |
+| **`grai` Solo-Boutique + existing Claude Pro / ChatGPT Plus** | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + the AI subscription you already use |
 | **`grai` Agency Verification Protocol** (annual) | $790 | $790 | $1,580 | up to 10 client Voice Profiles + SHA-256 content-hashed A4 Client Voice DNA Dossiers signed with ECDSA P-256 and anchored in Cloudflare KV (`grai.page/verify/:hash`) |
 
 ---

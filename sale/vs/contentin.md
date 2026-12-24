@@ -57,7 +57,7 @@ ContentIn is built for users who want a single cloud dashboard where they can br
 | :--- | :--- | :--- | :--- | :--- |
 | **ContentIn Growth** (monthly billing) | $39 | $468 ($372 annual) | $936 ($744 annual) | Cloud AI ghostwriter + templates + LinkedIn scheduler |
 | **ContentIn Pro** (monthly billing) | $59 | $708 ($576 annual) | $1,416 ($1,152 annual) | Adds multiple LinkedIn profiles, team seats and higher generation limits |
-| **`grai` Solo + existing Claude Pro / ChatGPT Plus** (Copy-Paste mode) | $99 ($79 + $20) | $319 ($79 + $240) | $638 ($158 + $480) | Local Voice DNA + Cadence Gate + frontier AI subscription you already use for work *(or $279 / $558 with annual Claude billing at $200/yr)* |
+| **`grai` Solo-Boutique + existing Claude Pro / ChatGPT Plus** (Copy-Paste mode) | $510 ($490 + $20) | $730 ($490 + $240) | $1,460 ($980 + $480) | Local Voice DNA + Cadence Gate + frontier AI subscription you already use for work *(or $279 / $558 with annual Claude billing at $200/yr)* |
 | **`grai` Solo + custom source build (Local Ollama)** | $490/yr + $0 API fee | $490/yr + $0 API fee | $490/yr + $0 API fee | Local Voice DNA + Cadence Gate + local model *(local hardware/electricity applies; zero API fees)* |
 
 ---
